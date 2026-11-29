@@ -1,11 +1,11 @@
 active_state:
   id: ACTIVE-STATE-G0-SIGNED-001
-  version: '3.15'
+  version: '3.17'
   status: SYNCHRONIZED
-  synchronized_by: P3.8-DONE-STATUS-001
+  synchronized_by: G1-SIGNATURE-STATUS-001
   authoritative_plan:
     path: Bang_ke_hoach_SeqLogAD.xlsx
-    sha256: 9c4eda1026c3d37485cf9ead9f2d57e05f8fbb9f5d992cf7db34f715879d9bf8
+    sha256: 556a580442296682ea522684bfa5da346c7487735e08e962193686d6e354cbcf
     authority: HUMAN_DECLARED_PRIMARY_SCIENTIFIC_ROADMAP
     machine_readable_projection: configs/plan/excel-roadmap-v1.yaml
     regenerate_with: python scripts/extract_excel_roadmap.py
@@ -36,6 +36,8 @@ active_state:
     p3_8_status_update: configs/protocols/expl-cs-v1.yaml#expl_cs.roadmap_update
     p3_7_completion_status_update: configs/protocols/p3.7-receipt-v1.yaml#gate_receipt.roadmap_update
     p3_8_completion_status_update: configs/protocols/p3.8-receipt-v1.yaml#expl_receipt.roadmap_update
+    g3_signature_status_update: configs/protocols/g3-signature.yaml#g3_signature.roadmap_update
+    g1_signature_status_update: configs/protocols/g1-signature.yaml#g1_signature.roadmap_update
   implementation_contract:
     id: DOMAIN-ADAPTIVE-FUSION-001
     version: '2.0'
@@ -54,11 +56,12 @@ active_state:
     P1.8: DONE
   gates:
     G0: PASSED
-    G1: NOT_PASSED
+    G1: PASSED  # signed 2026-11-29 with stated limitations, configs/protocols/g1-signature.yaml
     G2: PARTIAL  # signed 2026-11-22, configs/protocols/g2-signature.yaml; learned fusion stays closed
-    G3: NOT_PASSED
+    G3: NOT_PASSED  # signed 2026-11-29, configs/protocols/g3-signature.yaml; no claim that fusion is superior
     G4: NOT_PASSED
   g0_receipt: data/processed/protocol/G0-receipt.json
+  g1_evidence: configs/protocols/g1-evidence-v1.yaml  # the evidence the researcher signed G1 on (2026-11-29)
   next_authorized_task: P4.1
   next_authorized_task_name: LOAO protocol
   next_authorized_task_blocked_by: []
@@ -66,7 +69,7 @@ active_state:
   representation_training_status: COMPLETE_SEED_42
   phase2_freeze: configs/protocols/p2-freeze-v1.yaml
   g2_handoff: configs/protocols/p3.1-g2-handoff-v1.yaml  # P3.1 Done: verified and accepted by the researcher on 2026-11-22
-  target_adaptation_status: P3.8_DONE  # P3.1-P3.8 accepted by 2026-11-29; G3 unsigned (recommendation NOT_SHOWN)
+  target_adaptation_status: P3.8_DONE  # P3.1-P3.8 accepted by 2026-11-29; G3 signed NOT_PASSED
   gate_receipt: configs/protocols/p3.7-receipt-v1.yaml  # FUS-GATE-001, EXPLORATORY; G2 stays PARTIAL
   explanation_receipt: configs/protocols/p3.8-receipt-v1.yaml  # EXPL-CS-001 and the G3 evidence
   adaptation_receipt: configs/protocols/p3.2-p3.4-receipt-v1.yaml  # frozen memory, CAL-CS-001, DRIFT-CS-001
@@ -127,8 +130,11 @@ active_state:
     pending_deletions: docs/migration/EXCEL-RELEVANCE-AUDIT.md#delete--identified-execution-blocked
   gate_notes:
     G0: Protocol Ready. Signed by the researcher on 2026-09-06; 19/19 criteria pass.
-    G1: Adaptation Ready. Blocked for the ARCH-HADOOP fold by EXC-003 (buffer REJECTED under BUFFER-REJECT-001).
-      Also depends on P3.2-P3.5.
+    G1: Adaptation Ready. PASSED, signed by the researcher on 2026-11-29 for the HDFS and BGL folds with three stated
+      limitations (calibration not temporally stable 5/8, contamination not measured, zero topology threshold).
+      Target labels may be read only in the locked final evaluation. ARCH-HADOOP (EXC-003) is source-only (EXC-007).
+    G3: Fusion Justified. NOT_PASSED, signed by the researcher on 2026-11-29 (EXPL-CS-001 recommendation NOT_SHOWN);
+      no final claim that fusion is superior; equal-weight fusion and the exploratory gate are still evaluated.
     G2: Expert Diversity. PARTIAL, signed by the researcher on 2026-11-22 (DIV-P2-001); equal-weight fusion is the
       mandatory comparator.
   next_authorized_task_status: WAITING_RESEARCHER  # P3.8 Done (2026-11-29); P4.1 opens only when the researcher authorizes it

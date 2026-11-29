@@ -2,7 +2,7 @@ roadmap:
   schema_version: '1.0'
   authority: HUMAN_DECLARED_PRIMARY_SCIENTIFIC_ROADMAP
   source_workbook: Bang_ke_hoach_SeqLogAD.xlsx
-  source_workbook_sha256: 9c4eda1026c3d37485cf9ead9f2d57e05f8fbb9f5d992cf7db34f715879d9bf8
+  source_workbook_sha256: 556a580442296682ea522684bfa5da346c7487735e08e962193686d6e354cbcf
   worksheets:
   - Executive
   - Roadmap
@@ -63,8 +63,8 @@ roadmap:
     depends_on:
     - P1.6
     - P3.2–P3.5
-    workbook_status: Not passed
-    evidence_link: —
+    workbook_status: Passed
+    evidence_link: configs/protocols/g1-signature.yaml
   - gate: G2
     decision: Expert Diversity
     required_evidence: Held-out source results, disagreement/double-fault and evidence contract
@@ -83,7 +83,7 @@ roadmap:
     depends_on:
     - P3.6–P3.8
     workbook_status: Not passed
-    evidence_link: —
+    evidence_link: configs/protocols/g3-signature.yaml
   - gate: G4
     decision: Final Evaluation
     required_evidence: Data/model/buffer/gate/threshold freeze and reproducibility receipt

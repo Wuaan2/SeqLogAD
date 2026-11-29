@@ -50,8 +50,8 @@ signatures are in `../configs/protocols/g0-signatures.yaml` and are re-verified 
 exact payload match on every build.
 
 `NEXT_AUTHORIZED_TASK = P4.1` — LOAO protocol, waiting for the researcher. P3.8 is Done (EXPL-CS-001,
-`configs/protocols/expl-cs-v1.yaml`; receipt `configs/protocols/p3.8-receipt-v1.yaml`, 2026-11-29); G3 is unsigned
-and its preregistered recommendation is NOT_SHOWN. P3.7 is Done as an **EXPLORATORY** analysis (FUS-GATE-001; receipt
+`configs/protocols/expl-cs-v1.yaml`; receipt `configs/protocols/p3.8-receipt-v1.yaml`, 2026-11-29). G3 = NOT_PASSED, signed by the researcher
+on 2026-11-29 (`configs/protocols/g3-signature.yaml`): no final claim that fusion is superior. P3.7 is Done as an **EXPLORATORY** analysis (FUS-GATE-001; receipt
 `configs/protocols/p3.7-receipt-v1.yaml`, 2026-11-29): G2 stays PARTIAL and the gate supports no fusion claim. P3.6 is Done (FUS-BASE-001,
 `configs/protocols/fus-base-v1.yaml`; receipt `configs/protocols/p3.6-receipt-v1.yaml`, 2026-11-28). P3.5 is Done
 (UNC-CS-001, `configs/protocols/unc-cs-v1.yaml`; receipt `configs/protocols/p3.5-receipt-v1.yaml`, 2026-11-28). P3.2–P3.4 are Done,
@@ -61,13 +61,14 @@ G2-HANDOFF-001 (`configs/protocols/p3.1-g2-handoff-v1.yaml`) verified the P2.7 p
 Phase 2 is complete on seed 42 and frozen as P2-FREEZE-001 (`configs/protocols/p2-freeze-v1.yaml`), accepted by
 the researcher on 2026-11-22; G2 = PARTIAL. P3.3 and P3.4 were opened on 2026-11-27 to preregister
 CAL-CS-001 (`configs/protocols/cal-cs-v1.yaml`) and DRIFT-CS-001 (`configs/protocols/drift-cs-v1.yaml`); both were built
-on the frozen P3.2 memory on 2026-11-28. P3.8 was preregistered on 2026-11-29 before the gate was trained; P4 waits for the researcher and G3. Namespace P2_ARCH_V1 and historical
+on the frozen P3.2 memory on 2026-11-28. P3.8 was preregistered on 2026-11-29 before the gate was trained; P4 waits for the researcher. Namespace P2_ARCH_V1 and historical
 crosswalk: `configs/protocols/phase2-roadmap-migration-v1.yaml`. Phase-2 contract:
 `configs/protocols/phase2-architecture-v1.yaml`; source-label C2 resolved (source validation labels only).
 
-G1–G4 remain `NOT_PASSED`. `EXC-003` blocks G1 for the ARCH-HADOOP fold: its burn-in
-buffer is `REJECTED` under `BUFFER-REJECT-001`, so that fold may not build target
-memory, calibrate, fit drift or set abstention thresholds. Relaxing the readiness
+G1 = PASSED (2026-11-29, `configs/protocols/g1-signature.yaml`) for the HDFS and BGL folds, with three stated
+limitations; target labels may be read only in the locked final evaluation. G2 = PARTIAL, G3 and G4 = NOT_PASSED.
+ARCH-HADOOP is source-only (EXC-007); its burn-in buffer is `REJECTED` under `BUFFER-REJECT-001` (EXC-003), so it
+may not build target memory, calibrate, fit drift or set abstention thresholds. Relaxing the readiness
 minima is a forbidden remedy.
 
 Scientific results: `NOT_RUN`. No model has been trained.
