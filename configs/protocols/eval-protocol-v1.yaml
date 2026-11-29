@@ -1,0 +1,100 @@
+# EVAL-PROTO-001 (P4.1) the frozen protocol of the locked target evaluation. Declared on 2026-11-29, after G1 was
+# signed PASSED and before any target evaluation window was scored or any target label was opened. The researcher
+# chose the two open designs in the project chat on 2026-11-29: 8,192 label-blind windows per fold, and a cluster
+# bootstrap. Every later change is a new protocol version.
+eval_protocol:
+  id: EVAL-PROTO-001
+  version: '1.0'
+  task: P4.1
+  status: PREREGISTERED
+  authorized_by: RESEARCHER  # project chat, 2026-11-29: "Open P4.1" and the two design answers
+  authorized_on: '2026-11-29'
+  signature_payload: "APPROVE EVAL-PROTO-001 v1.0 LOCKED TARGET EVALUATION PROTOCOL"  # the researcher's P4.1 signature
+  roadmap_update:
+    id: P4.1-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--G1-signed.xlsx
+    previous_projection: docs/history/excel-roadmap--G1-signed.yaml
+    from_sha256: 556a580442296682ea522684bfa5da346c7487735e08e962193686d6e354cbcf
+    to_sha256: df390e165627ed919606e349712558f03a8bffc32ea4e65d6023aa163ee9a995
+    changed_cells:
+      Task Register!K29: {before: Waiting researcher, after: In progress}
+    gate_signature_created: false
+  depends_on: [P3.8]
+  gates: {G0: PASSED, G1: PASSED, G2: PARTIAL, G3: NOT_PASSED}  # G1 allows labels only in this locked run
+  order_conflict: protocol-v2 places the final held-out run after G4, while the workbook runs it in P4.2 and signs G4
+    after P4.1-P4.7; the workbook wins (active-state conflict_rule), so P4.2 is the one locked labeled run and G4 signs it
+
+  folds:  # frozen at G0 (cross-system-split-v1.yaml); one target architecture per fold, absent from its source training
+    FOLD-TARGET-ARCH-HDFS: {target: ARCH-HDFS, labeled_unit: BLOCK_TRACE}
+    FOLD-TARGET-ARCH-BGL: {target: ARCH-BGL, labeled_unit: TARGET_LOG_LINE}
+    excluded: [ARCH-HADOOP, ARCH-OPENSTACK]  # source-only (EXC-007, EXC-004)
+  partition: TARGET_EVALUATION  # the MID and LATE segments; TARGET_BURN_IN strictly precedes it, the guard is unused
+  frozen_inputs:  # nothing is refitted on evaluation records
+    memory: ADAPT-MEM-001  # configs/protocols/p3.2-p3.4-receipt-v1.yaml
+    calibration: CAL-CS-001
+    drift: DRIFT-CS-001
+    uncertainty: UNC-CS-001  # configs/protocols/p3.5-receipt-v1.yaml
+    baselines: FUS-BASE-001  # configs/protocols/p3.6-receipt-v1.yaml (encoder.pt and the forest refit with seed 42 on the buffer)
+    gate: FUS-GATE-001  # EXPLORATORY; configs/protocols/p3.7-receipt-v1.yaml
+    thresholds: EXPL-CS-001  # buffer q99 per method; configs/protocols/p3.8-receipt-v1.yaml
+    experts: P2-FREEZE-001  # the seed-42 FINAL checkpoints, each re-checked against its stored sanity score
+
+  selection:  # label-blind; fixed before any evaluation score
+    windows: 8192  # per fold
+    rule: CHRONOLOGICAL_STRATA  # the fold's TARGET_EVALUATION windows in target-rank order, cut into 8192 equal strata;
+      # one window per stratum, its position drawn by a SHA-256 of "EVAL-PROTO-001:<fold>:<stratum>" (seed 42 family)
+    window: the 8 preceding records of the same group and the target record (the P2.2 window rule); the graph view as
+      for P2.4
+    labeled_units:
+      ARCH-HDFS: a block's score is the mean of its sampled windows' scores
+      ARCH-BGL: a sampled window's target line is the unit
+    label_free_audit: the sample size, its time span and its strata are reported before any label is opened
+  methods:
+    primary: EQUAL_WEIGHT  # the mandatory fusion (G2 = PARTIAL)
+    singles: [SINGLE_SEMANTIC_LLAMA, SINGLE_SEQUENCE_LLAMA_REFERENCE, SINGLE_SEQUENCE_LIGHTWEIGHT, SINGLE_GTAT_STRUCTURAL_TEMPORAL]
+    baselines: [TRANSFORMER_ENCODER, ISOLATION_FOREST]
+    exploratory: [GATE]  # reported, never used for a claim (G3 = NOT_PASSED)
+    bound: ORACLE_BEST_SINGLE  # the best single by AP, chosen with the labels; an upper bound only
+
+  metrics:  # per fold, never pooled across folds
+    primary: AVERAGE_PRECISION_NON_INTERPOLATED  # ties as one threshold (seqlogad.diversity.analysis)
+    secondary:
+      PR_AUC: trapezoidal area under the precision-recall curve
+      AUROC: mid-rank
+      FAR_AT_THRESHOLD: share of normal units alerted at the frozen EXPL-CS-001 threshold (nominal 1%)
+      FAR_AT_RECALL: [0.5, 0.8]
+      TIME_TO_DETECT: per anomalous incident (HDFS block; BGL run of consecutive anomalous sampled target lines), time
+        from its first record to its first alerted sampled window; detection rate and median over detected incidents
+      LATENCY: scoring seconds per window per method, from the run receipts
+      ABSTENTION: UNKNOWN_REVIEW share; AP in the three UNC-CS-001 views (EXCLUDED, COUNTED_AS_ALERT,
+        COUNTED_AS_NORMAL) and risk-coverage at coverage 1.0, 0.95, 0.9, 0.8
+      DRIFT: share of DRIFT_REVIEW blocks (512 consecutive sampled windows) per fold
+    comparisons: [EQUAL_WEIGHT minus ORACLE_BEST_SINGLE, EQUAL_WEIGHT minus each single, EQUAL_WEIGHT minus each baseline,
+                  GATE minus EQUAL_WEIGHT (EXPLORATORY)]
+    uncertainty:
+      method: PAIRED_CLUSTER_PERCENTILE_BOOTSTRAP
+      clusters: {ARCH-HDFS: BLOCK, ARCH-BGL: 100_CONSECUTIVE_SAMPLED_TARGET_LINES}
+      replicates: 2000
+      interval: PERCENTILE_95
+      seed: 42
+    minimum_positive_units: 20  # fewer -> INSUFFICIENT_POWER for that fold, reported, never pooled away
+
+  run:
+    order: [P2.3, P2.2, P2.1]  # Colab L4, resumable chunks; then P2.4 GTAT, the baselines, the gate and EXPL on a CPU
+    failure: a failed or missing run is reported as missing and never replaced by another seed, checkpoint or setting;
+      a resumed run continues only from its own completed chunks
+    seed: 42  # confirmation seeds are not used (SEED-CONFIRM-001)
+    labels: opened once per fold through seqlogad.protocol.labels.open_labels(scope=FINAL_EVALUATION), only after the
+      prediction manifest of every method is written and hashed; the label step records that hash and the
+      label-access audit line; nothing is scored again after the labels are opened
+  later_tasks: P4.3-P4.5 (ablation, cold start, contamination) reuse this sample and these predictions under their own
+    preregistrations
+
+  output:
+    manifest: data/processed/evaluation/EVAL-CS-001/<fold>/  # predictions, prediction manifest, metrics, CI config
+  forbidden:
+    - any random mixed-domain split, or a target architecture inside its own source training
+    - tuning, refitting or reselecting anything on target evaluation records or labels (post-hoc target tuning)
+    - opening target labels before the prediction manifest is hashed, or more than once
+    - pooling the folds into one result that hides a per-fold result
+    - a claim that fusion is superior (G3 = NOT_PASSED) or a universal-generalisation claim (G4)
