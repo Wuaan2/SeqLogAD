@@ -1,0 +1,61 @@
+# Completion receipt for P3.7 (FUS-GATE-001, EXPLORATORY). Recorded by the coding agent after the build; it signs
+# nothing. The researcher accepted the task in the project chat on 2026-11-29 ("Accept, write receipt"). G2 stays
+# PARTIAL; the gate supports no fusion claim. The artifacts live outside git; this file binds their hashes. Re-check:
+# seqlogad.adaptation.store.load_artifact(<root>, 'FUS-GATE-001', <fold>) re-hashes every file.
+gate_receipt:
+  task: P3.7
+  mode: EXPLORATORY
+  accepted_by: RESEARCHER
+  accepted_on: '2026-11-29'
+  roadmap_update:
+    id: P3.7-DONE-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--P3.7-P3.8-in-progress.xlsx
+    previous_projection: docs/history/excel-roadmap--P3.7-P3.8-in-progress.yaml
+    from_sha256: 3d5007955d97b4badbebcfea4065c57c73b7f0eefda8ab83f49deba76f7ad318
+    to_sha256: 0b681d5a5a51235f024d85d7160ac744acb45800d3cdfc60ec54fe67ff31c368
+    changed_cells:
+      Task Register!K27: {before: In progress, after: Done}
+    gate_signature_created: false
+  gates_unchanged: {G1: NOT_PASSED, G2: PARTIAL}
+  target_labels_read: false
+  source_labels_read: false
+  built_on: '2026-11-29'
+  storage: data/processed/adaptation/FUS-GATE-001/<fold_id>/
+  spec_sha256: 8e9562d22b36ea7a3e47342931d8a1d79ec8164e2f23d2bbdf803c75b0f7d7a7  # fus-gate-v1.yaml
+  builder_sha256: 6d6379da10eccd7d54aec749f9b40075ba32b1935a03d07e5ab5ed52abeeb247  # src/seqlogad/adaptation/gate.py
+  synthetic_builder_sha256: e4e9049427c2d1db861f28216706911c2b6787f84d33d8997ddb863809335417  # src/seqlogad/adaptation/synthetic.py
+  synthetic_pass:
+    colab_zip: {name: P3.7_synthetic_scores.zip, sha256: 65ee28bdc51ec7e9623569d9de63b8fc4513384273aebe63ba0e57239428a00f}
+    code_zip_sha256: 62ca1fe59cadb36f086c2ffc52ee01a4e3c159419569f0fae5b7bbac63c9d054  # seqlogad-code-gate-v1.zip
+    view_zip_sha256: d67204e8cd0c4e1015ef907778f29d7c52fe944f702d5676bedc99bf1f4399db  # p3.7-synthetic-view-v1.zip
+    sanity: every expert and fold reproduced its stored sanity score; P2.4 scored on the local CPU
+  folds:
+    FOLD-TARGET-ARCH-HDFS:
+      artifact_json_sha256: 7ba720b7c4c37b48c037fdafdbadd4d13793ad2ebd94a2f14849842515761d61
+      gate_pt_sha256: f828cc3a1d2602be1183f27a612ea6a841e3599cf46e6fd6e9b2c13af589122c
+      mutations_sha256: ca4fb4d94e385d9c70a21436d8ff466638139137858b68fb638c66aaaee9c7a0
+      rows_sha256: 91a19529c85629b4c5bbc90bf340f2249339f86ad1b930bc2edd20b49cf967d2
+      synthetic_scores_sha256: {SEMANTIC_LLAMA: b9b2ad2ad644cbf18541b6a62db77686c5d330bd5b29446589e5d1e7e7833205, SEQUENCE_LLAMA_REFERENCE: 7063c9c4e4cba428ac239aee8477dccd80925e26690fe9aed5fe4fd052a6dde6, SEQUENCE_LIGHTWEIGHT: 970dba5cce13f1d9e3390741b814b1ead7d75d2faf70000924d5d7551198fda0, GTAT_STRUCTURAL_TEMPORAL: b5abb81c78888a1e90928e2e6d363aa7d9c34dda79426dcd49738544fd7913ec}
+      epochs: 500  # the preregistered maximum; the mean held-out loss was still falling
+      pairs: 4192
+      gate_at_least_equal_weight: 6 of 9 held-out (episode, mutation) cells
+    FOLD-TARGET-ARCH-BGL:
+      artifact_json_sha256: e12a40a02e8e14702c9c40e763261ad17d02aa5f7e7114e8681845b3a3dba6a1
+      gate_pt_sha256: aef8d5ff104aaffd33006e3fa73770c9e40258e381b69923feac7de34782b1ac
+      mutations_sha256: ad3821529871e3114822168f20af0a4ddc02a6a6adf0fe8272a4b1629b138e8a
+      rows_sha256: 506fbe4ec0a3261e4b52cfd3d58cc8afda14623691028c973ed0010c7e5bec23
+      synthetic_scores_sha256: {SEMANTIC_LLAMA: 5c0196c1ba3d3dcc07674fa1069e963eb2c01714984555b90a6942127c470889, SEQUENCE_LLAMA_REFERENCE: b2ed2f207fe9542b1682548ae8c2690a55850d7f6b56d3149cb91797c646d5fa, SEQUENCE_LIGHTWEIGHT: 418a36857fb2c41f66a87c765db1c601ca07dbebb213c6989e0a519a2ce294c1, GTAT_STRUCTURAL_TEMPORAL: 95eb6275570fa8316c0be4a96fe1b33c14be84bf9fc2b04e10720ad67831cad1}
+      epochs: 287
+      pairs: 4498
+      gate_at_least_equal_weight: 7 of 9 held-out (episode, mutation) cells
+  findings:  # EXPLORATORY, synthetic labels only; no rule changed
+    GATE_FOLLOWS_THE_MUTATION: the gate raises SEQUENCE for FOREIGN_TARGET and SHUFFLED_CONTEXT (about 0.6) and
+      STRUCTURAL for FOREIGN_TOPOLOGY (0.80-0.94); on the target buffer STRUCTURAL holds 0.77-0.86 of the weight
+    SEMANTIC_IGNORED: the gate gives SEMANTIC about 0.01; SEMANTIC_LLAMA scores a foreign system's message as less
+      anomalous than the source's own (held-out FOREIGN_TARGET AUROC 0.28-0.39 in three of six episodes), a finding
+      about the P2.1 expert, not about the gate
+    GATE_NOT_UNIFORMLY_BETTER: the gate loses to EQUAL_WEIGHT in 5 of 18 cells (HDFS fold HADOOP FOREIGN_TARGET and
+      SHUFFLED_CONTEXT, OPENSTACK FOREIGN_TARGET; BGL fold OPENSTACK SHUFFLED_CONTEXT and FOREIGN_TOPOLOGY)
+    EPOCH_CAP_REACHED: the HDFS-fold gate stopped at the preregistered 500 epochs
+    BUILD_FIX: the first build failed before writing (polars inferred a NULL type for the reason column); gate.py now
+      reads the score files with full schema inference; no design change
