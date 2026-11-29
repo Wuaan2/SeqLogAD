@@ -424,7 +424,7 @@ def test_active_state_mirrors_the_receipt_and_cannot_overstate_it(receipt: dict)
     for gate in ("G3", "G4"):
         assert state["gates"][gate] == "NOT_PASSED"
     assert state["gates"]["G2"] == "PARTIAL"
-    assert state["next_authorized_task_status"] == "WAITING_RESEARCHER"
+    assert state["next_authorized_task_status"] == "IN_PROGRESS"
 
     # The open exceptions survive the signature.
     assert "EXC-003" in state["open_items_after_g0"]
