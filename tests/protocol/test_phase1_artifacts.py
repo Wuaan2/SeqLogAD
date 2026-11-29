@@ -419,8 +419,9 @@ def test_active_state_mirrors_the_receipt_and_cannot_overstate_it(receipt: dict)
     assert state["representation_training_status"] == "COMPLETE_SEED_42"
     assert state["target_adaptation_status"] == "P3.8_DONE"
 
-    # G2 carries the researcher's PARTIAL signature; the other later gates stay closed.
-    for gate in ("G1", "G3", "G4"):
+    # G1 PASSED and G2 PARTIAL carry the researcher's signatures; G3 and G4 stay closed.
+    assert state["gates"]["G1"] == "PASSED"
+    for gate in ("G3", "G4"):
         assert state["gates"][gate] == "NOT_PASSED"
     assert state["gates"]["G2"] == "PARTIAL"
     assert state["next_authorized_task_status"] == "WAITING_RESEARCHER"

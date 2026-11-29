@@ -182,7 +182,7 @@ def test_base_prerequisite_pass_is_metadata_only():
     assert state["phase3_enabled"] is False
     assert P2["tasks"]["P2.1"]["execution_authorized"] is True
     assert P2["training_authorized"] is P2["phase3_enabled"] is False
-    assert all(state["gates"][g] == "NOT_PASSED" for g in ("G1", "G3", "G4"))
+    assert all(state["gates"][g] == "NOT_PASSED" for g in ("G3", "G4")) and state["gates"]["G1"] == "PASSED"
     assert state["gates"]["G2"] == "PARTIAL"
 
 

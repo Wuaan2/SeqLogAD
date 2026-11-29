@@ -20,6 +20,8 @@ EXPERTS = ["SEMANTIC_LLAMA", "SEQUENCE_LLAMA_REFERENCE", "SEQUENCE_LIGHTWEIGHT",
 CAL_SPEC, DRIFT_SPEC = calibration.load_spec(ROOT), drift.load_spec(ROOT)
 UNC_SPEC = uncertainty.load_spec(ROOT)
 BASE_SPEC = baselines.load_spec(ROOT)
+G1_RECORD = yaml.safe_load((ROOT / "configs/protocols/g1-signature.yaml").read_text(encoding="utf-8"))["g1_signature"]
+G3_RECORD = yaml.safe_load((ROOT / "configs/protocols/g3-signature.yaml").read_text(encoding="utf-8"))["g3_signature"]
 EXPL_RECEIPT = yaml.safe_load((ROOT / "configs/protocols/p3.8-receipt-v1.yaml").read_text(encoding="utf-8"))["expl_receipt"]
 GATE_RECEIPT = yaml.safe_load((ROOT / "configs/protocols/p3.7-receipt-v1.yaml").read_text(encoding="utf-8"))["gate_receipt"]
 EXPL_SPEC = yaml.safe_load((ROOT / "configs/protocols/expl-cs-v1.yaml").read_text(encoding="utf-8"))["expl_cs"]
@@ -538,7 +540,7 @@ def test_p3_8_receipt_has_exact_provenance_and_leaves_g3_unsigned():
     from seqlogad.common.checksum import sha256_file
 
     update = EXPL_RECEIPT["roadmap_update"]
-    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / G3_RECORD["roadmap_update"]["previous_workbook"]
     assert sha256_file(before_path) == update["from_sha256"] == GATE_RECEIPT["roadmap_update"]["to_sha256"]
     assert sha256_file(after_path) == update["to_sha256"]
     books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
@@ -555,3 +557,72 @@ def test_p3_8_receipt_has_exact_provenance_and_leaves_g3_unsigned():
     assert EXPL_RECEIPT["g3_signed"] is False and EXPL_RECEIPT["g3_recommendation"] in {"PARTIAL", "NOT_SHOWN"}
     state = yaml.safe_load((ROOT / "configs/active-state.yaml").read_text(encoding="utf-8"))["active_state"]
     assert state["gates"]["G3"] == "NOT_PASSED"
+
+
+def test_g3_record_transcribes_the_signed_decision_and_binds_its_basis():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    state = yaml.safe_load((ROOT / "configs/active-state.yaml").read_text(encoding="utf-8"))["active_state"]
+    assert G3_RECORD["signed_by"] == "RESEARCHER" and G3_RECORD["decision"] == state["gates"]["G3"] == "NOT_PASSED"
+    assert G3_RECORD["basis"]["recommendation"] == EXPL_RECEIPT["g3_recommendation"]
+    for item in G3_RECORD["basis"].values():
+        if isinstance(item, dict):
+            assert sha256_file(ROOT / item["path"]) == item["sha256"], item["path"]
+    update = G3_RECORD["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / G1_RECORD["roadmap_update"]["previous_workbook"]
+    assert sha256_file(before_path) == update["from_sha256"] == EXPL_RECEIPT["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and after["Gates!G8"] == "Not passed"
+
+
+def test_g1_evidence_matches_the_workbook_the_receipts_and_its_basis():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    g1 = yaml.safe_load((ROOT / "configs/protocols/g1-evidence-v1.yaml").read_text(encoding="utf-8"))["g1_evidence"]
+    gates = openpyxl.load_workbook(ROOT / "Bang_ke_hoach_SeqLogAD.xlsx")["Gates"]
+    assert [c.value for c in gates[6]][:4] == ["G1", "Adaptation Ready", g1["required_evidence"], g1["forbidden_before_pass"]]
+    state = yaml.safe_load((ROOT / "configs/active-state.yaml").read_text(encoding="utf-8"))["active_state"]
+    assert g1["decision"] == "PENDING_RESEARCHER" and state["gates"]["G1"] == "PASSED"  # the evidence predates the signature
+    for item in g1["basis"].values():
+        assert sha256_file(ROOT / item["path"]) == item["sha256"], item["path"]
+    # the calibration counts come from the accepted receipt and the preregistered band
+    low, high = CAL_SPEC["sanity"]["temporal_split_band"]
+    rates = [v for fold in RECEIPT["cal_cs"]["folds"].values() for v in fold["temporal_split_exceedance"].values()]
+    assert sum(low <= r <= high for r in rates) == 3 and len(rates) == 8
+    assert "STABLE 3/8" in g1["items"]["calibration_tests"]["evidence"]
+    buffer = yaml.safe_load((ROOT / "configs/protocols/target-buffer-v1.yaml").read_text(encoding="utf-8"))
+    contamination = next(v for v in buffer.values() if isinstance(v, dict) and "contamination" in v)["contamination"]
+    assert g1["items"]["contamination_bound"]["bound"] == contamination["declared_bound_fraction"]
+
+
+def test_g1_record_transcribes_the_signed_decision_on_its_evidence():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    state = yaml.safe_load((ROOT / "configs/active-state.yaml").read_text(encoding="utf-8"))["active_state"]
+    assert G1_RECORD["signed_by"] == "RESEARCHER" and G1_RECORD["decision"] == state["gates"]["G1"] == "PASSED"
+    evidence = G1_RECORD["basis"]["evidence"]
+    assert sha256_file(ROOT / evidence["path"]) == evidence["sha256"]
+    g1 = yaml.safe_load((ROOT / evidence["path"]).read_text(encoding="utf-8"))["g1_evidence"]
+    stated = [next(iter(item)) for item in G1_RECORD["limitations"]]
+    assert stated == [next(iter(item)) for item in g1["open_issues"]]  # every open issue is a stated limitation
+    update = G1_RECORD["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    assert sha256_file(before_path) == update["from_sha256"] == G3_RECORD["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is True
