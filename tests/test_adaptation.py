@@ -20,6 +20,9 @@ EXPERTS = ["SEMANTIC_LLAMA", "SEQUENCE_LLAMA_REFERENCE", "SEQUENCE_LIGHTWEIGHT",
 CAL_SPEC, DRIFT_SPEC = calibration.load_spec(ROOT), drift.load_spec(ROOT)
 UNC_SPEC = uncertainty.load_spec(ROOT)
 BASE_SPEC = baselines.load_spec(ROOT)
+EXPL_RECEIPT = yaml.safe_load((ROOT / "configs/protocols/p3.8-receipt-v1.yaml").read_text(encoding="utf-8"))["expl_receipt"]
+GATE_RECEIPT = yaml.safe_load((ROOT / "configs/protocols/p3.7-receipt-v1.yaml").read_text(encoding="utf-8"))["gate_receipt"]
+EXPL_SPEC = yaml.safe_load((ROOT / "configs/protocols/expl-cs-v1.yaml").read_text(encoding="utf-8"))["expl_cs"]
 GATE_SPEC = yaml.safe_load((ROOT / "configs/protocols/fus-gate-v1.yaml").read_text(encoding="utf-8"))["fus_gate"]
 BASE_RECEIPT = yaml.safe_load(
     (ROOT / "configs/protocols/p3.6-receipt-v1.yaml").read_text(encoding="utf-8"))["base_receipt"]
@@ -470,7 +473,7 @@ def test_p3_7_is_exploratory_label_free_and_has_exact_provenance():
     g2 = yaml.safe_load((ROOT / "configs/protocols/g2-signature.yaml").read_text(encoding="utf-8"))["g2_signature"]
     assert g2["decision"] == "PARTIAL"  # the amendment does not touch the signed gate
     update = GATE_SPEC["roadmap_update"]
-    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / EXPL_SPEC["roadmap_update"]["previous_workbook"]
     assert sha256_file(before_path) == update["from_sha256"] == BASE_RECEIPT["roadmap_update"]["to_sha256"]
     assert sha256_file(after_path) == update["to_sha256"]
     books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
@@ -479,3 +482,76 @@ def test_p3_7_is_exploratory_label_free_and_has_exact_provenance():
     changed = {k: {"before": before.get(k), "after": after.get(k)}
                for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
     assert changed == update["changed_cells"] and update["gate_signature_created"] is False
+
+
+# ---------------------------------------------------------------- EXPL-CS-001
+
+def test_p3_8_freezes_the_threshold_and_caps_g3_and_has_exact_provenance():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    assert EXPL_SPEC["status"] == "PREREGISTERED" and EXPL_SPEC["threshold"]["rule"] == "BUFFER_Q99_PER_METHOD"
+    assert "GATE" in EXPL_SPEC["methods"] and "EQUAL_WEIGHT" in EXPL_SPEC["methods"]
+    assert EXPL_SPEC["g3_recommendation"]["cap"].startswith("PARTIAL")
+    assert any("G3" in rule for rule in EXPL_SPEC["forbidden"])
+    update = EXPL_SPEC["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / GATE_RECEIPT["roadmap_update"]["previous_workbook"]
+    assert sha256_file(before_path) == update["from_sha256"] == GATE_SPEC["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is False
+
+
+def test_p3_7_receipt_has_exact_provenance_and_binds_the_current_gate():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    update = GATE_RECEIPT["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / EXPL_RECEIPT["roadmap_update"]["previous_workbook"]
+    assert sha256_file(before_path) == update["from_sha256"] == EXPL_SPEC["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is False
+    for sheet in books[0]:
+        assert str(sheet.data_validations) == str(books[1][sheet.title].data_validations)
+    # editing the spec or a builder after the build needs a new artifact version
+    assert GATE_RECEIPT["spec_sha256"] == sha256_file(ROOT / "configs/protocols/fus-gate-v1.yaml")
+    assert GATE_RECEIPT["builder_sha256"] == sha256_file(ROOT / "src/seqlogad/adaptation/gate.py")
+    assert GATE_RECEIPT["synthetic_builder_sha256"] == sha256_file(ROOT / "src/seqlogad/adaptation/synthetic.py")
+    assert GATE_RECEIPT["mode"] == "EXPLORATORY" and GATE_RECEIPT["gates_unchanged"]["G2"] == "PARTIAL"
+    assert GATE_RECEIPT["target_labels_read"] is False and GATE_RECEIPT["source_labels_read"] is False
+
+
+def test_p3_8_receipt_has_exact_provenance_and_leaves_g3_unsigned():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    update = EXPL_RECEIPT["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    assert sha256_file(before_path) == update["from_sha256"] == GATE_RECEIPT["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is False
+    for sheet in books[0]:
+        assert str(sheet.data_validations) == str(books[1][sheet.title].data_validations)
+    # editing the spec or the builder after the build needs a new artifact version
+    assert EXPL_RECEIPT["spec_sha256"] == sha256_file(ROOT / "configs/protocols/expl-cs-v1.yaml")
+    assert EXPL_RECEIPT["builder_sha256"] == sha256_file(ROOT / "src/seqlogad/adaptation/explanation.py")
+    assert EXPL_RECEIPT["g3_signed"] is False and EXPL_RECEIPT["g3_recommendation"] in {"PARTIAL", "NOT_SHOWN"}
+    state = yaml.safe_load((ROOT / "configs/active-state.yaml").read_text(encoding="utf-8"))["active_state"]
+    assert state["gates"]["G3"] == "NOT_PASSED"
