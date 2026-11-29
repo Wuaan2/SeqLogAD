@@ -1,11 +1,11 @@
 active_state:
   id: ACTIVE-STATE-G0-SIGNED-001
-  version: '3.17'
+  version: '3.18'
   status: SYNCHRONIZED
-  synchronized_by: G1-SIGNATURE-STATUS-001
+  synchronized_by: P4.1-STATUS-001
   authoritative_plan:
     path: Bang_ke_hoach_SeqLogAD.xlsx
-    sha256: 556a580442296682ea522684bfa5da346c7487735e08e962193686d6e354cbcf
+    sha256: df390e165627ed919606e349712558f03a8bffc32ea4e65d6023aa163ee9a995
     authority: HUMAN_DECLARED_PRIMARY_SCIENTIFIC_ROADMAP
     machine_readable_projection: configs/plan/excel-roadmap-v1.yaml
     regenerate_with: python scripts/extract_excel_roadmap.py
@@ -38,6 +38,7 @@ active_state:
     p3_8_completion_status_update: configs/protocols/p3.8-receipt-v1.yaml#expl_receipt.roadmap_update
     g3_signature_status_update: configs/protocols/g3-signature.yaml#g3_signature.roadmap_update
     g1_signature_status_update: configs/protocols/g1-signature.yaml#g1_signature.roadmap_update
+    p4_1_status_update: configs/protocols/eval-protocol-v1.yaml#eval_protocol.roadmap_update
   implementation_contract:
     id: DOMAIN-ADAPTIVE-FUSION-001
     version: '2.0'
@@ -72,6 +73,7 @@ active_state:
   target_adaptation_status: P3.8_DONE  # P3.1-P3.8 accepted by 2026-11-29; G3 signed NOT_PASSED
   gate_receipt: configs/protocols/p3.7-receipt-v1.yaml  # FUS-GATE-001, EXPLORATORY; G2 stays PARTIAL
   explanation_receipt: configs/protocols/p3.8-receipt-v1.yaml  # EXPL-CS-001 and the G3 evidence
+  evaluation_protocol: configs/protocols/eval-protocol-v1.yaml  # EVAL-PROTO-001, preregistered 2026-11-29
   adaptation_receipt: configs/protocols/p3.2-p3.4-receipt-v1.yaml  # frozen memory, CAL-CS-001, DRIFT-CS-001
   uncertainty_receipt: configs/protocols/p3.5-receipt-v1.yaml  # UNC-CS-001
   baseline_receipt: configs/protocols/p3.6-receipt-v1.yaml  # FUS-BASE-001
@@ -137,7 +139,7 @@ active_state:
       no final claim that fusion is superior; equal-weight fusion and the exploratory gate are still evaluated.
     G2: Expert Diversity. PARTIAL, signed by the researcher on 2026-11-22 (DIV-P2-001); equal-weight fusion is the
       mandatory comparator.
-  next_authorized_task_status: WAITING_RESEARCHER  # P3.8 Done (2026-11-29); P4.1 opens only when the researcher authorizes it
+  next_authorized_task_status: IN_PROGRESS  # opened 2026-11-29; EVAL-PROTO-001 preregistered, awaiting the researcher's signature
   researcher_signatures:
     ledger: configs/protocols/g0-signatures.yaml
     signed_on: '2026-09-06'

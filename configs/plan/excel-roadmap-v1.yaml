@@ -2,7 +2,7 @@ roadmap:
   schema_version: '1.0'
   authority: HUMAN_DECLARED_PRIMARY_SCIENTIFIC_ROADMAP
   source_workbook: Bang_ke_hoach_SeqLogAD.xlsx
-  source_workbook_sha256: 556a580442296682ea522684bfa5da346c7487735e08e962193686d6e354cbcf
+  source_workbook_sha256: df390e165627ed919606e349712558f03a8bffc32ea4e65d6023aa163ee9a995
   worksheets:
   - Executive
   - Roadmap
@@ -830,7 +830,7 @@ roadmap:
     dependencies:
     - P3.8
     definition_of_done: No random mixed-domain split; no post-hoc target tuning.
-    workbook_status: Waiting researcher
+    workbook_status: In progress
     playbook:
       method: '1) Freeze folds, target buffers, metrics, selection rule và seed trước full run.
 

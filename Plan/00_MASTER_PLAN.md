@@ -10,7 +10,7 @@ Where any plan document in this directory disagrees with the workbook, the workb
 wins. See [`../docs/migration/EXCEL-PLAN-MIGRATION-001.md`](../docs/migration/EXCEL-PLAN-MIGRATION-001.md).
 
 Phase 2 is complete (P2-FREEZE-001, seed 42); G0 = PASSED, G2 = PARTIAL;
-`NEXT_AUTHORIZED_TASK = P4.1` (waiting researcher); P3.8 Done (EXPL-CS-001); G3 = NOT_PASSED
+`NEXT_AUTHORIZED_TASK = P4.1` (in progress, EVAL-PROTO-001 preregistered); P3.8 Done (EXPL-CS-001); G3 = NOT_PASSED
 (signed 2026-11-29); P3.7 Done as EXPLORATORY (FUS-GATE-001,
 G2 stays PARTIAL); P3.1–P3.6 Done (ADAPT-MEM-001, CAL-CS-001,
 DRIFT-CS-001, UNC-CS-001, FUS-BASE-001; receipts `configs/protocols/p3.2-p3.4-receipt-v1.yaml`,

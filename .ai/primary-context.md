@@ -49,7 +49,8 @@ Phase 1 (P1.1–P1.8) is **complete and signed**. All eight tasks are `DONE` and
 signatures are in `../configs/protocols/g0-signatures.yaml` and are re-verified by
 exact payload match on every build.
 
-`NEXT_AUTHORIZED_TASK = P4.1` — LOAO protocol, waiting for the researcher. P3.8 is Done (EXPL-CS-001,
+`NEXT_AUTHORIZED_TASK = P4.1` — LOAO protocol, in progress: EVAL-PROTO-001
+(`configs/protocols/eval-protocol-v1.yaml`) preregistered on 2026-11-29, awaiting the researcher's signature. P3.8 is Done (EXPL-CS-001,
 `configs/protocols/expl-cs-v1.yaml`; receipt `configs/protocols/p3.8-receipt-v1.yaml`, 2026-11-29). G3 = NOT_PASSED, signed by the researcher
 on 2026-11-29 (`configs/protocols/g3-signature.yaml`): no final claim that fusion is superior. P3.7 is Done as an **EXPLORATORY** analysis (FUS-GATE-001; receipt
 `configs/protocols/p3.7-receipt-v1.yaml`, 2026-11-29): G2 stays PARTIAL and the gate supports no fusion claim. P3.6 is Done (FUS-BASE-001,
