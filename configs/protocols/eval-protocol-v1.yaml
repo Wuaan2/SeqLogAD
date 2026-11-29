@@ -1,7 +1,8 @@
 # EVAL-PROTO-001 (P4.1) the frozen protocol of the locked target evaluation. Declared on 2026-11-29, after G1 was
 # signed PASSED and before any target evaluation window was scored or any target label was opened. The researcher
 # chose the two open designs in the project chat on 2026-11-29: 8,192 label-blind windows per fold, and a cluster
-# bootstrap. Every later change is a new protocol version.
+# bootstrap. The agent's review fixes F1-F5 were applied on 2026-11-29 at the researcher's request ("Apply F1-F5"),
+# before the signature and before any evaluation score. Every later change is a new protocol version.
 eval_protocol:
   id: EVAL-PROTO-001
   version: '1.0'
@@ -35,6 +36,8 @@ eval_protocol:
     drift: DRIFT-CS-001
     uncertainty: UNC-CS-001  # configs/protocols/p3.5-receipt-v1.yaml
     baselines: FUS-BASE-001  # configs/protocols/p3.6-receipt-v1.yaml (encoder.pt and the forest refit with seed 42 on the buffer)
+    forest_refit_check: the refit Isolation Forest must reproduce the FUS-BASE-001 buffer predictions exactly, else the
+      run stops (the forest was not stored)  # review fix F3
     gate: FUS-GATE-001  # EXPLORATORY; configs/protocols/p3.7-receipt-v1.yaml
     thresholds: EXPL-CS-001  # buffer q99 per method; configs/protocols/p3.8-receipt-v1.yaml
     experts: P2-FREEZE-001  # the seed-42 FINAL checkpoints, each re-checked against its stored sanity score
@@ -42,9 +45,11 @@ eval_protocol:
   selection:  # label-blind; fixed before any evaluation score
     windows: 8192  # per fold
     rule: CHRONOLOGICAL_STRATA  # the fold's TARGET_EVALUATION windows in target-rank order, cut into 8192 equal strata;
-      # one window per stratum, its position drawn by a SHA-256 of "EVAL-PROTO-001:<fold>:<stratum>" (seed 42 family)
-    window: the 8 preceding records of the same group and the target record (the P2.2 window rule); the graph view as
-      for P2.4
+      # one window per stratum, its position fixed by the SHA-256 of "EVAL-PROTO-001:<fold>:<stratum>" (no RNG; review fix F5)
+    window: the 8 preceding records of the same group and the target record (the P2.2 window rule, sequence.prepare
+      _bounded_windows); the graph view as for P2.4
+    context_bounds: windows and their contexts use TARGET_EVALUATION records only; no burn-in, guard or
+      boundary-excluded (segment 255) record enters a window  # review fix F4
     labeled_units:
       ARCH-HDFS: a block's score is the mean of its sampled windows' scores
       ARCH-BGL: a sampled window's target line is the unit
@@ -63,11 +68,15 @@ eval_protocol:
       AUROC: mid-rank
       FAR_AT_THRESHOLD: share of normal units alerted at the frozen EXPL-CS-001 threshold (nominal 1%)
       FAR_AT_RECALL: [0.5, 0.8]
-      TIME_TO_DETECT: per anomalous incident (HDFS block; BGL run of consecutive anomalous sampled target lines), time
-        from its first record to its first alerted sampled window; detection rate and median over detected incidents
+      TIME_TO_DETECT: incidents are taken from the full label stream of TARGET_EVALUATION (an HDFS anomalous block; a
+        BGL maximal run of consecutive anomalous lines); TTD is the time from an incident's first record to its first
+        alerted sampled window; detection rate and median TTD are over incidents that hold at least one sampled
+        window; reported as an upper bound set by the sampling density (HDFS about 1 in 511 records, BGL about 1 in
+        261)  # review fix F1
       LATENCY: scoring seconds per window per method, from the run receipts
-      ABSTENTION: UNKNOWN_REVIEW share; AP in the three UNC-CS-001 views (EXCLUDED, COUNTED_AS_ALERT,
-        COUNTED_AS_NORMAL) and risk-coverage at coverage 1.0, 0.95, 0.9, 0.8
+      ABSTENTION: UNKNOWN_REVIEW share; AP in the three UNC-CS-001 views (EXCLUDED drops the review units;
+        COUNTED_AS_ALERT ranks them above every scored unit; COUNTED_AS_NORMAL ranks them below every scored unit) and
+        risk-coverage at coverage 1.0, 0.95, 0.9, 0.8  # review fix F2
       DRIFT: share of DRIFT_REVIEW blocks (512 consecutive sampled windows) per fold
     comparisons: [EQUAL_WEIGHT minus ORACLE_BEST_SINGLE, EQUAL_WEIGHT minus each single, EQUAL_WEIGHT minus each baseline,
                   GATE minus EQUAL_WEIGHT (EXPLORATORY)]

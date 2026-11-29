@@ -1,0 +1,23 @@
+# P4.1 completion: the researcher's signature of the locked target evaluation protocol EVAL-PROTO-001. Signed in the
+# project chat on 2026-11-29 ("Sign it", after the review fixes F1-F5); recorded here by the coding agent, which signs
+# nothing. The payload below was approved by that instruction; it was not typed verbatim.
+eval_protocol_signature:
+  task: P4.1
+  protocol: {path: configs/protocols/eval-protocol-v1.yaml, sha256: f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660}
+  signed_by: RESEARCHER
+  signed_on: '2026-11-29'
+  instruction: Sign it
+  payload: "APPROVE EVAL-PROTO-001 v1.0 LOCKED TARGET EVALUATION PROTOCOL"
+  payload_typed_verbatim: false
+  roadmap_update:
+    id: P4.1-DONE-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--P4.1-in-progress.xlsx
+    previous_projection: docs/history/excel-roadmap--P4.1-in-progress.yaml
+    from_sha256: df390e165627ed919606e349712558f03a8bffc32ea4e65d6023aa163ee9a995
+    to_sha256: c3a46c9ba0d6a4ea911de3b1e2efcfd8edee93a95b7df29a4dd00be22b67137c
+    changed_cells:
+      Task Register!K29: {before: In progress, after: Done}  # P4.2 (K30) was already Waiting researcher
+    gate_signature_created: false
+  meaning: EVAL-PROTO-001 is frozen; the target architectures, buffers, sample rule, methods, thresholds, metrics, CI
+    rule, run order and the single label opening are immutable; any change is a new protocol version. No target
+    evaluation window has been scored and no target label has been opened.
