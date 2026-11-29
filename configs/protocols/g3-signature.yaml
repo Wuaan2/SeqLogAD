@@ -1,0 +1,32 @@
+# G3 (FUSION_JUSTIFIED) decision. Signed by the researcher in the project chat on 2026-11-29 ("kí g3 đi", after the
+# agent recommended NOT_PASSED from the preregistered EXPL-CS-001 rule); recorded here by the coding agent, which
+# does not sign gates itself.
+g3_signature:
+  gate: G3
+  decision: NOT_PASSED
+  signed_by: RESEARCHER
+  signed_on: '2026-11-29'
+  roadmap_update:
+    id: G3-SIGNATURE-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--P3.8-done.xlsx
+    previous_projection: docs/history/excel-roadmap--P3.8-done.yaml
+    from_sha256: 9c4eda1026c3d37485cf9ead9f2d57e05f8fbb9f5d992cf7db34f715879d9bf8
+    to_sha256: 988cfac3e63781b391369499c6e1c5a64df114c54c332dd7e318b11bb68be862
+    changed_cells:
+      Gates!H8: {before: —, after: configs/protocols/g3-signature.yaml}  # the status cell G8 stays Not passed
+    gate_signature_created: true
+  basis:
+    preregistration: {path: configs/protocols/expl-cs-v1.yaml, sha256: b4a7abb79d95dee887031bbf7154d39b9ac02307edf17ce26188276981d57442}
+    evidence_receipt: {path: configs/protocols/p3.8-receipt-v1.yaml, sha256: d364d00fd4861759a56b59c5d7bdac8b68d92de09bb89924fecf9fc165feb798}
+    gate_receipt: {path: configs/protocols/p3.7-receipt-v1.yaml, sha256: 68503d4aaa4a03ee0cd6b1a56523e3ea83c54daeb6677357b3be0525750fbf44}
+    baseline_receipt: {path: configs/protocols/p3.6-receipt-v1.yaml, sha256: 9483a05a1eea44cbf3acbd3e0aac7ed93bacb785dadc3f7c84cc40a51d01144d}
+    recommendation: NOT_SHOWN  # EXPL-CS-001 g3_recommendation, capped at PARTIAL
+  summary:
+    gate_vs_equal_weight: the exploratory gate is at least EQUAL_WEIGHT in 6 of 9 (HDFS fold) and 7 of 9 (BGL fold)
+      synthetic held-out cells; the rule needs every cell
+    false_alert: the gate's later-half buffer alert rate is not worse than EQUAL_WEIGHT's (HDFS 0.66% vs 2.56%; BGL
+      0.71% vs 0.71%)
+    equal_weight_vs_best_single: DIV-P2-001 labeled source, +0.182 AP on the HDFS fold and -0.170 AP on the BGL fold
+  meaning: G3 is not PASSED. No final claim that fusion is superior may be made (the workbook forbids it before G3
+    passes). EQUAL_WEIGHT stays the primary fusion and the gate stays EXPLORATORY; both are still scored in the
+    locked final evaluation and reported as found.
