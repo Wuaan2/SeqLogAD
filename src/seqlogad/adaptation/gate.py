@@ -111,7 +111,7 @@ def copy_scores(scores_root, view_root, fold_id):
                 or receipt["mutations_sha256"] != sha256_file(view / "mutations.parquet")):
             raise AdaptationError(f"{fold_id} {expert}: synthetic scores do not match their receipt or view")
         digests[expert] = receipt["scores_sha256"]
-        scores = pl.read_ndjson(path).select(
+        scores = pl.read_ndjson(path, infer_schema_length=None).select(
             pl.col("synthetic_id").cast(pl.String), pl.col("score_raw").cast(pl.Float64), pl.col("status").cast(pl.String),
             pl.col("coverage").cast(pl.Float64), pl.col("uncertainty").cast(pl.Float64))
         reads = list(synthetic.READS[task])
