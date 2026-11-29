@@ -86,10 +86,11 @@ adaptation_receipt:
 
   findings:  # label-free; reported as preregistered, no rule changed
     TEMPORAL_SPLIT_UNSTABLE: >-
-      6 of 8 expert-folds fall outside the [0.005, 0.02] band of the chronological split (STABLE only for GTAT on both
+      5 of 8 expert-folds fall outside the [0.005, 0.02] band of the chronological split (STABLE only for GTAT on both
       folds and SEQUENCE_LLAMA_REFERENCE on BGL). The buffer score distribution shifts within the burn-in, upward for
       SEQUENCE_LIGHTWEIGHT on HDFS (4.47%) and downward for the other four. CAL-CS-001 keeps its rule; P3.5 must treat the
-      calibrated scale as approximate.
+      calibrated scale as approximate. (Corrected on 2026-11-29: the count first read 6 of 8; the CAL-CS-001
+      artifacts give 3 STABLE and 5 UNSTABLE.)
     BGL_DOMINANT_PROTOTYPE: >-
       On BGL one prototype holds about 4,600 of the 8,192 buffer windows for both Llama experts and P2.3; the BGL
       burn-in is dominated by one repeated pattern.
