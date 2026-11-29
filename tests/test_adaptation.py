@@ -20,6 +20,8 @@ EXPERTS = ["SEMANTIC_LLAMA", "SEQUENCE_LLAMA_REFERENCE", "SEQUENCE_LIGHTWEIGHT",
 CAL_SPEC, DRIFT_SPEC = calibration.load_spec(ROOT), drift.load_spec(ROOT)
 UNC_SPEC = uncertainty.load_spec(ROOT)
 BASE_SPEC = baselines.load_spec(ROOT)
+P42_RUN = yaml.safe_load((ROOT / "configs/protocols/p4.2-run-v1.yaml").read_text(encoding="utf-8"))["eval_run"]
+P41_SIGNATURE = yaml.safe_load((ROOT / "configs/protocols/p4.1-signature-v1.yaml").read_text(encoding="utf-8"))["eval_protocol_signature"]
 EVAL_SPEC = yaml.safe_load((ROOT / "configs/protocols/eval-protocol-v1.yaml").read_text(encoding="utf-8"))["eval_protocol"]
 G1_RECORD = yaml.safe_load((ROOT / "configs/protocols/g1-signature.yaml").read_text(encoding="utf-8"))["g1_signature"]
 G3_RECORD = yaml.safe_load((ROOT / "configs/protocols/g3-signature.yaml").read_text(encoding="utf-8"))["g3_signature"]
@@ -646,8 +648,49 @@ def test_p4_1_freezes_the_locked_evaluation_before_any_label_and_has_exact_prove
     state = yaml.safe_load((ROOT / "configs/active-state.yaml").read_text(encoding="utf-8"))["active_state"]
     assert EVAL_SPEC["gates"] == {g: state["gates"][g] for g in EVAL_SPEC["gates"]}
     update = EVAL_SPEC["roadmap_update"]
-    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / P41_SIGNATURE["roadmap_update"]["previous_workbook"]
     assert sha256_file(before_path) == update["from_sha256"] == G1_RECORD["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is False
+
+
+
+def test_p4_1_signature_binds_the_frozen_protocol_and_its_workbook_update():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    protocol = P41_SIGNATURE["protocol"]
+    assert sha256_file(ROOT / protocol["path"]) == protocol["sha256"]  # any edit needs a new protocol version
+    assert P41_SIGNATURE["signed_by"] == "RESEARCHER" and P41_SIGNATURE["payload"] == EVAL_SPEC["signature_payload"]
+    update = P41_SIGNATURE["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / P42_RUN["roadmap_update"]["previous_workbook"]
+    assert sha256_file(before_path) == update["from_sha256"] == EVAL_SPEC["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is False
+
+
+
+def test_p4_2_run_registry_opens_the_locked_run_without_labels():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    assert P42_RUN["labels_opened"] is False and list(P42_RUN["steps"]) == ["A_view", "B_score", "C_predictions",
+                                                                           "D_labels_and_metrics"]
+    update = P42_RUN["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    assert sha256_file(before_path) == update["from_sha256"] == P41_SIGNATURE["roadmap_update"]["to_sha256"]
     assert sha256_file(after_path) == update["to_sha256"]
     books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
     before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
