@@ -1,0 +1,26 @@
+# G1 (ADAPTATION_READY) decision. Signed by the researcher in the project chat on 2026-11-29 ("G1 passed, limits
+# stated"), on the evidence package g1-evidence-v1.yaml; recorded here by the coding agent, which does not sign gates.
+g1_signature:
+  gate: G1
+  decision: PASSED
+  signed_by: RESEARCHER
+  signed_on: '2026-11-29'
+  roadmap_update:
+    id: G1-SIGNATURE-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--G3-signed.xlsx
+    previous_projection: docs/history/excel-roadmap--G3-signed.yaml
+    from_sha256: 988cfac3e63781b391369499c6e1c5a64df114c54c332dd7e318b11bb68be862
+    to_sha256: 556a580442296682ea522684bfa5da346c7487735e08e962193686d6e354cbcf
+    changed_cells:
+      Gates!G6: {before: Not passed, after: Passed}
+      Gates!H6: {before: —, after: configs/protocols/g1-signature.yaml}
+    gate_signature_created: true
+  basis:
+    evidence: {path: configs/protocols/g1-evidence-v1.yaml, sha256: 453bd7e8ae8dc026e6c8064da44b82b2d70cdace02dd8bf2d220ddd8f1f49ce5}
+  scope: [FOLD-TARGET-ARCH-HDFS, FOLD-TARGET-ARCH-BGL]  # ARCH-HADOOP is source-only (EXC-007); its rejected buffer (EXC-003) is out of scope
+  limitations:  # accepted by the researcher as stated limitations; each must appear in the final report
+    - CALIBRATION_NOT_TEMPORALLY_STABLE: 5 of 8 expert-folds fail the chronological-split band of CAL-CS-001
+    - CONTAMINATION_NOT_MEASURED: the 5% buffer contamination bound is an approved assumption, verified only in P4.5
+    - ZERO_TOPOLOGY_THRESHOLD: any topology value unseen in the buffer sends an evaluation block to DRIFT_REVIEW
+  meaning: G1 is PASSED with these limitations. Target labels may be read only in the locked final evaluation (P4.2),
+    once, under the P4.1 protocol; silent recalibration stays forbidden, and DRIFT_REVIEW never recalibrates.

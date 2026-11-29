@@ -1,0 +1,67 @@
+# G1 (ADAPTATION_READY) evidence package. Assembled by the coding agent on 2026-11-29 from the signed P1.6 contract
+# and the accepted P3.2-P3.5 receipts; it signs nothing. No target label was read to assemble it. The researcher
+# decides G1; until then G1 stays NOT_PASSED and target labels stay closed.
+g1_evidence:
+  gate: G1
+  decision: PENDING_RESEARCHER
+  assembled_on: '2026-11-29'
+  required_evidence: Normal burn-in assumption, contamination bound, local-memory/calibration tests  # workbook Gates!C6
+  forbidden_before_pass: Use target labels or silent recalibration  # workbook Gates!D6
+  scope:
+    folds: [FOLD-TARGET-ARCH-HDFS, FOLD-TARGET-ARCH-BGL]
+    note: the ARCH-HADOOP buffer is REJECTED (EXC-003) and ARCH-HADOOP is source-only (EXC-007), so it is not a target
+      fold and its rejection does not enter this G1 decision
+  basis:  # file SHA-256 as read
+    buffer_contract: {path: configs/protocols/target-buffer-v1.yaml, sha256: 1a365047956549e19ba1f75afde45e6c7dba2039de9624815f6780435a99d987}
+    g0_signatures: {path: configs/protocols/g0-signatures.yaml, sha256: 5f373819420366834fd05e3f98de0a398c0c10d2c9be8b3d9d9cedd67f9479ff}
+    exceptions: {path: configs/protocols/leak-cs-001-exceptions.yaml, sha256: a776bdc7bba04f6a94f892d156c421440ff535f21e39710216dc2b181f79c17a}
+    memory_contract: {path: configs/protocols/adapt-mem-v1.yaml, sha256: a651c8217716a87b0ac3d4f424c481a73bbb0de76f17e487278ea37a9dc590b2}
+    statistics_receipt: {path: configs/protocols/adapt-mem-statistics-v1.yaml, sha256: de456ea19d170040c2858b89a367e9192f407729882fc3542bffb8f593a85cb7}
+    adaptation_receipt: {path: configs/protocols/p3.2-p3.4-receipt-v1.yaml, sha256: 86a9ed4771fff0981ce0f5bdd6de5a8e2c76be9d17c9145e5dc74b446c865e9b}
+    uncertainty_receipt: {path: configs/protocols/p3.5-receipt-v1.yaml, sha256: 54ed830987504ab711665d589b9b4a48485a706a82b34d34e42861a6ab7ad8a9}
+    calibration_spec: {path: configs/protocols/cal-cs-v1.yaml, sha256: c9fa7bd179c9fb5d3a10f0470ab21a47f152a854e558e4fcb97bc44675a6a646}
+    drift_spec: {path: configs/protocols/drift-cs-v1.yaml, sha256: 90d148694355863ed3eb73665e9767e62ac4fe61a1e786a7f7f869ff442a6ee1}
+    uncertainty_spec: {path: configs/protocols/unc-cs-v1.yaml, sha256: ec2ad27bd642ccfbd0ac14944a676de1f1338c34e883d749e01c993666bb7ee9}
+    explanation_receipt: {path: configs/protocols/p3.8-receipt-v1.yaml, sha256: d364d00fd4861759a56b59c5d7bdac8b68d92de09bb89924fecf9fc165feb798}
+
+  items:
+    normal_burn_in:
+      status: PRESENT
+      evidence: the buffer is a label-blind chronological prefix with label-free readiness minima (ADAPT-INPUT-001),
+        approved by the researcher at G0 (P1.6 payload); both target buffers are ACCEPTED, and the frozen memory was
+        built only after each buffer matched its G0 identity (buffers_match_g0, ADAPT-MEM-001 check_buffer)
+    contamination_bound:
+      status: DECLARED_ASSUMPTION
+      bound: 0.05  # target-buffer-v1.yaml contamination.declared_bound_fraction
+      evidence: an operational assumption approved at G0, not a measured quantity; measuring it needs target labels, so
+        it is checked only at the final evaluation boundary (ROB-CONTAM-001, P4.5)
+    local_memory_tests:
+      status: PRESENT
+      evidence: both fold memories are FROZEN (memory.json binds statistics, prototypes and buffer_scores), written once,
+        read-only and re-hashed on every read; tests/test_target_memory.py and tests/test_adaptation.py pass
+    calibration_tests:
+      status: PRESENT_WITH_ISSUE
+      evidence: CAL-CS-001 anchors reproduced 8/8 and ranking preserved 8/8; the chronological split is STABLE 3/8 and
+        UNSTABLE 5/8; several methods alert above 1% on the later buffer half (EXPL-CS-001)
+    drift_and_recalibration:
+      status: PRESENT
+      evidence: DRIFT-CS-001 thresholds come from 64 leave-block-out buffer blocks per fold; DRIFT_REVIEW is an output
+        for review and never recalibrates (drift-cs-v1.yaml on_drift); every adaptation artifact is written once
+    uncertainty_and_abstention:
+      status: PRESENT
+      evidence: UNC-CS-001 abstains only on insufficient evidence; no buffer window fails the quorum
+    target_labels_not_read:
+      status: PRESENT
+      evidence: every P3.2-P3.8 receipt records target_labels_read false; the buffer contract exposes no label
+        (label_exposure all false)
+
+  open_issues:
+    - CALIBRATION_NOT_TEMPORALLY_STABLE: 5 of 8 expert-folds fail the preregistered chronological-split band, so the
+        buffer calibration may not hold over the evaluation period
+    - CONTAMINATION_NOT_MEASURED: the 5% bound is an approved assumption, verified only in P4.5
+    - ZERO_TOPOLOGY_THRESHOLD: any component, severity or location unseen in the buffer sends an evaluation block to
+        DRIFT_REVIEW
+  decision_options:  # the researcher may also decide otherwise, with reasons
+    PASSED: the open issues are accepted as stated limitations; target labels may then be read only in the locked
+      final evaluation (P4.2), once, under the P4.1 protocol
+    NOT_PASSED: target labels stay closed; P4.2 cannot compute labeled metrics until a new G1 decision
