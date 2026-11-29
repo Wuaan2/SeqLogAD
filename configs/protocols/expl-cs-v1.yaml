@@ -1,0 +1,80 @@
+# EXPL-CS-001 (P3.8) G3 evidence and the alert explanation contract. Declared on 2026-11-29, before the FUS-GATE-001
+# gate was trained and before any synthetic score was summarised (the P2.1-P2.3 synthetic pass had finished on Colab
+# but its scores were not downloaded or read). Known at writing: the DIV-P2-001 report (the signed G2 basis) and the
+# FUS-BASE-001, UNC-CS-001 and CAL-CS-001 buffer reports. The researcher chose the two open designs in the project
+# chat on 2026-11-29: evidence = DIV-P2-001 plus the synthetic episodes, threshold = buffer q99 per method.
+expl_cs:
+  id: EXPL-CS-001
+  version: '1.0'
+  task: P3.8
+  status: PREREGISTERED
+  authorized_by: RESEARCHER  # project chat, 2026-11-29: "làm phần 2 phần 3 đi" and the two design answers
+  authorized_on: '2026-11-29'
+  roadmap_update:
+    id: P3.8-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--P3.7-in-progress.xlsx
+    previous_projection: docs/history/excel-roadmap--P3.7-in-progress.yaml
+    from_sha256: 945ce5462df1bf395049c471b85f7901fe6a6403079572d69e7b2c2c8311ff44
+    to_sha256: 3d5007955d97b4badbebcfea4065c57c73b7f0eefda8ab83f49deba76f7ad318
+    changed_cells:
+      Task Register!K28: {before: Not started, after: In progress}
+    gate_signature_created: false
+  depends_on: [P3.1, P3.6, P3.7]  # P3.7 is EXPLORATORY (P3.7-EXPLORATORY-001); P3.8 runs once the gate is frozen
+  folds: [FOLD-TARGET-ARCH-HDFS, FOLD-TARGET-ARCH-BGL]
+  methods: [SINGLE_SEMANTIC_LLAMA, SINGLE_SEQUENCE_LLAMA_REFERENCE, SINGLE_SEQUENCE_LIGHTWEIGHT,
+            SINGLE_GTAT_STRUCTURAL_TEMPORAL, EQUAL_WEIGHT, TRANSFORMER_ENCODER, ISOLATION_FOREST, GATE]
+  inputs:
+    baselines: FUS-BASE-001 buffer predictions
+    gate: FUS-GATE-001 (held-out episode report and buffer predictions); EXPLORATORY
+    labeled_source_evidence: docs/reports/DIV-P2-001.json  # cited, never recomputed; no label is read here
+
+  threshold:  # frozen now, before any gate score is seen
+    rule: BUFFER_Q99_PER_METHOD
+    value: the 99th percentile (linear) of the method's own score over its SCORED buffer windows of the fold
+    alert: a SCORED window whose score is above the threshold
+    budget: 1% of normal buffer windows for every method
+
+  g3_evidence:
+    equal_weight_vs_singles: the DIV-P2-001 ALL_FOUR equal-weight combination against the best single per fold
+      (folds.<fold>.labeled.<source>.combinations.ALL_FOUR, fields delta_ap_vs_best and delta_ci); reported as found,
+      including a negative delta; DIV-P2-001 normalises by mid-rank percentile, not by CAL-CS-001
+    gate_vs_equal_weight: FUS-GATE-001 held-out-episode AUROC of mutated vs CLEAN copies, per episode and mutation
+    false_alert_stability: thresholds fitted on the chronologically first half of the buffer windows (target rank);
+      the alert rate of each method on the second half
+    episode_stability: per fold, max minus min of the gate's held-out AUROC over the three episodes, per mutation
+    complementarity:  # label-free, on the buffer, between the four singles
+      spearman_rho: rank correlation of the calibrated scores
+      alert_overlap: Jaccard index of the alert sets at the frozen thresholds
+      disagreement: share of windows where exactly one of a pair alerts
+  g3_recommendation:  # the researcher signs G3; the agent never does
+    scope: adaptive fusion (the gate) against equal weighting, as the protocol defines G3
+    cap: PARTIAL at most, because G2 is PARTIAL and the gate evidence is synthetic (EXPLORATORY)
+    PARTIAL: the gate's held-out AUROC is at least EQUAL_WEIGHT's for every episode and mutation of both folds, and
+      the gate's second-half alert rate is at most EQUAL_WEIGHT's plus 0.005 in both folds
+    NOT_SHOWN: otherwise
+    note: equal_weight_vs_singles is reported next to the recommendation and does not enter the rule
+
+  explanation:  # the alert explanation contract, one record per ALERT or UNKNOWN_REVIEW window of a fused method
+    methods: [EQUAL_WEIGHT, GATE]
+    fields: [method, fold_id, target_record_id, state, score, threshold, weights, contributions, top_expert,
+             evidence, localisation, abstain_reason]
+    state: ALERT (score above the threshold) or UNKNOWN_REVIEW (below the UNC-CS-001 quorum)
+    weights: per SCORED expert; EQUAL_WEIGHT 1/k; GATE the family weight split equally over the family's SCORED
+      experts; they sum to 1
+    contributions: weight x calibrated score per SCORED expert
+    top_expert: the SCORED expert with the largest contribution
+    evidence: the top expert's EVID-CS-001 evidence items for the window (non-empty for an ALERT)
+    localisation: the target rank and the window's record ids
+    abstain_reason: the UNC-CS-001 reason (QUORUM, or the experts' reasons) for UNKNOWN_REVIEW; null for an ALERT
+    validator: every record has every field; weights sum to 1 within 1e-6; top_expert is the largest contribution;
+      localisation matches target_record_id; abstain_reason is present exactly for UNKNOWN_REVIEW
+    examples: every ALERT and UNKNOWN_REVIEW window of the buffer for both methods; all must pass the validator
+
+  output:
+    artifact: data/processed/adaptation/EXPL-CS-001/<fold>/  # artifact.json, thresholds, explanations, complementarity
+    binds: [FUS-BASE-001, FUS-GATE-001, UNC-CS-001 and CAL-CS-001 artifact SHA-256, DIV-P2-001.json SHA-256, this
+      spec's SHA-256, builder SHA-256]
+  forbidden:
+    - reading any source or target label (DIV-P2-001 is cited from its frozen report)
+    - changing the threshold rule, the recommendation rule or the contract after a gate score has been seen
+    - an agent signing G3, or a claim that fusion is superior (G3 forbids it before PASS; the gate is EXPLORATORY)

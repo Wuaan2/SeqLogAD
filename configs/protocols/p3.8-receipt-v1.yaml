@@ -1,0 +1,54 @@
+# Completion receipt for P3.8 (EXPL-CS-001). Recorded by the coding agent after the build and a self-review with an
+# independent recomputation; it signs nothing. The researcher accepted the task in the project chat on 2026-11-29
+# ("Accept, write receipt"). G3 is NOT signed: the recommendation below is for the researcher. The artifacts live
+# outside git; this file binds their hashes. Re-check: seqlogad.adaptation.store.load_artifact(<root>, 'EXPL-CS-001', <fold>).
+expl_receipt:
+  task: P3.8
+  accepted_by: RESEARCHER
+  accepted_on: '2026-11-29'
+  roadmap_update:
+    id: P3.8-DONE-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--P3.8-in-progress.xlsx
+    previous_projection: docs/history/excel-roadmap--P3.8-in-progress.yaml
+    from_sha256: 0b681d5a5a51235f024d85d7160ac744acb45800d3cdfc60ec54fe67ff31c368
+    to_sha256: 9c4eda1026c3d37485cf9ead9f2d57e05f8fbb9f5d992cf7db34f715879d9bf8
+    changed_cells:
+      Task Register!K28: {before: In progress, after: Done}  # P4.1 (K29) was already Waiting researcher
+    gate_signature_created: false
+  target_labels_read: false
+  source_labels_read: false  # DIV-P2-001 is cited from its frozen report
+  built_on: '2026-11-29'
+  storage: data/processed/adaptation/EXPL-CS-001/<fold_id>/
+  spec_sha256: b4a7abb79d95dee887031bbf7154d39b9ac02307edf17ce26188276981d57442  # expl-cs-v1.yaml
+  builder_sha256: 84739804cdcc0f3eb04fca3b10b78585930e7d262c388a5ba0513977e132a3fd  # src/seqlogad/adaptation/explanation.py
+  div_report_sha256: 7af1b8bf5e328e14e8ddb1bc83c3fa6a39d01d2d791462d9b0b72aa6fc8e96db  # docs/reports/DIV-P2-001.json as read
+  folds:
+    FOLD-TARGET-ARCH-HDFS:
+      artifact_json_sha256: c9b32665e37f4dd8f3d510d10d1c0245399f18f90b98d97b78ea07854377d88f
+      explanations_sha256: 02d3cd34829c84477cc2cafb25f57fad723af5658b1f01980a1e564d2753aef0
+      explanations: {EQUAL_WEIGHT/ALERT: 82, GATE/ALERT: 82}  # every record passes the contract; no UNKNOWN_REVIEW window
+      gate_cells_at_least_equal_weight: 6 of 9
+      second_half_alert_rate: {GATE: 0.0066, EQUAL_WEIGHT: 0.0256}
+      equal_weight_vs_singles: {source: ARCH-BGL, best_single: SEQUENCE_LLAMA_REFERENCE, delta_ap_vs_best: 0.182, delta_ci: [0.081, 0.304]}
+    FOLD-TARGET-ARCH-BGL:
+      artifact_json_sha256: 37e2bb2ac52354a93ab014518e291d3e76264205171f59f94efa4db798eb187f
+      explanations_sha256: d3419657450b1ae1a041aa889f91ade88c27ff13dd3b17d825056436d60048da
+      explanations: {EQUAL_WEIGHT/ALERT: 82, GATE/ALERT: 82}
+      gate_cells_at_least_equal_weight: 7 of 9
+      second_half_alert_rate: {GATE: 0.0071, EQUAL_WEIGHT: 0.0071}
+      equal_weight_vs_singles: {source: ARCH-HDFS, best_single: SEQUENCE_LLAMA_REFERENCE, delta_ap_vs_best: -0.170, delta_ci: [-0.310, -0.028]}
+  g3_recommendation: NOT_SHOWN  # the gate is below EQUAL_WEIGHT in 5 of 18 cells; its false-alert check passes
+  g3_signed: false  # G3 stays NOT_PASSED until the researcher signs it
+  verification: an independent recomputation from the input parquet files (no seqlogad code) reproduced every
+    threshold, alert count, second-half rate, gate cell count and all 328 explanations (weights sum to 1, the top
+    expert is the largest contribution, the contributions sum to the fused score)
+  findings:  # label-free; no rule changed
+    TIED_SCORES_AT_THE_THRESHOLD: alerts are scores above q99, so a single with many tied scores alerts far less than
+      1% (SEMANTIC_LLAMA 0 on HDFS and 59 on BGL; SEQUENCE_LIGHTWEIGHT 5 on BGL)
+    SINGLES_RARELY_ALERT_TOGETHER: the alert Jaccard index between singles is 0 on HDFS and 0.01-0.07 on BGL; the two
+      sequence experts are negatively rank-correlated on the BGL buffer (rho -0.52)
+    BUFFER_DRIFT_IN_ALERT_RATES: several methods alert well above 1% on the later buffer half (on HDFS ISOLATION_FOREST
+      6.1%, SEQUENCE_LIGHTWEIGHT 4.5%, EQUAL_WEIGHT 2.6%), consistent with the CAL-CS-001 temporal-split finding
+    IN_SAMPLE_BASELINES: TRANSFORMER_ENCODER and ISOLATION_FOREST were fitted on the buffer, so their thresholds and
+      later-half rates are in-sample
+    GATE_TOP_EXPERT: the gate's alerts are led by GTAT_STRUCTURAL_TEMPORAL (82 of 82 on HDFS, 70 of 82 on BGL)
