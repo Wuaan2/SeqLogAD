@@ -31,7 +31,7 @@ which criteria hold; it may not declare a gate passed.
 ## Current state
 
 `CURRENT_PHASE = P2_COMPLETE` · `G0 = PASSED` (signed 2026-09-06) · `G2 = PARTIAL` (signed 2026-11-22) ·
-`NEXT_AUTHORIZED_TASK = P3.7` (in progress, EXPLORATORY, FUS-GATE-001; G2 stays PARTIAL); P2.PRE–P2.7 Done on seed 42, frozen as P2-FREEZE-001; P3.1–P3.6 Done (ADAPT-MEM-001, CAL-CS-001, DRIFT-CS-001, UNC-CS-001, FUS-BASE-001) ·
+`NEXT_AUTHORIZED_TASK = P4.1` (waiting researcher); P2.PRE–P2.7 Done on seed 42, frozen as P2-FREEZE-001; P3.1–P3.6 and P3.8 Done (ADAPT-MEM-001, CAL-CS-001, DRIFT-CS-001, UNC-CS-001, FUS-BASE-001, EXPL-CS-001); P3.7 Done as EXPLORATORY (FUS-GATE-001, G2 stays PARTIAL); G3 unsigned (recommendation NOT_SHOWN) ·
 `G1, G3, G4 = NOT_PASSED` · `EXC-003` blocks G1 for the ARCH-HADOOP fold.
 
 ## Retired routing
