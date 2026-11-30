@@ -41,3 +41,18 @@ def test_burn_in_counts_keep_counts_only_and_skip_unlabelled():
     out = burn_in_counts(np.array([1, 0, 0, -1]), np.array([0, 0, 1, 1]), "BGL_LINE")
     assert out["early_segment"] == {"total": 4, "positive": 1, "unlabelled": 1, "positive_share": 1 / 3, "unit": "BGL_LINE"}
     assert out["buffer_window_targets"]["positive_share"] == 0.5
+
+
+def test_ablation_fuses_a_subset_with_quorum_and_recalibrates_raw_scores():
+    from seqlogad.adaptation.ablation import fused, recalibrated
+
+    states = pl.DataFrame({"expert_id": ["A", "B", "C", "A", "B", "C"], "target_rank": [1, 1, 1, 2, 2, 2],
+                           "expert_state": ["SCORED", "SCORED", "SCORED", "SCORED", "UNKNOWN_REVIEW", "SCORED"],
+                           "reason": [None, None, None, None, "LOW_COVERAGE", None],
+                           "score_calibrated": [0.2, 0.4, 0.9, 0.6, None, 0.1]})
+    out = {r["target_rank"]: r for r in fused(states, ["A", "B"], 2).iter_rows(named=True)}
+    assert abs(out[1]["score"] - 0.3) < 1e-12 and out[2]["status"] == "UNKNOWN_REVIEW" and out[2]["score"] is None
+    entries = {"A": {"status": "CALIBRATED", "low": 1.0, "high": 3.0}, "B": {"status": "INSUFFICIENT_REFERENCE"}}
+    raw = pl.DataFrame({"expert_id": ["A", "B"], "target_rank": [1, 1], "status": ["VALID", "VALID"], "score_raw": [2.0, 5.0]})
+    rows = {r["expert_id"]: r for r in recalibrated(raw, entries).iter_rows(named=True)}
+    assert rows["A"]["score_calibrated"] == 0.5 and rows["B"]["reason"] == "UNCALIBRATED"

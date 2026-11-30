@@ -1,0 +1,35 @@
+# ABL-CS-001 (P4.3) run registry. Opened by the researcher on 2026-12-01 ("Làm tiếp P4.3") after ABL-PROTO-001 was
+# approved (configs/protocols/p4.3-p4.5-prereg-v1.yaml, commit 90aab4d). This file records receipts and changes no rule.
+ablation_run:
+  id: ABL-CS-001
+  task: P4.3
+  protocol: configs/protocols/p4.3-p4.5-prereg-v1.yaml  # ablation section, ABL-PROTO-001
+  opened_by: RESEARCHER
+  opened_on: '2026-12-01'
+  labels_opened: false  # the EVAL-CS-001 label step has not run; these predictions precede it (DECISION 0)
+  storage: data/processed/evaluation/ABL-CS-001/<fold>/predictions/
+  roadmap_update: none yet  # the workbook status of P4.3 is changed only on the researcher's request
+
+  receipts:
+    predictions:  # recorded 2026-12-01, label-free, CPU
+      builder: src/seqlogad/adaptation/ablation.py
+      inputs: EVAL-CS-001 stage-C expert states and windows, CAL-CS-001, UNC-CS-001 (quorum 2), EXPL-CS-001, the
+        FUS-BASE buffer states, and the seed-42 DIV-P2-001 held-out source evidence (sha256 checked against
+        docs/reports/DIV-P2-001.json)
+      artifact_json_sha256:
+        FOLD-TARGET-ARCH-HDFS: 4badaf4a413b273c9e55a1d57f33f7be3ced0668a673f3dd36379a9df94a82ec
+        FOLD-TARGET-ARCH-BGL: e78812ce5d5aa47e4a7272dd0a629c1c96ebd33efea68662d051c8fb6b15290c
+      reproduction_check: the same functions rebuild the four-expert EQUAL_WEIGHT; its scores equal stage C exactly and
+        its buffer q99 equals the EXPL-CS-001 threshold (HDFS 0.6266, BGL 0.5303)
+      source_anchors: every expert CALIBRATED on 4,597-4,608 source units per fold (minimum 1,000)
+      window_alerts_at_own_threshold:  # alerts / 8,192 windows; reference EQUAL_WEIGHT: HDFS 109, BGL 524
+        FOLD-TARGET-ARCH-HDFS: {MINUS_SEMANTIC: 125, MINUS_SEQUENCE: 117, MINUS_GTAT: 93, NO_TARGET_ADAPTATION: 2340}
+        FOLD-TARGET-ARCH-BGL: {MINUS_SEMANTIC: 693, MINUS_SEQUENCE: 384, MINUS_GTAT: 454, NO_TARGET_ADAPTATION: 6360}
+      unknown_review_windows:
+        FOLD-TARGET-ARCH-BGL: {MINUS_SEMANTIC: 202, MINUS_GTAT: 202}  # the 202 windows where P2.2 and P2.3 are LOW_COVERAGE
+          # leave one scored expert once a third is removed, below quorum 2
+      observation_before_labels: without target adaptation the source q99 threshold alerts on 28.6% (HDFS) and 77.6%
+        (BGL) of evaluation windows, against 1.3% and 6.4% for the reference; recorded before any label is opened
+      optional_variants: BASE_SEMANTIC and BASE_SEQUENCE need a Colab GPU pass; NOT_RUN unless it finishes before the
+        EVAL-CS-001 label step
+  metrics: pending the single EVAL-CS-001 label opening
