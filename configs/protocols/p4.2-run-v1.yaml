@@ -1,0 +1,27 @@
+# EVAL-CS-001 (P4.2) run registry of the locked target evaluation. Opened by the researcher on 2026-11-29 ("Open
+# P4.2"). The protocol is EVAL-PROTO-001 as signed (configs/protocols/p4.1-signature-v1.yaml); this file registers the
+# run steps and their order and changes no rule. Each step's receipt is added here when it is accepted.
+eval_run:
+  id: EVAL-CS-001
+  task: P4.2
+  protocol: configs/protocols/eval-protocol-v1.yaml  # EVAL-PROTO-001, sha256 bound by the P4.1 signature
+  opened_by: RESEARCHER
+  opened_on: '2026-11-29'
+  roadmap_update:
+    id: P4.2-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--P4.1-done.xlsx
+    previous_projection: docs/history/excel-roadmap--P4.1-done.yaml
+    from_sha256: c3a46c9ba0d6a4ea911de3b1e2efcfd8edee93a95b7df29a4dd00be22b67137c
+    to_sha256: 746f35e3b204454c33e9deb9ade49e2f571daf79bfd6cb5511e1945dc41b608a
+    changed_cells:
+      Task Register!K30: {before: Waiting researcher, after: In progress}
+    gate_signature_created: false
+  steps:  # in order; a step runs only after the one before it is complete
+    A_view: the 8,192 label-blind evaluation windows per fold, their messages and GTAT graphs (CPU, local)
+    B_score: P2.3, P2.2, P2.1 on a Colab L4 (resumable), then P2.4 on the local CPU
+    C_predictions: CAL-CS-001, UNC-CS-001, FUS-BASE-001, FUS-GATE-001 and the EXPL-CS-001 thresholds applied to the
+      scored windows; every method's predictions written and hashed in a prediction manifest
+    D_labels_and_metrics: target labels opened once per fold (open_labels, scope FINAL_EVALUATION) after the manifest
+      hash is recorded; metrics, cluster-bootstrap CIs and explanations
+  labels_opened: false
+  storage: data/processed/evaluation/EVAL-CS-001/<fold>/

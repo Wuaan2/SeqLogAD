@@ -50,9 +50,9 @@ def memory_table(root, fold_id, component, name):
     return pl.read_parquet(Path(root) / MEMORY_ROOT / fold_id / component / f"{name}.parquet")
 
 
-def write_artifact(root, artifact_id, fold_id, tables, manifest):
+def write_artifact(root, artifact_id, fold_id, tables, manifest, base=ADAPT_ROOT):
     """Write one fold of an artifact once; every file is hashed into artifact.json and made read-only."""
-    out = Path(root) / ADAPT_ROOT / artifact_id / fold_id
+    out = Path(root) / base / artifact_id / fold_id
     if out.exists():
         raise AdaptationError(f"{out} exists; {artifact_id} is written once")
     staging = out.with_name(fold_id + ".building")
@@ -73,9 +73,9 @@ def write_artifact(root, artifact_id, fold_id, tables, manifest):
     return out
 
 
-def load_artifact(root, artifact_id, fold_id):
+def load_artifact(root, artifact_id, fold_id, base=ADAPT_ROOT):
     """Read an artifact's manifest after re-hashing every file it lists."""
-    out = Path(root) / ADAPT_ROOT / artifact_id / fold_id
+    out = Path(root) / base / artifact_id / fold_id
     if not (out / "artifact.json").exists():
         raise AdaptationError(f"{fold_id}: {artifact_id} is not built")
     manifest = json.loads((out / "artifact.json").read_text(encoding="utf-8"))
