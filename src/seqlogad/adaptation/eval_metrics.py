@@ -1,8 +1,9 @@
 """EVAL-CS-001 (P4.2) stage D: the one label opening per fold, then the metrics of EVAL-PROTO-001.
 
 `open` reads the target labels once per fold through seqlogad.protocol.labels.open_labels (scope FINAL_EVALUATION),
-only after the stage-C prediction manifest exists; it keeps the TARGET_EVALUATION units and their incidents and writes
-them once with the prediction-manifest hash and the label-access audit line. A second opening is refused. `metrics`
+only after the stage-C prediction manifest exists; it keeps the TARGET_EVALUATION units and their incidents, plus the
+burn-in label counts CONTAM-PROTO-001 needs (counts only, no per-unit burn-in label), and writes them once with the
+prediction-manifest hash and the label-access audit line. A second opening is refused. `metrics`
 reads only those stored labels and the stage-C predictions: AP (primary), PR-AUC, AUROC, FAR at the frozen threshold
 and at recall 0.5/0.8, time to detect (an upper bound set by the sampling), latency, abstention (three views and
 risk-coverage), drift share, and the paired cluster-bootstrap intervals. Nothing is scored again.
@@ -74,9 +75,25 @@ def runs(labels):
     return list(zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1) - 1))
 
 
+REASON = "EVAL-CS-001 P4.2 locked evaluation ({}) and CONTAM-PROTO-001 burn-in label counts"
+
+
+def burn_in_counts(early_labels, buffer_labels, unit):
+    """Label counts only (CONTAM-PROTO-001, DECISION 8): the EARLY segment's units and the buffer windows' targets.
+    Each input holds 1 (anomalous), 0 (normal) or -1 (no label)."""
+    def count(values):
+        values = np.asarray(values)
+        known, positive = int((values >= 0).sum()), int((values == 1).sum())
+        return {"total": int(values.size), "positive": positive, "unlabelled": int(values.size) - known,
+                "positive_share": positive / known if known else None}
+    return {"early_segment": dict(count(early_labels), unit=unit), "buffer_window_targets": count(buffer_labels)}
+
+
 def open_fold_labels(root, repo_root, fold_id, opener=open_labels):
-    """Open the fold's target labels once, after the prediction manifest; keep TARGET_EVALUATION; write once."""
-    from seqlogad.protocol.chronology import SEG_LATE, SEG_MID, load_stream_frame
+    """Open the fold's target labels once, after the prediction manifest; keep TARGET_EVALUATION units and the
+    burn-in label counts of CONTAM-PROTO-001; write once."""
+    from seqlogad.adaptation.store import memory_table
+    from seqlogad.protocol.chronology import SEG_EARLY, SEG_LATE, SEG_MID, load_stream_frame
     from seqlogad.sequence.prepare import _sequence_id
 
     spec = load_spec(repo_root)
@@ -88,8 +105,9 @@ def open_fold_labels(root, repo_root, fold_id, opener=open_labels):
     if _folder(root, fold_id, "labels").exists() or any(
             e["architecture_id"] == target and e["scope"] == "FINAL_EVALUATION" for e in opened):
         raise AdaptationError(f"{fold_id}: the target labels were already opened; they are opened once")
-    frame = load_stream_frame(root, target).filter(pl.col("segment").is_in([SEG_MID, SEG_LATE])).sort("rank")
-    frame = frame.select("rank", "effective_ts", "gid")
+    stream = load_stream_frame(root, target).select("rank", "effective_ts", "gid", "segment").sort("rank")
+    frame = stream.filter(pl.col("segment").is_in([SEG_MID, SEG_LATE])).drop("segment")
+    buffer_ranks = memory_table(root, fold_id, "statistics", "windows")["target_rank"]
     if target == "ARCH-HDFS":
         from seqlogad.protocol.chronology import stream_directory
 
@@ -97,8 +115,14 @@ def open_fold_labels(root, repo_root, fold_id, opener=open_labels):
         index = json.loads((stream_directory(root, target) / "stream-index.json").read_text(encoding="utf-8"))
         if len(blocks) != index["grouping_units_declared"]:
             raise AdaptationError(f"{target}: {len(blocks)} blocks scanned, the stream declares {index['grouping_units_declared']}")
-        reason = f"EVAL-CS-001 P4.2 locked evaluation ({spec['id']}); prediction manifest {manifest_sha}"
+        reason = f"{REASON.format(spec['id'])}; prediction manifest {manifest_sha}"
         label = dict(opener(root, target, scope=LabelAccessScope.FINAL_EVALUATION, reason=reason))
+        early = (stream.filter(pl.col("gid") >= 0).group_by("gid")
+                 .agg((pl.col("segment") == SEG_EARLY).all().alias("early")).filter(pl.col("early"))["gid"])
+        buffer_gids = pl.DataFrame({"rank": buffer_ranks}).join(stream.select("rank", "gid"), on="rank", how="left")["gid"]
+        block_label = lambda gids: np.array([int(label[blocks[g]]) if g is not None and g >= 0 else -1 for g in gids])
+        burn_in = burn_in_counts(block_label(early.to_list()), block_label(buffer_gids.to_list()),
+                                 "HDFS_BLOCK_WHOLLY_IN_EARLY")
         units = (frame.filter(pl.col("gid") >= 0).group_by("gid")
                  .agg(pl.len().alias("records"), pl.col("effective_ts").min().alias("first_ts"),
                       pl.col("effective_ts").max().alias("last_ts"))
@@ -110,13 +134,17 @@ def open_fold_labels(root, repo_root, fold_id, opener=open_labels):
         incidents = units.filter(pl.col("label")).select(pl.col("unit_id").alias("incident_id"), "first_ts", "last_ts")
         tables = {"units": units, "incidents": incidents}
     else:
-        lines = frame.join(bgl_lines(root, target), on="rank", how="left", validate="1:1")
-        reason = f"EVAL-CS-001 P4.2 locked evaluation ({spec['id']}); prediction manifest {manifest_sha}"
-        by_line = np.zeros(int(lines["line"].max()) + 1, dtype=np.int8) - 1
+        line_of = bgl_lines(root, target)
+        lines = frame.join(line_of, on="rank", how="left", validate="1:1")
+        reason = f"{REASON.format(spec['id'])}; prediction manifest {manifest_sha}"
+        by_line = np.zeros(int(line_of["line"].max()) + 1, dtype=np.int8) - 1
         for unit, value in opener(root, target, scope=LabelAccessScope.FINAL_EVALUATION, reason=reason):
             number = int(unit.rsplit(":", 1)[1])
             if number < by_line.size:
                 by_line[number] = value
+        early_lines = stream.filter(pl.col("segment") == SEG_EARLY).join(line_of, on="rank", how="left")["line"]
+        buffer_lines = pl.DataFrame({"rank": buffer_ranks}).join(line_of, on="rank", how="left")["line"]
+        burn_in = burn_in_counts(by_line[early_lines.to_numpy()], by_line[buffer_lines.to_numpy()], "BGL_LINE")
         values = by_line[lines["line"].to_numpy()]
         if (values < 0).any():
             raise AdaptationError(f"{fold_id}: {int((values < 0).sum())} evaluation lines have no label")
@@ -135,9 +163,11 @@ def open_fold_labels(root, repo_root, fold_id, opener=open_labels):
                 "prediction_manifest_sha256": manifest_sha, "label_access": access, "spec_sha256": spec["sha256"],
                 "builder_sha256": sha256_file(Path(__file__)), "partition": PARTITION,
                 "evaluation_units": tables["units"].height, "positive_units": int(tables["units"]["label"].sum()),
-                "incidents": tables["incidents"].height, "target_labels_read": True}
+                "incidents": tables["incidents"].height, "target_labels_read": True,
+                "burn_in_counts": burn_in}  # CONTAM-PROTO-001 realised contamination; counts only
     write_artifact(root, f"{ARTIFACT}/{fold_id}", "labels", tables, manifest, base=EVAL_BASE)
-    return {k: manifest[k] for k in ("prediction_manifest_sha256", "evaluation_units", "positive_units", "incidents")}
+    return {k: manifest[k] for k in ("prediction_manifest_sha256", "evaluation_units", "positive_units", "incidents",
+                                     "burn_in_counts")}
 
 
 # ---------------------------------------------------------------- metrics
@@ -287,14 +317,19 @@ def fold_metrics(root, repo_root, fold_id, scores_root):
     latency["EQUAL_WEIGHT"] = latency["GATE"] = sum(latency[f"SINGLE_{e}"] for e in
                                                     ("SEMANTIC_LLAMA", "SEQUENCE_LLAMA_REFERENCE", "SEQUENCE_LIGHTWEIGHT",
                                                      "GTAT_STRUCTURAL_TEMPORAL"))
-    base = load_artifact(root, "FUS-BASE-001", fold_id)
-    latency["TRANSFORMER_ENCODER"] = base["budget"]["TRANSFORMER_ENCODER"]["score_seconds_per_window"]
-    latency["ISOLATION_FOREST"] = None  # not timed by FUS-BASE-001
+    timed = load_artifact(root, f"{ARTIFACT}/{fold_id}", "latency", base=EVAL_BASE)  # eval_latency, local CPU
+    latency.update(timed["seconds_per_window"])
+    # the four experts' receipts come from different devices, so EW and GATE sum seconds across them
+    latency_hardware = {"SINGLE_SEMANTIC_LLAMA": "COLAB_GPU", "SINGLE_SEQUENCE_LLAMA_REFERENCE": "COLAB_GPU",
+                        "SINGLE_SEQUENCE_LIGHTWEIGHT": "COLAB_GPU", "SINGLE_GTAT_STRUCTURAL_TEMPORAL": "LOCAL_CPU",
+                        "EQUAL_WEIGHT": "SUM_OF_THE_FOUR_EXPERTS_MIXED_DEVICES", "GATE": "SUM_OF_THE_FOUR_EXPERTS_MIXED_DEVICES",
+                        "TRANSFORMER_ENCODER": "LOCAL_CPU", "ISOLATION_FOREST": "LOCAL_CPU"}
     summary = {"positive_units": positives, "units": int(y.size),
                "power": "INSUFFICIENT_POWER" if positives < spec["metrics"]["minimum_positive_units"] else "SUFFICIENT",
                "oracle_best_single": oracle, "drift": predictions["drift"],
                "drift_review_share": predictions["drift"]["drift_review"] / predictions["drift"]["blocks"],
                "risk_coverage_equal_weight": risk, "latency_seconds_per_window": latency,
+               "latency_hardware": latency_hardware,
                "time_to_detect": ttd, "explanations": predictions["explanations"]}
     manifest = {"artifact_id": ARTIFACT, "stage": "D_metrics", "fold_id": fold_id,
                 "prediction_manifest_sha256": labels_manifest["prediction_manifest_sha256"],

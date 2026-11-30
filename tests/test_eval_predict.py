@@ -2,7 +2,7 @@
 import numpy as np
 import polars as pl
 
-from seqlogad.adaptation.eval_metrics import clusters, runs, time_to_detect, view_scores
+from seqlogad.adaptation.eval_metrics import burn_in_counts, clusters, runs, time_to_detect, view_scores
 from seqlogad.adaptation.eval_predict import unit_predictions
 
 
@@ -35,3 +35,9 @@ def test_runs_clusters_and_time_to_detect():
                             "unit_id": ["w0", "w1", "w2", "w3"]})
     out = time_to_detect("FOLD-TARGET-ARCH-BGL", windows, {"M": np.array([True, True, True, False])}, incidents)["M"]
     assert out["incidents_with_sampled_window"] == 2 and out["detected"] == 1 and out["median_ttd_seconds"] == 1.0
+
+
+def test_burn_in_counts_keep_counts_only_and_skip_unlabelled():
+    out = burn_in_counts(np.array([1, 0, 0, -1]), np.array([0, 0, 1, 1]), "BGL_LINE")
+    assert out["early_segment"] == {"total": 4, "positive": 1, "unlabelled": 1, "positive_share": 1 / 3, "unit": "BGL_LINE"}
+    assert out["buffer_window_targets"]["positive_share"] == 0.5

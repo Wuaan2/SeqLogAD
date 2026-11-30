@@ -25,3 +25,90 @@ eval_run:
       hash is recorded; metrics, cluster-bootstrap CIs and explanations
   labels_opened: false
   storage: data/processed/evaluation/EVAL-CS-001/<fold>/
+
+  # Receipts of the label-free steps A-C, recorded on 2026-12-01 before any target label was opened. Every artifact
+  # below re-hashed on that date (store.load_artifact); the code that built A-C and the stage-D code are in git commit
+  # fc61d49 (2026-12-01 02:05 +0700), made by the researcher before the label step.
+  receipts:
+    A_view:
+      builder: src/seqlogad/adaptation/eval_pass.py  # builder_sha256 02734e67b399... in both view manifests
+      spec_sha256: f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660  # EVAL-PROTO-001 as signed
+      label_free_audit:  # EVAL-PROTO-001 selection.label_free_audit, reported before any label is opened
+        FOLD-TARGET-ARCH-HDFS:
+          view_artifact_json_sha256: e3287eab2d13bc0702556f93835db89a54abf7b4d395d92f9d5dcbc612bc488c
+          membership_sha256: d13a985681468634f852d3927a560807f0d30457a31a3fc79d437211fe0e8ee3
+          records: 4191330
+          eligible_windows: 3938601
+          windows: 8192  # one per chronological stratum, about 1 in 512 records
+          graphs_scored: 8192
+          target_ts_span_us: [1226371506000000, 1226401669000000]  # 2008-11-11, about 8.4 hours
+          units: 8103  # blocks holding at least one sampled window
+        FOLD-TARGET-ARCH-BGL:
+          view_artifact_json_sha256: 18278838e746cfa14193f593849188fe167eb997e44f13531578ece12b7d1ea3
+          membership_sha256: f6e4c9992620e004d739ca581122aac6445cfc0e62156869c320146a368e623d
+          records: 2136584
+          eligible_windows: 2136583
+          windows: 8192  # one per chronological stratum, about 1 in 261 records
+          graphs_scored: 8188  # 4 windows have no graph; GTAT reports them as ABSTAIN
+          target_ts_span_us: [1122140384845233, 1136359508769689]  # 2005-07-23 to 2006-01-04
+          units: 8192  # target lines
+    B_score:
+      colab_zip: Phase 4/P4.2_Eval/P4.2_eval_scores.zip  # outside git
+      colab_zip_sha256: ead3099408bbed0afe1a1863c40c541da83784f9a2704e9485e79c612db307e2
+      devices: {P2.1: COLAB_GPU, P2.2: COLAB_GPU, P2.3: COLAB_GPU, P2.4: LOCAL_CPU}  # the notebook asks for an L4; the receipts do not name the device
+      checks: every receipt reproduces its expert's stored sanity score (largest difference 5.8e-7, GTAT BGL),
+        names the fold's view sha256 and records labels_read false
+      seconds_per_window:
+        FOLD-TARGET-ARCH-HDFS: {SEMANTIC_LLAMA: 0.1913, SEQUENCE_LLAMA_REFERENCE: 0.3460, SEQUENCE_LIGHTWEIGHT: 0.1422, GTAT_STRUCTURAL_TEMPORAL: 0.0009}
+        FOLD-TARGET-ARCH-BGL: {SEMANTIC_LLAMA: 0.2056, SEQUENCE_LLAMA_REFERENCE: 0.3575, SEQUENCE_LIGHTWEIGHT: 0.1414, GTAT_STRUCTURAL_TEMPORAL: 0.0036}
+      status_counts:  # windows per expert; LOW_COVERAGE and ABSTAIN become UNKNOWN_REVIEW for that expert
+        FOLD-TARGET-ARCH-HDFS: all four experts VALID on 8192 windows
+        FOLD-TARGET-ARCH-BGL: {SEQUENCE_LLAMA_REFERENCE: 202 LOW_COVERAGE, SEQUENCE_LIGHTWEIGHT: 202 LOW_COVERAGE, GTAT_STRUCTURAL_TEMPORAL: 4 ABSTAIN, SEMANTIC_LLAMA: all VALID}
+    C_predictions:
+      builder: src/seqlogad/adaptation/eval_predict.py  # builder_sha256 581843bec318... in both prediction manifests
+      prediction_manifest_sha256:  # the hash the label step must record
+        FOLD-TARGET-ARCH-HDFS: fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443
+        FOLD-TARGET-ARCH-BGL: 07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6
+      reproduction_checks:
+        FOLD-TARGET-ARCH-HDFS: {encoder_max_abs_diff: 3.8e-6, forest_refit_exact: true, gate_max_abs_diff: 0.0}
+        FOLD-TARGET-ARCH-BGL: {encoder_max_abs_diff: 1.9e-6, forest_refit_exact: true, gate_max_abs_diff: 0.0}
+      unit_rule:  # implementation choices the protocol leaves open; see pending_researcher_decisions
+        score: MEAN_OF_SCORED_SAMPLED_WINDOWS
+        status: UNKNOWN_REVIEW_WHEN_NO_SAMPLED_WINDOW_IS_SCORED
+        alert: ANY_SAMPLED_WINDOW_ALERTED
+      window_alerts_at_frozen_threshold:  # alerts / scored windows, label-free; EXPL-CS-001 nominal rate is 1% on the buffer
+        FOLD-TARGET-ARCH-HDFS: {EQUAL_WEIGHT: 109/8192, GATE: 0/8192, ISOLATION_FOREST: 88/8192, TRANSFORMER_ENCODER: 506/8192,
+          SINGLE_SEMANTIC_LLAMA: 0/8192, SINGLE_SEQUENCE_LLAMA_REFERENCE: 177/8192, SINGLE_SEQUENCE_LIGHTWEIGHT: 56/8192,
+          SINGLE_GTAT_STRUCTURAL_TEMPORAL: 3/8192}
+        FOLD-TARGET-ARCH-BGL: {EQUAL_WEIGHT: 524/8192, GATE: 321/8192, ISOLATION_FOREST: 514/8192, TRANSFORMER_ENCODER: 5298/8192,
+          SINGLE_SEMANTIC_LLAMA: 212/8192, SINGLE_SEQUENCE_LLAMA_REFERENCE: 327/7990, SINGLE_SEQUENCE_LIGHTWEIGHT: 456/7990,
+          SINGLE_GTAT_STRUCTURAL_TEMPORAL: 589/8188}
+      drift_review_blocks: {FOLD-TARGET-ARCH-HDFS: 16/16, FOLD-TARGET-ARCH-BGL: 14/16}
+      observation_before_labels: the alert rates at the frozen buffer thresholds already differ from the nominal 1%
+        (BGL encoder 64.7%, BGL GTAT 7.2%, BGL EW 6.4%; HDFS encoder 6.2%; HDFS GATE and P2.1 0%) and most drift blocks
+        are flagged, so threshold-based FAR is expected to depart from 1%; recorded here so it cannot be read as a
+        post-hoc finding
+    C_latency:  # added 2026-12-01: FUS-BASE-001 never timed the forest; both CPU baselines timed on the evaluation windows
+      builder: src/seqlogad/adaptation/eval_latency.py
+      artifact_json_sha256:
+        FOLD-TARGET-ARCH-HDFS: 1df3d88cd534edb28a29e35abaec9afda4f62c84fd27634dfc5c92285bfe41ed
+        FOLD-TARGET-ARCH-BGL: e7607ec89e9fb44d2e00f643d1d7278aceee3320f9530a5067136848ccbdd62c
+      seconds_per_window:  # median of 3 passes, full scoring step, local CPU; each pass reproduces the stage-C scores
+        FOLD-TARGET-ARCH-HDFS: {TRANSFORMER_ENCODER: 2.6e-5, ISOLATION_FOREST: 1.6e-5}
+        FOLD-TARGET-ARCH-BGL: {TRANSFORMER_ENCODER: 1.5e-5, ISOLATION_FOREST: 1.7e-5}
+      note: stage D reads these for both CPU baselines and reports a device per method; EW and GATE latency is the sum of
+        the four experts' seconds measured on different devices
+
+  robustness_preregistration:  # approved 2026-12-01 ("theo khuyến nghị"), configs/protocols/p4.3-p4.5-prereg-v1.yaml
+    effect_on_stage_D:
+      - the P4.3-P4.5 predictions are written and hashed before the label step (DECISION 0); a variant not hashed by
+        then is NOT_RUN
+      - the single label opening also stores burn-in label COUNTS for CONTAM-PROTO-001 (DECISION 8); EVAL-PROTO-001
+        metrics, units and the one-opening rule are unchanged
+
+  pending_researcher_decisions:  # stage D runs only after the researcher approves these and writes "mở label đi"
+    - HDFS block alert = any of its sampled windows alerted
+    - a unit with no scored sampled window is UNKNOWN_REVIEW
+    - ORACLE_BEST_SINGLE is chosen separately in each abstention view
+    - latency of EQUAL_WEIGHT and GATE = sum of the four experts' seconds per window (mixed devices, reported as such)
+    - PR_AUC by sklearn precision_recall_curve and auc (the trapezoid the protocol names; listed for completeness)
