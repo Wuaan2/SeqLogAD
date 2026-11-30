@@ -218,19 +218,38 @@ def open_labels(
 
     Phase 1 never calls this.  It exists so that the evaluation boundary is a real,
     auditable code path rather than a convention, and so that P4 has exactly one
-    place to open ground truth from.
+    place to open ground truth from.  The access is recorded before any label is
+    read.  Units: ARCH-HDFS a block id (``blk_...``); ARCH-BGL ``BGL.log:<line>``
+    (1-based line number, the numbering the adapters see).
     """
 
     root = Path(project_root).resolve()
+    if architecture_id not in _UNITS:
+        raise LabelAccessDeniedError(f"no per-unit label source for {architecture_id}")
     approved = _authorize(root, architecture_id, scope, reason)
     if approved != str(LabelAccessScope.FINAL_EVALUATION):
         raise LabelAccessDeniedError(
             "per-unit ground truth requires scope FINAL_EVALUATION"
         )
-    raise NotImplementedError(
-        "Per-unit label materialisation is a P4 deliverable (EVAL-CS-001). "
-        "Phase 1 deliberately stops at aggregate inventories."
-    )
+    return _UNITS[architecture_id](root)
+
+
+def _hdfs_units(root: Path) -> Iterator[tuple[str, bool]]:
+    path = root / "data/raw/hdfs/HDFS_v1/preprocessed/anomaly_label.csv"
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            yield row["BlockId"].strip(), row["Label"].strip().lower() == "anomaly"
+
+
+def _bgl_units(root: Path) -> Iterator[tuple[str, bool]]:
+    with (root / "data/raw/bgl/BGL/BGL.log").open("rb") as handle:
+        for number, line in enumerate(handle, 1):
+            marker = line.split(b" ", 1)[0]
+            if marker:  # as the inventory: '-' is a non-alert line, any other token an alert category
+                yield f"BGL.log:{number}", marker != b"-"
+
+
+_UNITS = {"ARCH-HDFS": _hdfs_units, "ARCH-BGL": _bgl_units}
 
 
 __all__ = [
