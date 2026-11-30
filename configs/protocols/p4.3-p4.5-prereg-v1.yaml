@@ -1,0 +1,83 @@
+# P4.3-P4.5 preregistration (ABL-PROTO-001, COLD-PROTO-001, CONTAM-PROTO-001). Approved by the researcher in the
+# project chat on 2026-12-01 ("theo khuyến nghị": every recommended option of DECISION 0-8 in
+# docs/protocol/P4.3-P4.5-preregistration.md), before any target label was opened (EVAL-CS-001 labels_opened false).
+# Every later change is a new protocol version. Human-readable version: docs/protocol/P4.3-P4.5-preregistration.md
+robustness_preregistration:
+  version: '1.0'
+  status: PREREGISTERED
+  approved_by: RESEARCHER
+  approved_on: '2026-12-01'
+  approval: theo khuyến nghị  # DECISION 0-8, recommended options
+  depends_on: [EVAL-PROTO-001]  # configs/protocols/eval-protocol-v1.yaml, unchanged
+
+  common:
+    folds: [FOLD-TARGET-ARCH-HDFS, FOLD-TARGET-ARCH-BGL]
+    evaluation_sample: the EVAL-CS-001 view of each fold (8,192 windows, its units and its unit rule)
+    labels: the labels stored by the single EVAL-CS-001 opening; never reopened
+    order: every variant's predictions are written and hashed BEFORE the EVAL-CS-001 label step; a variant whose
+      predictions are not hashed by then is reported NOT_RUN and is never produced afterwards  # DECISION 0
+    one_factor: each variant changes exactly one factor relative to its reference
+    reference: EQUAL_WEIGHT of EVAL-CS-001 (full buffer, all four experts, quorum 2)
+    primary_contrast: paired delta AP (variant minus reference), EXCLUDED view, 95% percentile interval of the
+      EVAL-PROTO-001 paired cluster bootstrap (2,000 replicates, seed 42, same clusters)
+    secondary: AP in the other two views, PR_AUC, AUROC, FAR at the variant's own frozen threshold, FAR at recall 0.5
+      and 0.8, UNKNOWN_REVIEW share
+    minimum_positive_units: 20
+    forbidden: tuning or selecting any variant by its result; pooling folds; dropping a null or negative result
+    unchanged_layers: expert checkpoints and their raw scores on the evaluation windows (stage B) are reused as they are
+
+  ablation:  # P4.3, ABL-CS-001
+    id: ABL-PROTO-001
+    variants:
+      MINUS_SEMANTIC: EQUAL_WEIGHT over SEQUENCE_LLAMA_REFERENCE, SEQUENCE_LIGHTWEIGHT, GTAT_STRUCTURAL_TEMPORAL  # DECISION 1a
+      MINUS_SEQUENCE: EQUAL_WEIGHT over SEMANTIC_LLAMA, SEQUENCE_LIGHTWEIGHT, GTAT_STRUCTURAL_TEMPORAL  # DECISION 1a
+      MINUS_GTAT: EQUAL_WEIGHT over SEMANTIC_LLAMA, SEQUENCE_LLAMA_REFERENCE, SEQUENCE_LIGHTWEIGHT
+      NO_TARGET_ADAPTATION: all four experts; CAL-CS-001 anchors (q50, q99), the UNC-CS-001 native reference and the
+        EXPL-CS-001 threshold (q99 of the fused score) are refit on each expert's seed-42 DIV-P2-001 held-out source
+        evidence for the fold (Phase 2/P2.6_Diversity/evidence, same checkpoints) instead of the target buffer  # DECISION 3
+      GATE_MINUS_EQUAL_WEIGHT: taken from EVAL-CS-001 (exploratory, G3 NOT_PASSED); no new prediction
+    optional_variants:  # DECISION 1b, run only if a Colab GPU pass finishes before the label step, else NOT_RUN
+      BASE_SEMANTIC: SEMANTIC_LLAMA with its LoRA adapter removed (frozen Llama-3.1-8B base), fused with the other three
+      BASE_SEQUENCE: SEQUENCE_LLAMA_REFERENCE with its LoRA adapter removed, fused with the other three
+    quorum: 2 of the experts present  # DECISION 2
+    reference_minimum: CAL-CS-001 minimum (1,000 scored units) unchanged; an expert below it is UNKNOWN_REVIEW
+    contribution_rule: a component contributes on a fold only if the 95% interval of (variant minus reference) lies
+      entirely below 0; otherwise NOT_SHOWN; INSUFFICIENT_POWER below 20 positive units
+
+  cold_start:  # P4.4, ROB-COLD-001
+    id: COLD-PROTO-001
+    burn_in_fractions: [0.0625, 0.125, 0.25, 0.5, 1.0]  # DECISION 4; 1.0 is the EVAL-CS-001 reference
+    truncation: the first fraction of the fold's ADAPT-MEM-001 buffer windows in target-rank order; the expert
+      buffer scores, the uncertainty reference, the drift reference and the thresholds are rebuilt from the windows
+      before the cut with the frozen CAL, UNC, DRIFT and EXPL rules; nothing else changes
+    expected_failure_mode: each expert has 8,192 buffer scores, so the 0.0625 cut leaves about 512, below the
+      CAL-CS-001 minimum of 1,000; those experts are UNKNOWN_REVIEW and the result is reported as such, never by
+      lowering the minimum
+    readiness: TARGET-BUFFER readiness_minima evaluated on each truncated buffer first (min 10,000 records,
+      3,600 s span, max relative gap 0.25, parse ok 0.95); a NOT_READY or UNKNOWN length is still scored and reported
+      with its state
+    readiness_threshold: the shortest fraction whose EW AP 95% interval overlaps the full-buffer EW AP interval;
+      reported, not tuned
+    unseen_scenario: evaluation windows whose target template never occurs in the full buffer, and, where the fold's
+      unified records carry a non-null service, those whose service never occurs in it; AP of EW and of each single
+      on that subset and on its complement, from the EVAL-CS-001 predictions  # DECISION 5
+    methods: EQUAL_WEIGHT and the four singles; the two baselines are not refit
+    failure_log: per fraction, UNKNOWN_REVIEW share, DRIFT_REVIEW share, alert rate at the threshold, readiness state
+
+  contamination:  # P4.5, ROB-CONTAM-001
+    id: CONTAM-PROTO-001
+    rates: [0.01, 0.02, 0.05, 0.10]  # DECISION 6; 0.05 is the declared bound of target-buffer-v1.yaml
+    positions: the buffer's scored target records drawn once with seed 42; nested (the 1% set is inside the 2% set,
+      and so on); the same records for every expert
+    anomalous_windows: synthetic copies of the chosen buffer windows made by the FUS-GATE-001 generator (FOREIGN_TARGET,
+      SHUFFLED_CONTEXT, FOREIGN_TOPOLOGY, one type per position drawn with seed 42); no label is read  # DECISION 7a
+    scoring: P2.1-P2.3 score the copies on a Colab GPU and P2.4 on the local CPU with the frozen seed-42 checkpoints;
+      a copy's scores replace the original window's buffer scores
+    rebuild: as cold_start (CAL, UNC, DRIFT and EXPL rules frozen); evaluation windows unchanged
+    degradation_table: per fold and rate, delta AP vs the clean buffer with its 95% interval, FAR at threshold,
+      UNKNOWN_REVIEW share
+    controlled_drift: the 16 DRIFT-CS-001 blocks of EVAL-CS-001; AP and FAR of EW on DRIFT_REVIEW blocks vs the others
+      (no new prediction)
+    realised_contamination: the EVAL-CS-001 label step stores, in the same single opening, label COUNTS of the burn-in
+      (positive and total EARLY units, i.e. HDFS blocks wholly in EARLY and BGL lines) and of the ADAPT-MEM-001 buffer windows'
+      target records; no per-unit burn-in label is stored  # DECISION 8
