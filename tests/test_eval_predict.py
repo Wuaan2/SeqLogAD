@@ -56,3 +56,18 @@ def test_ablation_fuses_a_subset_with_quorum_and_recalibrates_raw_scores():
     raw = pl.DataFrame({"expert_id": ["A", "B"], "target_rank": [1, 1], "status": ["VALID", "VALID"], "score_raw": [2.0, 5.0]})
     rows = {r["expert_id"]: r for r in recalibrated(raw, entries).iter_rows(named=True)}
     assert rows["A"]["score_calibrated"] == 0.5 and rows["B"]["reason"] == "UNCALIBRATED"
+
+
+def test_cold_start_cuts_the_buffer_by_window_order_and_refits_references():
+    from seqlogad.adaptation.cold_start import FRACTIONS, OPEN, cut_ranks, native_references, states_under
+
+    cuts = cut_ranks(pl.DataFrame({"target_rank": list(range(160, 0, -10))}))  # 16 windows, unsorted
+    assert [cuts[f] for f in FRACTIONS] == [20, 30, 50, 90, OPEN]
+    scores = pl.DataFrame({"expert_id": ["A"] * 4, "status": ["VALID", "VALID", "LOW_COVERAGE", "ABSTAIN"],
+                           "native_raw": [3.0, 1.0, 2.0, None], "target_rank": [1, 2, 3, 4]})
+    assert native_references(scores, 3, 2)["A"].tolist() == [1.0, 3.0] and native_references(scores, 3, 3)["A"] is None
+    frame = pl.DataFrame({"expert_id": ["A", "A"], "target_rank": [7, 8], "status": ["VALID", "ABSTAIN"],
+                          "score_raw": [3.0, None], "native_raw": [2.0, None]})
+    out = states_under(frame, {"A": {"status": "CALIBRATED", "low": 1.0, "high": 5.0}}, {"A": np.array([1.0, 3.0])})
+    assert out["score_calibrated"].to_list() == [0.5, None] and out["native_uncertainty"].to_list() == [0.5, None]
+    assert out["expert_state"].to_list() == ["SCORED", "UNKNOWN_REVIEW"]

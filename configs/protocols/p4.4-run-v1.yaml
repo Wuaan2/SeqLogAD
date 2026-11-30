@@ -1,0 +1,62 @@
+# ROB-COLD-001 (P4.4) run registry. Opened by the researcher on 2026-12-01 ("Làm tiếp P4.4") after COLD-PROTO-001 was
+# approved (configs/protocols/p4.3-p4.5-prereg-v1.yaml, commit 90aab4d). This file records receipts and changes no rule.
+cold_start_run:
+  id: ROB-COLD-001
+  task: P4.4
+  protocol: configs/protocols/p4.3-p4.5-prereg-v1.yaml  # cold_start section, COLD-PROTO-001
+  opened_by: RESEARCHER
+  opened_on: '2026-12-01'
+  labels_opened: false  # the EVAL-CS-001 label step has not run; these predictions precede it (DECISION 0)
+  storage: data/processed/evaluation/ROB-COLD-001/<fold>/predictions/
+  roadmap_update: none yet  # the workbook status of P4.4 is changed only on the researcher's request
+
+  implementation_notes:  # recorded at the researcher's request ("nhớ note lại"), 2026-12-01
+    - date: '2026-12-01'
+      event: first build stopped by the full-buffer reproduction check; no artifact was written, no label was read
+      check_result: anchors, thresholds, scores, alerts and drift states reproduced; drift thresholds and the readiness
+        checks did not (BGL)
+      cause: the first cut rule kept burn-in records up to the target of the last kept statistics window; the EARLY
+        segment has records after the last window's target (BGL 44 records, 2,373,937 kept of 2,373,981), which the
+        frozen memory unigram counts and the TARGET-BUFFER readiness report include
+      fix: exclusive bound; a fraction keeps its first statistics windows in target-rank order and every burn-in record
+        before the target of the first window left out; at 1.0 no window is left out, so every EARLY record is kept, as
+        COLD-PROTO-001 requires (1.0 is the EVAL-CS-001 reference)
+      deviation: none; the protocol and its fractions are unchanged and no result existed, the fix only makes fraction
+        1.0 equal the frozen full buffer
+      builder: src/seqlogad/adaptation/cold_start.py  # cut_ranks returns the exclusive bound (OPEN at 1.0)
+
+  receipts:
+    predictions:  # recorded 2026-12-01 after the rebuilt run, label-free, CPU
+      builder: src/seqlogad/adaptation/cold_start.py  # builder_sha256 c64c11c46516... in both manifests
+      inputs: EVAL-CS-001 stage-C expert states and windows, the EVAL view, ADAPT-MEM-001 (buffer scores, statistics),
+        the frozen buffer pass (Phase 3/P3.2_Memory/buffer_pass, sha256 bound by the memory), CAL/UNC/DRIFT/EXPL
+        artifacts, the target stream (flags, norm_h) and one raw pass for the service field
+      artifact_json_sha256:
+        FOLD-TARGET-ARCH-HDFS: 6dde179302e55f08b6de569e88f53277c455f0573beca89a3adf8411ebcea04b
+        FOLD-TARGET-ARCH-BGL: 61e212355b5bd7fc64312f4159b16758060b6bcaf97ad1a76a7eccca92edb329
+      reproduction_check_full_buffer: at 1.0 the rebuilt anchors, native references, EXPL thresholds, EW and single
+        scores and alerts, drift thresholds and states, and readiness observations equal stage C, CAL/UNC/DRIFT/EXPL-CS-001
+        and BUFFER-<arch>.json exactly (both folds)
+      fractions:  # buffer windows / burn-in records, readiness, calibrated experts, EW alert rate, EW UNKNOWN_REVIEW, drift share
+        FOLD-TARGET-ARCH-HDFS:
+          '0.0625': {windows: 2048, records: 309706, readiness: NOT_READY (min_time_span_seconds), calibrated: 0/4 (521 < 1000), ew_alert: 0.0, ew_review: 1.0, drift: 1.0}
+          '0.125': {windows: 4096, records: 602057, readiness: READY, calibrated: 4/4, ew_alert: 0.0303, ew_review: 0.0, drift: 1.0}
+          '0.25': {windows: 8192, records: 1223076, readiness: READY, calibrated: 4/4, ew_alert: 0.0466, ew_review: 0.0, drift: 1.0}
+          '0.5': {windows: 16384, records: 2378123, readiness: READY, calibrated: 4/4, ew_alert: 0.0275, ew_review: 0.0, drift: 1.0}
+          '1.0': {windows: 32768, records: 4746575, readiness: READY, calibrated: 4/4, ew_alert: 0.0133, ew_review: 0.0, drift: 1.0}
+        FOLD-TARGET-ARCH-BGL:
+          '0.0625': {windows: 2048, records: 151018, readiness: READY, calibrated: 0/4 (514 < 1000), ew_alert: 0.0, ew_review: 1.0, drift: 0.938}
+          '0.125': {windows: 4096, records: 298094, readiness: READY, calibrated: 4/4, ew_alert: 0.0785, ew_review: 0.0, drift: 0.938}
+          '0.25': {windows: 8192, records: 597128, readiness: READY, calibrated: 4/4, ew_alert: 0.0793, ew_review: 0.0, drift: 0.938}
+          '0.5': {windows: 16384, records: 1186914, readiness: READY, calibrated: 4/4, ew_alert: 0.0646, ew_review: 0.0, drift: 0.938}
+          '1.0': {windows: 32768, records: 2373981, readiness: READY, calibrated: 4/4, ew_alert: 0.0640, ew_review: 0.0, drift: 0.875}
+      expected_failure_mode_observed: at 1/16 every expert has about 520 buffer scores, below the CAL-CS-001 minimum of
+        1,000, so every window is UNKNOWN_REVIEW, as COLD-PROTO-001 anticipated; the minimum was not changed
+      native_reference: SEMANTIC_LLAMA has no native uncertainty at any fraction, as in UNC-CS-001
+      unseen_scenario:  # evaluation windows whose target is absent from every burn-in record
+        FOLD-TARGET-ARCH-HDFS: {unseen_template: 501/8192, unseen_service: 0/8192, burn_in_services: [dfs]}
+        FOLD-TARGET-ARCH-BGL: {unseen_template: 5011/8192, unseen_service: 0/8192, burn_in_services: [KERNEL, NULL, RAS]}
+      observation_before_labels: no evaluation window has an unseen service in either fold, so the service subset is
+        empty and only the template subset is reported; 61% of BGL evaluation targets carry a template absent from the
+        burn-in (HDFS 6%)
+  metrics: pending the single EVAL-CS-001 label opening
