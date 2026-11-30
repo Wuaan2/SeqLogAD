@@ -2,7 +2,7 @@ roadmap:
   schema_version: '1.0'
   authority: HUMAN_DECLARED_PRIMARY_SCIENTIFIC_ROADMAP
   source_workbook: Bang_ke_hoach_SeqLogAD.xlsx
-  source_workbook_sha256: c3a46c9ba0d6a4ea911de3b1e2efcfd8edee93a95b7df29a4dd00be22b67137c
+  source_workbook_sha256: 746f35e3b204454c33e9deb9ade49e2f571daf79bfd6cb5511e1945dc41b608a
   worksheets:
   - Executive
   - Roadmap
@@ -855,7 +855,7 @@ roadmap:
     dependencies:
     - P4.1
     definition_of_done: Per-target AP/PR-AUC, AUROC, FAR, TTD, latency and CI traceable.
-    workbook_status: Waiting researcher
+    workbook_status: In progress
     playbook:
       method: '1) Chạy chronological evaluation cho từng held-out target với model đã freeze.
 
