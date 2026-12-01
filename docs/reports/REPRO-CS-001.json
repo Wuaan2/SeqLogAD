@@ -1,0 +1,2810 @@
+{
+ "artifact_id": "REPRO-CS-001",
+ "artifacts": [
+  {
+   "artifact": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml",
+    "configs/protocols/p3.5-receipt-v1.yaml",
+    "configs/protocols/p3.6-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "2fd1133de01920c63ed460f09b29519a65eb9912",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "847d3809e59f089b8339c38437146ae6055cb128ee5339f9f06177018e2cb310",
+     "where": "src/seqlogad/adaptation/calibration.py"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "a6de0aba5f5a524876e607756c850e88145e714d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "c9fa7bd179c9fb5d3a10f0470ab21a47f152a854e558e4fcb97bc44675a6a646",
+     "where": "configs/protocols/cal-cs-v1.yaml"
+    }
+   },
+   "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48"
+  },
+  {
+   "artifact": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml",
+    "configs/protocols/p3.5-receipt-v1.yaml",
+    "configs/protocols/p3.6-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "2fd1133de01920c63ed460f09b29519a65eb9912",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "847d3809e59f089b8339c38437146ae6055cb128ee5339f9f06177018e2cb310",
+     "where": "src/seqlogad/adaptation/calibration.py"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "a6de0aba5f5a524876e607756c850e88145e714d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "c9fa7bd179c9fb5d3a10f0470ab21a47f152a854e558e4fcb97bc44675a6a646",
+     "where": "configs/protocols/cal-cs-v1.yaml"
+    }
+   },
+   "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe"
+  },
+  {
+   "artifact": "data/processed/adaptation/DRIFT-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "2fd1133de01920c63ed460f09b29519a65eb9912",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "e91edb0ee252aae46c55876740c664f785fc748801da3e1415c843d6cdb47c00",
+     "where": "src/seqlogad/adaptation/drift.py"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "source_to_target_gap.GTAT_STRUCTURAL_TEMPORAL.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "65ac0db464c2d9d772e79ca4cc91d253b126745dded5a32959c2f1437f8835e9",
+     "where": [
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_to_target_gap.SEMANTIC_LLAMA.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "510d3f51f857d249bb814d88e4138b4d7852b2dbadfda7e4c30c36ac244f16ae",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_to_target_gap.SEQUENCE_LIGHTWEIGHT.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "eb248ea5e44add8c201863c0b3b767c2c6966d4d0079dae862d28fce426ea3f1",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_to_target_gap.SEQUENCE_LLAMA_REFERENCE.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "3d89f44107e264be02d2f03594dbb3d03dddf4e87894471a1d566dd7f0c455bb",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "a6de0aba5f5a524876e607756c850e88145e714d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "90d148694355863ed3eb73665e9767e62ac4fe61a1e786a7f7f869ff442a6ee1",
+     "where": "configs/protocols/drift-cs-v1.yaml"
+    }
+   },
+   "sha256": "9ae8efa6d2d234af6dbb308fdc771daab1a7c0ca27d1b7c161b85779fd9921ba"
+  },
+  {
+   "artifact": "data/processed/adaptation/DRIFT-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "2fd1133de01920c63ed460f09b29519a65eb9912",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "e91edb0ee252aae46c55876740c664f785fc748801da3e1415c843d6cdb47c00",
+     "where": "src/seqlogad/adaptation/drift.py"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "source_to_target_gap.GTAT_STRUCTURAL_TEMPORAL.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "d212a8ef0f50812d3dddd7dcf0d81c940f881fbdb334bf6e2e65959525121ff4",
+     "where": [
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_to_target_gap.SEMANTIC_LLAMA.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "55037674d67037a6685d6cfc0f855c3991c81da7ac29a456f2f8e1017e4cbbda",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_to_target_gap.SEQUENCE_LIGHTWEIGHT.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "a95ed0cfc8efc583fa29d39ec79075e1aa0e506a40250033ef95c919ef50b9fb",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_to_target_gap.SEQUENCE_LLAMA_REFERENCE.source_evidence_sha256": {
+     "kind": "RECORDED",
+     "sha256": "c616b79af35745f914f3d7a5430177c4b3471cf84a12afe1b07166cf76a9e7e9",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "a6de0aba5f5a524876e607756c850e88145e714d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "90d148694355863ed3eb73665e9767e62ac4fe61a1e786a7f7f869ff442a6ee1",
+     "where": "configs/protocols/drift-cs-v1.yaml"
+    }
+   },
+   "sha256": "5e11e8772439b0f61fd4740a94f0cce7cec083cb10d9004f443d2820f55ca021"
+  },
+  {
+   "artifact": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.8-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "106b2313b4273d2d40f25df2b563309c3b91a39c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "84739804cdcc0f3eb04fca3b10b78585930e7d262c388a5ba0513977e132a3fd",
+     "where": "src/seqlogad/adaptation/explanation.py"
+    },
+    "div_report_sha256": {
+     "first_commit": "40f86fb5e1474ed1b47271d4c1f2313c6f422f40",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "7af1b8bf5e328e14e8ddb1bc83c3fa6a39d01d2d791462d9b0b72aa6fc8e96db",
+     "where": "docs/reports/DIV-P2-001.json"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.FUS-BASE-001": {
+     "kind": "FILE",
+     "sha256": "4d2feaf2ba68503fa45647918c2167cfb82a350598c49ea304ee5e157ffe53e9",
+     "where": "data/processed/adaptation/FUS-BASE-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.FUS-GATE-001": {
+     "kind": "FILE",
+     "sha256": "e12a40a02e8e14702c9c40e763261ad17d02aa5f7e7114e8681845b3a3dba6a1",
+     "where": "data/processed/adaptation/FUS-GATE-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "fde2eacb7568a8497c2e66bec95f374827c407166cd6e2099fbe92c559735cf1",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "106b2313b4273d2d40f25df2b563309c3b91a39c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "b4a7abb79d95dee887031bbf7154d39b9ac02307edf17ce26188276981d57442",
+     "where": "configs/protocols/expl-cs-v1.yaml"
+    }
+   },
+   "sha256": "37e2bb2ac52354a93ab014518e291d3e76264205171f59f94efa4db798eb187f"
+  },
+  {
+   "artifact": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.8-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "106b2313b4273d2d40f25df2b563309c3b91a39c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "84739804cdcc0f3eb04fca3b10b78585930e7d262c388a5ba0513977e132a3fd",
+     "where": "src/seqlogad/adaptation/explanation.py"
+    },
+    "div_report_sha256": {
+     "first_commit": "40f86fb5e1474ed1b47271d4c1f2313c6f422f40",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "7af1b8bf5e328e14e8ddb1bc83c3fa6a39d01d2d791462d9b0b72aa6fc8e96db",
+     "where": "docs/reports/DIV-P2-001.json"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.FUS-BASE-001": {
+     "kind": "FILE",
+     "sha256": "e0ff4135a1c53b360ab39fd6095791dbb9a4506d5032babacc2bc936899069c3",
+     "where": "data/processed/adaptation/FUS-BASE-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.FUS-GATE-001": {
+     "kind": "FILE",
+     "sha256": "7ba720b7c4c37b48c037fdafdbadd4d13793ad2ebd94a2f14849842515761d61",
+     "where": "data/processed/adaptation/FUS-GATE-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "94558040c8b5e230bfaf80d4bb0e9e4975fd39d8421e583542bcb801cf6adce9",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "106b2313b4273d2d40f25df2b563309c3b91a39c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "b4a7abb79d95dee887031bbf7154d39b9ac02307edf17ce26188276981d57442",
+     "where": "configs/protocols/expl-cs-v1.yaml"
+    }
+   },
+   "sha256": "c9b32665e37f4dd8f3d510d10d1c0245399f18f90b98d97b78ea07854377d88f"
+  },
+  {
+   "artifact": "data/processed/adaptation/FUS-BASE-001/FOLD-TARGET-ARCH-BGL/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.6-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "fc445439fd76589e68c69a5150aa0b52ebcc0fb8",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "79bf80fd6f9703601e029f1c9e05be516df057e2f2e4f8231ddb597eb502a1bc",
+     "where": "src/seqlogad/adaptation/baselines.py"
+    },
+    "calibration_sha256": {
+     "kind": "FILE",
+     "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "fc445439fd76589e68c69a5150aa0b52ebcc0fb8",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "18bf2c72979bba0e85ed8d9b210264c3edc9fef951fd2b80b6c0fb9bffd7f607",
+     "where": "configs/protocols/fus-base-v1.yaml"
+    },
+    "uncertainty_sha256": {
+     "kind": "FILE",
+     "sha256": "fde2eacb7568a8497c2e66bec95f374827c407166cd6e2099fbe92c559735cf1",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    }
+   },
+   "sha256": "4d2feaf2ba68503fa45647918c2167cfb82a350598c49ea304ee5e157ffe53e9"
+  },
+  {
+   "artifact": "data/processed/adaptation/FUS-BASE-001/FOLD-TARGET-ARCH-HDFS/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.6-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "fc445439fd76589e68c69a5150aa0b52ebcc0fb8",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "79bf80fd6f9703601e029f1c9e05be516df057e2f2e4f8231ddb597eb502a1bc",
+     "where": "src/seqlogad/adaptation/baselines.py"
+    },
+    "calibration_sha256": {
+     "kind": "FILE",
+     "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "fc445439fd76589e68c69a5150aa0b52ebcc0fb8",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "18bf2c72979bba0e85ed8d9b210264c3edc9fef951fd2b80b6c0fb9bffd7f607",
+     "where": "configs/protocols/fus-base-v1.yaml"
+    },
+    "uncertainty_sha256": {
+     "kind": "FILE",
+     "sha256": "94558040c8b5e230bfaf80d4bb0e9e4975fd39d8421e583542bcb801cf6adce9",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    }
+   },
+   "sha256": "e0ff4135a1c53b360ab39fd6095791dbb9a4506d5032babacc2bc936899069c3"
+  },
+  {
+   "artifact": "data/processed/adaptation/FUS-GATE-001/FOLD-TARGET-ARCH-BGL/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p3.7-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "95f76be4946f9981c4ff1a289733d2771b395e97",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "6d6379da10eccd7d54aec749f9b40075ba32b1935a03d07e5ab5ed52abeeb247",
+     "where": "src/seqlogad/adaptation/gate.py"
+    },
+    "calibration_sha256": {
+     "kind": "FILE",
+     "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "mutations_sha256": {
+     "kind": "RECORDED",
+     "sha256": "ad3821529871e3114822168f20af0a4ddc02a6a6adf0fe8272a4b1629b138e8a",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "rows_sha256": {
+     "kind": "RECORDED",
+     "sha256": "506fbe4ec0a3261e4b52cfd3d58cc8afda14623691028c973ed0010c7e5bec23",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "dfd4004cc7822513fe238aa72d4d7c068921e8d1",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "8e9562d22b36ea7a3e47342931d8a1d79ec8164e2f23d2bbdf803c75b0f7d7a7",
+     "where": "configs/protocols/fus-gate-v1.yaml"
+    },
+    "synthetic_scores_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "RECORDED",
+     "sha256": "95eb6275570fa8316c0be4a96fe1b33c14be84bf9fc2b04e10720ad67831cad1",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "synthetic_scores_sha256.SEMANTIC_LLAMA": {
+     "kind": "RECORDED",
+     "sha256": "5c0196c1ba3d3dcc07674fa1069e963eb2c01714984555b90a6942127c470889",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "synthetic_scores_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "RECORDED",
+     "sha256": "418a36857fb2c41f66a87c765db1c601ca07dbebb213c6989e0a519a2ce294c1",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "synthetic_scores_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "RECORDED",
+     "sha256": "b2ed2f207fe9542b1682548ae8c2690a55850d7f6b56d3149cb91797c646d5fa",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "uncertainty_sha256": {
+     "kind": "FILE",
+     "sha256": "fde2eacb7568a8497c2e66bec95f374827c407166cd6e2099fbe92c559735cf1",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    }
+   },
+   "sha256": "e12a40a02e8e14702c9c40e763261ad17d02aa5f7e7114e8681845b3a3dba6a1"
+  },
+  {
+   "artifact": "data/processed/adaptation/FUS-GATE-001/FOLD-TARGET-ARCH-HDFS/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p3.7-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "95f76be4946f9981c4ff1a289733d2771b395e97",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "6d6379da10eccd7d54aec749f9b40075ba32b1935a03d07e5ab5ed52abeeb247",
+     "where": "src/seqlogad/adaptation/gate.py"
+    },
+    "calibration_sha256": {
+     "kind": "FILE",
+     "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "mutations_sha256": {
+     "kind": "RECORDED",
+     "sha256": "ca4fb4d94e385d9c70a21436d8ff466638139137858b68fb638c66aaaee9c7a0",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "rows_sha256": {
+     "kind": "RECORDED",
+     "sha256": "91a19529c85629b4c5bbc90bf340f2249339f86ad1b930bc2edd20b49cf967d2",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "dfd4004cc7822513fe238aa72d4d7c068921e8d1",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "8e9562d22b36ea7a3e47342931d8a1d79ec8164e2f23d2bbdf803c75b0f7d7a7",
+     "where": "configs/protocols/fus-gate-v1.yaml"
+    },
+    "synthetic_scores_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "RECORDED",
+     "sha256": "b5abb81c78888a1e90928e2e6d363aa7d9c34dda79426dcd49738544fd7913ec",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "synthetic_scores_sha256.SEMANTIC_LLAMA": {
+     "kind": "RECORDED",
+     "sha256": "b9b2ad2ad644cbf18541b6a62db77686c5d330bd5b29446589e5d1e7e7833205",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "synthetic_scores_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "RECORDED",
+     "sha256": "970dba5cce13f1d9e3390741b814b1ead7d75d2faf70000924d5d7551198fda0",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "synthetic_scores_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "RECORDED",
+     "sha256": "7063c9c4e4cba428ac239aee8477dccd80925e26690fe9aed5fe4fd052a6dde6",
+     "where": [
+      "configs/protocols/p3.7-receipt-v1.yaml"
+     ]
+    },
+    "uncertainty_sha256": {
+     "kind": "FILE",
+     "sha256": "94558040c8b5e230bfaf80d4bb0e9e4975fd39d8421e583542bcb801cf6adce9",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    }
+   },
+   "sha256": "7ba720b7c4c37b48c037fdafdbadd4d13793ad2ebd94a2f14849842515761d61"
+  },
+  {
+   "artifact": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.5-receipt-v1.yaml",
+    "configs/protocols/p3.6-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "f4864931b249e3f422dab09c8bf192507b318620",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "8b5c5298271ce176456a32bafb5b831fa68b6d6ce56d9b9ec5aa5e1eaf7aafd0",
+     "where": "src/seqlogad/adaptation/uncertainty.py"
+    },
+    "calibration_sha256": {
+     "kind": "FILE",
+     "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "f4864931b249e3f422dab09c8bf192507b318620",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "ec2ad27bd642ccfbd0ac14944a676de1f1338c34e883d749e01c993666bb7ee9",
+     "where": "configs/protocols/unc-cs-v1.yaml"
+    }
+   },
+   "sha256": "fde2eacb7568a8497c2e66bec95f374827c407166cd6e2099fbe92c559735cf1"
+  },
+  {
+   "artifact": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.5-receipt-v1.yaml",
+    "configs/protocols/p3.6-receipt-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "f4864931b249e3f422dab09c8bf192507b318620",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "8b5c5298271ce176456a32bafb5b831fa68b6d6ce56d9b9ec5aa5e1eaf7aafd0",
+     "where": "src/seqlogad/adaptation/uncertainty.py"
+    },
+    "calibration_sha256": {
+     "kind": "FILE",
+     "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "f4864931b249e3f422dab09c8bf192507b318620",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "ec2ad27bd642ccfbd0ac14944a676de1f1338c34e883d749e01c993666bb7ee9",
+     "where": "configs/protocols/unc-cs-v1.yaml"
+    }
+   },
+   "sha256": "94558040c8b5e230bfaf80d4bb0e9e4975fd39d8421e583542bcb801cf6adce9"
+  },
+  {
+   "artifact": "data/processed/evaluation/ABL-CS-001/FOLD-TARGET-ARCH-BGL/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p4.3-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "81c3cfb9fa8d2ae1017abd39f9082eeb1d4542881ffadd6ed8c34eba114723ef",
+     "where": "src/seqlogad/adaptation/robustness_metrics.py"
+    },
+    "eval_spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "667dc52f3e5c7c79211a4297591f8f2dc9cd729f006f84012b47697bb444d8f3",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/labels/artifact.json"
+    },
+    "predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "e78812ce5d5aa47e4a7272dd0a629c1c96ebd33efea68662d051c8fb6b15290c",
+     "where": "data/processed/evaluation/ABL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    }
+   },
+   "sha256": "9fd12887e6ed9888251219ad0414e23f3ee7bbfa8bb43678398e87c46c8a6551"
+  },
+  {
+   "artifact": "data/processed/evaluation/ABL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 2,
+   "recorded_in": [
+    "configs/protocols/p4.3-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "b63c27d3ea9b0557ae29ea232328a7a79e070e91",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "eb65716b68eadbf36cea695c3db9ed51f211a5404906b99e1b87f8aadd4f64e6",
+     "where": "src/seqlogad/adaptation/ablation.py"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.EXPL-CS-001": {
+     "kind": "FILE",
+     "sha256": "37e2bb2ac52354a93ab014518e291d3e76264205171f59f94efa4db798eb187f",
+     "where": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "fde2eacb7568a8497c2e66bec95f374827c407166cd6e2099fbe92c559735cf1",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "source_evidence_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "RECORDED",
+     "sha256": "65ac0db464c2d9d772e79ca4cc91d253b126745dded5a32959c2f1437f8835e9",
+     "where": [
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_evidence_sha256.SEMANTIC_LLAMA": {
+     "kind": "RECORDED",
+     "sha256": "510d3f51f857d249bb814d88e4138b4d7852b2dbadfda7e4c30c36ac244f16ae",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_evidence_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "RECORDED",
+     "sha256": "eb248ea5e44add8c201863c0b3b767c2c6966d4d0079dae862d28fce426ea3f1",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_evidence_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "RECORDED",
+     "sha256": "3d89f44107e264be02d2f03594dbb3d03dddf4e87894471a1d566dd7f0c455bb",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    }
+   },
+   "sha256": "e78812ce5d5aa47e4a7272dd0a629c1c96ebd33efea68662d051c8fb6b15290c"
+  },
+  {
+   "artifact": "data/processed/evaluation/ABL-CS-001/FOLD-TARGET-ARCH-HDFS/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p4.3-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "81c3cfb9fa8d2ae1017abd39f9082eeb1d4542881ffadd6ed8c34eba114723ef",
+     "where": "src/seqlogad/adaptation/robustness_metrics.py"
+    },
+    "eval_spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "2ce66b97fd2bc98a05c101c3fb00c5509590bcccf1741988e20f2748582416de",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/labels/artifact.json"
+    },
+    "predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "4badaf4a413b273c9e55a1d57f33f7be3ced0668a673f3dd36379a9df94a82ec",
+     "where": "data/processed/evaluation/ABL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    }
+   },
+   "sha256": "e77d8acf27181ae4661b7559758bda71ed793463c4a0f4aa76087016b6cdb2e8"
+  },
+  {
+   "artifact": "data/processed/evaluation/ABL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 2,
+   "recorded_in": [
+    "configs/protocols/p4.3-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "b63c27d3ea9b0557ae29ea232328a7a79e070e91",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "eb65716b68eadbf36cea695c3db9ed51f211a5404906b99e1b87f8aadd4f64e6",
+     "where": "src/seqlogad/adaptation/ablation.py"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.EXPL-CS-001": {
+     "kind": "FILE",
+     "sha256": "c9b32665e37f4dd8f3d510d10d1c0245399f18f90b98d97b78ea07854377d88f",
+     "where": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "94558040c8b5e230bfaf80d4bb0e9e4975fd39d8421e583542bcb801cf6adce9",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "source_evidence_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "RECORDED",
+     "sha256": "d212a8ef0f50812d3dddd7dcf0d81c940f881fbdb334bf6e2e65959525121ff4",
+     "where": [
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_evidence_sha256.SEMANTIC_LLAMA": {
+     "kind": "RECORDED",
+     "sha256": "55037674d67037a6685d6cfc0f855c3991c81da7ac29a456f2f8e1017e4cbbda",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_evidence_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "RECORDED",
+     "sha256": "a95ed0cfc8efc583fa29d39ec79075e1aa0e506a40250033ef95c919ef50b9fb",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "source_evidence_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "RECORDED",
+     "sha256": "c616b79af35745f914f3d7a5430177c4b3471cf84a12afe1b07166cf76a9e7e9",
+     "where": [
+      "docs/reports/DIV-P2-001.json"
+     ]
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    }
+   },
+   "sha256": "4badaf4a413b273c9e55a1d57f33f7be3ced0668a673f3dd36379a9df94a82ec"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/labels/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 2,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "a52e30e565ce1f3f2cbaefba425f623e79f62d0d71c9b79a32a9d36b37b0430c",
+     "where": "src/seqlogad/adaptation/eval_metrics.py"
+    },
+    "prediction_manifest_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    }
+   },
+   "sha256": "667dc52f3e5c7c79211a4297591f8f2dc9cd729f006f84012b47697bb444d8f3"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/latency/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7cb0bd9a259443118dc44590417e2b719abf778b",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "d06e8c9686b9f3d068ab591e754727551bca8d1547832fda39867b8c6617119c",
+     "where": "src/seqlogad/adaptation/eval_latency.py"
+    }
+   },
+   "sha256": "e7607ec89e9fb44d2e00f643d1d7278aceee3320f9530a5067136848ccbdd62c"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "a52e30e565ce1f3f2cbaefba425f623e79f62d0d71c9b79a32a9d36b37b0430c",
+     "where": "src/seqlogad/adaptation/eval_metrics.py"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "667dc52f3e5c7c79211a4297591f8f2dc9cd729f006f84012b47697bb444d8f3",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/labels/artifact.json"
+    },
+    "prediction_manifest_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    }
+   },
+   "sha256": "2d74a8292a34256b724a7b1a9c4be4ae261334385f7f40813053a70facff8ec3"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 7,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "d7aa2ec0db5a42a89a7d50e089fa5d3ee554d26b",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "581843bec318dee3adfc9b7f225ff99e16b70e65523bf9c8501560c7843c9362",
+     "where": "src/seqlogad/adaptation/eval_predict.py"
+    },
+    "evidence_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "FILE",
+     "sha256": "d5571e033f2d9ef1ffeec061bf5fc9288d1f1a4c8cd624471b48f391609203e7",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "evidence_sha256.SEMANTIC_LLAMA": {
+     "kind": "FILE",
+     "sha256": "47251a5cb3c28d5e8c63487684ff90c27917e9f0f54dcd8748851df932ffc803",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.jsonl"
+    },
+    "evidence_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "FILE",
+     "sha256": "baa0b23d0dab0745c988195e1f842fd8cdcc709d5ad2f351cfcc1cc54fa016e0",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "evidence_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "FILE",
+     "sha256": "a47af59b8e338bf68b46dcea4122b1a9e302164276fb97b7165f3ff8db8ea421",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.DRIFT-CS-001": {
+     "kind": "FILE",
+     "sha256": "9ae8efa6d2d234af6dbb308fdc771daab1a7c0ca27d1b7c161b85779fd9921ba",
+     "where": "data/processed/adaptation/DRIFT-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.EXPL-CS-001": {
+     "kind": "FILE",
+     "sha256": "37e2bb2ac52354a93ab014518e291d3e76264205171f59f94efa4db798eb187f",
+     "where": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.FUS-BASE-001": {
+     "kind": "FILE",
+     "sha256": "4d2feaf2ba68503fa45647918c2167cfb82a350598c49ea304ee5e157ffe53e9",
+     "where": "data/processed/adaptation/FUS-BASE-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.FUS-GATE-001": {
+     "kind": "FILE",
+     "sha256": "e12a40a02e8e14702c9c40e763261ad17d02aa5f7e7114e8681845b3a3dba6a1",
+     "where": "data/processed/adaptation/FUS-GATE-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "fde2eacb7568a8497c2e66bec95f374827c407166cd6e2099fbe92c559735cf1",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "view_sha256": {
+     "kind": "FILE",
+     "sha256": "18278838e746cfa14193f593849188fe167eb997e44f13531578ece12b7d1ea3",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/view/artifact.json"
+    }
+   },
+   "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/view/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 5,
+   "recorded_in": [
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "b3e2684c5a2b2ad5e2c59bfb88a9dcee1054eded",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "02734e67b39935acfd822eb83c930006e442f7c9d3e682aa67b89eee7f077e3f",
+     "where": "src/seqlogad/adaptation/eval_pass.py"
+    },
+    "membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "f6e4c9992620e004d739ca581122aac6445cfc0e62156869c320146a368e623d",
+     "where": [
+      "configs/protocols/p4.2-run-v1.yaml"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    }
+   },
+   "sha256": "18278838e746cfa14193f593849188fe167eb997e44f13531578ece12b7d1ea3"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/labels/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 2,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "a52e30e565ce1f3f2cbaefba425f623e79f62d0d71c9b79a32a9d36b37b0430c",
+     "where": "src/seqlogad/adaptation/eval_metrics.py"
+    },
+    "prediction_manifest_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    }
+   },
+   "sha256": "2ce66b97fd2bc98a05c101c3fb00c5509590bcccf1741988e20f2748582416de"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/latency/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7cb0bd9a259443118dc44590417e2b719abf778b",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "d06e8c9686b9f3d068ab591e754727551bca8d1547832fda39867b8c6617119c",
+     "where": "src/seqlogad/adaptation/eval_latency.py"
+    }
+   },
+   "sha256": "1df3d88cd534edb28a29e35abaec9afda4f62c84fd27634dfc5c92285bfe41ed"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "a52e30e565ce1f3f2cbaefba425f623e79f62d0d71c9b79a32a9d36b37b0430c",
+     "where": "src/seqlogad/adaptation/eval_metrics.py"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "2ce66b97fd2bc98a05c101c3fb00c5509590bcccf1741988e20f2748582416de",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/labels/artifact.json"
+    },
+    "prediction_manifest_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    }
+   },
+   "sha256": "b191108c1d38a304c40b89ae3e5738ef737b50427d600b858071246ed852b69b"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 7,
+   "recorded_in": [
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "d7aa2ec0db5a42a89a7d50e089fa5d3ee554d26b",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "581843bec318dee3adfc9b7f225ff99e16b70e65523bf9c8501560c7843c9362",
+     "where": "src/seqlogad/adaptation/eval_predict.py"
+    },
+    "evidence_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "FILE",
+     "sha256": "8dda1de6e4c1304bd67ed1fb3c26d719c926e67ac3a0d5d7a39507f093b4f477",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "evidence_sha256.SEMANTIC_LLAMA": {
+     "kind": "FILE",
+     "sha256": "5f64f067403e1ad26e28d4acd157432c4457d5f6fd06f673e4ce569ef3902c28",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.jsonl"
+    },
+    "evidence_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "FILE",
+     "sha256": "519961d3dd8b1cd0a9f9f4b99c1e5311371bec172b7afe639044904c664fb1bf",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "evidence_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "FILE",
+     "sha256": "c7c325a38d3cc4f5076e91824342418beca970588fa99b1a5c184d94fe66e689",
+     "where": "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.DRIFT-CS-001": {
+     "kind": "FILE",
+     "sha256": "5e11e8772439b0f61fd4740a94f0cce7cec083cb10d9004f443d2820f55ca021",
+     "where": "data/processed/adaptation/DRIFT-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.EXPL-CS-001": {
+     "kind": "FILE",
+     "sha256": "c9b32665e37f4dd8f3d510d10d1c0245399f18f90b98d97b78ea07854377d88f",
+     "where": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.FUS-BASE-001": {
+     "kind": "FILE",
+     "sha256": "e0ff4135a1c53b360ab39fd6095791dbb9a4506d5032babacc2bc936899069c3",
+     "where": "data/processed/adaptation/FUS-BASE-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.FUS-GATE-001": {
+     "kind": "FILE",
+     "sha256": "7ba720b7c4c37b48c037fdafdbadd4d13793ad2ebd94a2f14849842515761d61",
+     "where": "data/processed/adaptation/FUS-GATE-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "94558040c8b5e230bfaf80d4bb0e9e4975fd39d8421e583542bcb801cf6adce9",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "view_sha256": {
+     "kind": "FILE",
+     "sha256": "e3287eab2d13bc0702556f93835db89a54abf7b4d395d92f9d5dcbc612bc488c",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/view/artifact.json"
+    }
+   },
+   "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443"
+  },
+  {
+   "artifact": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/view/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 5,
+   "recorded_in": [
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+    "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+    "configs/protocols/p4.2-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "b3e2684c5a2b2ad5e2c59bfb88a9dcee1054eded",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "02734e67b39935acfd822eb83c930006e442f7c9d3e682aa67b89eee7f077e3f",
+     "where": "src/seqlogad/adaptation/eval_pass.py"
+    },
+    "membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "d13a985681468634f852d3927a560807f0d30457a31a3fc79d437211fe0e8ee3",
+     "where": [
+      "configs/protocols/p4.2-run-v1.yaml"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    }
+   },
+   "sha256": "e3287eab2d13bc0702556f93835db89a54abf7b4d395d92f9d5dcbc612bc488c"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-COLD-001/FOLD-TARGET-ARCH-BGL/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p4.4-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "81c3cfb9fa8d2ae1017abd39f9082eeb1d4542881ffadd6ed8c34eba114723ef",
+     "where": "src/seqlogad/adaptation/robustness_metrics.py"
+    },
+    "eval_spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "667dc52f3e5c7c79211a4297591f8f2dc9cd729f006f84012b47697bb444d8f3",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/labels/artifact.json"
+    },
+    "predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "61e212355b5bd7fc64312f4159b16758060b6bcaf97ad1a76a7eccca92edb329",
+     "where": "data/processed/evaluation/ROB-COLD-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    }
+   },
+   "sha256": "3ccc6f4fbf769cb0f68d3457602e87406a8fdaf3e7619a9dd1a37a91a65c50b1"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-COLD-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 5,
+   "recorded_in": [
+    "configs/protocols/p4.4-run-v1.yaml"
+   ],
+   "references": {
+    "buffer_pass_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "FILE",
+     "sha256": "8a0b7aad77bad4d8d8e301301f71103ec59ee5b85f0ac68178f4c6d11340e2f3",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "buffer_pass_sha256.SEMANTIC_LLAMA": {
+     "kind": "FILE",
+     "sha256": "e79622d8c3f405a2b40a16901849d104949aa67e4eaaa3952485533e163daaac",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.jsonl"
+    },
+    "buffer_pass_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "FILE",
+     "sha256": "fa9df122ec79d704cc0cf8023231cbdfc1c8cf959563949629480eb2bc9ebe59",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "buffer_pass_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "FILE",
+     "sha256": "f123befbe65c31a3149ea67a2972bd9774d112d6c49925f04bcb1167192b6ffc",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "builder_sha256": {
+     "first_commit": "1858a5f8fd5b3ab6ed151477009f5ec485979277",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "c64c11c465168520af9a5ddb531a6d8734583a904dbfdecfd7390cea71a0dbc7",
+     "where": "src/seqlogad/adaptation/cold_start.py"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "508ec30352d990ad0c4a09e60479ae5a09432170795ed3927ba7314c7813fa48",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.DRIFT-CS-001": {
+     "kind": "FILE",
+     "sha256": "9ae8efa6d2d234af6dbb308fdc771daab1a7c0ca27d1b7c161b85779fd9921ba",
+     "where": "data/processed/adaptation/DRIFT-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.EXPL-CS-001": {
+     "kind": "FILE",
+     "sha256": "37e2bb2ac52354a93ab014518e291d3e76264205171f59f94efa4db798eb187f",
+     "where": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "fde2eacb7568a8497c2e66bec95f374827c407166cd6e2099fbe92c559735cf1",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-BGL/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    }
+   },
+   "sha256": "61e212355b5bd7fc64312f4159b16758060b6bcaf97ad1a76a7eccca92edb329"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-COLD-001/FOLD-TARGET-ARCH-HDFS/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p4.4-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "81c3cfb9fa8d2ae1017abd39f9082eeb1d4542881ffadd6ed8c34eba114723ef",
+     "where": "src/seqlogad/adaptation/robustness_metrics.py"
+    },
+    "eval_spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "2ce66b97fd2bc98a05c101c3fb00c5509590bcccf1741988e20f2748582416de",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/labels/artifact.json"
+    },
+    "predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "6dde179302e55f08b6de569e88f53277c455f0573beca89a3adf8411ebcea04b",
+     "where": "data/processed/evaluation/ROB-COLD-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    }
+   },
+   "sha256": "c201657639dbaadde34962eb5bcfda7b09292ef8f5ee8c2261273bd33601f73a"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-COLD-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 5,
+   "recorded_in": [
+    "configs/protocols/p4.4-run-v1.yaml"
+   ],
+   "references": {
+    "buffer_pass_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "FILE",
+     "sha256": "68dc20559de10977990d6e061159fe9406edf8ded1432e1c916f4ea907801ac1",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "buffer_pass_sha256.SEMANTIC_LLAMA": {
+     "kind": "FILE",
+     "sha256": "4471a2283f98dad73b41a15a14cd51f43f0ba14b932e1bb45331d37db15e40bb",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.jsonl"
+    },
+    "buffer_pass_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "FILE",
+     "sha256": "94fecb9bbc4d156ffe52b51feea97e22d962731256ab0e5b4058518e296d3b71",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "buffer_pass_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "FILE",
+     "sha256": "a4b5808e72224ad28cbfd401cbf1002bfb0a5bc36d0ba47aa75039e713ae9ad4",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "builder_sha256": {
+     "first_commit": "1858a5f8fd5b3ab6ed151477009f5ec485979277",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "c64c11c465168520af9a5ddb531a6d8734583a904dbfdecfd7390cea71a0dbc7",
+     "where": "src/seqlogad/adaptation/cold_start.py"
+    },
+    "inputs_sha256.CAL-CS-001": {
+     "kind": "FILE",
+     "sha256": "e02f1723643e4eaff3139f858dd2572821f699c6214665cd718ec3d129f1febe",
+     "where": "data/processed/adaptation/CAL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.DRIFT-CS-001": {
+     "kind": "FILE",
+     "sha256": "5e11e8772439b0f61fd4740a94f0cce7cec083cb10d9004f443d2820f55ca021",
+     "where": "data/processed/adaptation/DRIFT-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.EXPL-CS-001": {
+     "kind": "FILE",
+     "sha256": "c9b32665e37f4dd8f3d510d10d1c0245399f18f90b98d97b78ea07854377d88f",
+     "where": "data/processed/adaptation/EXPL-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "inputs_sha256.UNC-CS-001": {
+     "kind": "FILE",
+     "sha256": "94558040c8b5e230bfaf80d4bb0e9e4975fd39d8421e583542bcb801cf6adce9",
+     "where": "data/processed/adaptation/UNC-CS-001/FOLD-TARGET-ARCH-HDFS/artifact.json"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    }
+   },
+   "sha256": "6dde179302e55f08b6de569e88f53277c455f0573beca89a3adf8411ebcea04b"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-BGL/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p4.5-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "81c3cfb9fa8d2ae1017abd39f9082eeb1d4542881ffadd6ed8c34eba114723ef",
+     "where": "src/seqlogad/adaptation/robustness_metrics.py"
+    },
+    "eval_spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "667dc52f3e5c7c79211a4297591f8f2dc9cd729f006f84012b47697bb444d8f3",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/labels/artifact.json"
+    },
+    "predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "042169dec6067f28218a25ac733663ae152aa2c232a7e1720471a735ad8e3b73",
+     "where": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    }
+   },
+   "sha256": "304bd0cff95f839e282ce12a0631149d3fd40ff051c7c2b9750cc75c1ef0afce"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p4.5-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "ee415562772851222e24ab271c29d2680ff4fc32",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "cb9e5091b7b930c7e7b230b641b7de7aaedc3785f689e051ad24e30bcb55cecf",
+     "where": "src/seqlogad/adaptation/contamination.py"
+    },
+    "copy_scores_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "FILE",
+     "sha256": "56b99b9d7ab1e02acffbf9f55cc289eeb13507971ac57a4d6b4f5ada9a8af966",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "copy_scores_sha256.SEMANTIC_LLAMA": {
+     "kind": "FILE",
+     "sha256": "4a0061ed6e0b32ea72146191231cfb7584f31d71898fea8238ca85f10f3101ef",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.jsonl"
+    },
+    "copy_scores_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "FILE",
+     "sha256": "b009a41bdf37bbf2ee2f6eb6e1b772754595c2b3e35f613ae06468a7e5f0a054",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "copy_scores_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "FILE",
+     "sha256": "b126fe8a33c215361423194b5408c25057ee574ae48d9e2a2be4559f31aad0d7",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-BGL/predictions/artifact.json"
+    },
+    "view_sha256": {
+     "kind": "FILE",
+     "sha256": "4b3b6339bb8948718e9b0394db4a8e0591ea26b4db41dc83148cc1bceb0e6620",
+     "where": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-BGL/view/artifact.json"
+    }
+   },
+   "sha256": "042169dec6067f28218a25ac733663ae152aa2c232a7e1720471a735ad8e3b73"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-BGL/view/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+    "configs/protocols/p4.5-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "ee415562772851222e24ab271c29d2680ff4fc32",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "cb9e5091b7b930c7e7b230b641b7de7aaedc3785f689e051ad24e30bcb55cecf",
+     "where": "src/seqlogad/adaptation/contamination.py"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    }
+   },
+   "sha256": "4b3b6339bb8948718e9b0394db4a8e0591ea26b4db41dc83148cc1bceb0e6620"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-HDFS/metrics/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p4.5-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "7d70bf2790c8c78e5aa1c6ee47433593307c390d",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "81c3cfb9fa8d2ae1017abd39f9082eeb1d4542881ffadd6ed8c34eba114723ef",
+     "where": "src/seqlogad/adaptation/robustness_metrics.py"
+    },
+    "eval_spec_sha256": {
+     "first_commit": "b4ec965d83be231675e2b9db7acf9fcd955ba509",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660",
+     "where": "configs/protocols/eval-protocol-v1.yaml"
+    },
+    "labels_sha256": {
+     "kind": "FILE",
+     "sha256": "2ce66b97fd2bc98a05c101c3fb00c5509590bcccf1741988e20f2748582416de",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/labels/artifact.json"
+    },
+    "predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "709cd2a6d402300ef54568a3b09aaa1bc75533e132e2859f6ee25aadaa3ac54f",
+     "where": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    }
+   },
+   "sha256": "7487125b691ab2dbc5d2728e6564a4a828eafc943fd68cdd6a469f04e867dcac"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "configs/protocols/p4.5-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "ee415562772851222e24ab271c29d2680ff4fc32",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "cb9e5091b7b930c7e7b230b641b7de7aaedc3785f689e051ad24e30bcb55cecf",
+     "where": "src/seqlogad/adaptation/contamination.py"
+    },
+    "copy_scores_sha256.GTAT_STRUCTURAL_TEMPORAL": {
+     "kind": "FILE",
+     "sha256": "c9f0dde9e2da839a16d6858d801c259b5444f2120e0e434084ae400c10c03065",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "copy_scores_sha256.SEMANTIC_LLAMA": {
+     "kind": "FILE",
+     "sha256": "e5e8667cde91c15dbfb04cc1eb961ada3999a4c820bece122104222f58620c5d",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.jsonl"
+    },
+    "copy_scores_sha256.SEQUENCE_LIGHTWEIGHT": {
+     "kind": "FILE",
+     "sha256": "02a7e03422fcc32184f9276a26b7d5da4b23487484e3870bd0bfa9f006eee009",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "copy_scores_sha256.SEQUENCE_LLAMA_REFERENCE": {
+     "kind": "FILE",
+     "sha256": "44664bfbf900f8a7b38e4965dbc6fe70fa4f485452aad49bb894332f16d31a2b",
+     "where": "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    },
+    "stage_c_predictions_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443",
+     "where": "data/processed/evaluation/EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/predictions/artifact.json"
+    },
+    "view_sha256": {
+     "kind": "FILE",
+     "sha256": "bdef8b7c22161e906a262b931bb91881b75f3c905bfbc15edcaa14eb881312a2",
+     "where": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-HDFS/view/artifact.json"
+    }
+   },
+   "sha256": "709cd2a6d402300ef54568a3b09aaa1bc75533e132e2859f6ee25aadaa3ac54f"
+  },
+  {
+   "artifact": "data/processed/evaluation/ROB-CONTAM-001/FOLD-TARGET-ARCH-HDFS/view/artifact.json",
+   "files_changed": [],
+   "files_rehashed": 4,
+   "recorded_in": [
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+    "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+    "configs/protocols/p4.5-run-v1.yaml"
+   ],
+   "references": {
+    "builder_sha256": {
+     "first_commit": "ee415562772851222e24ab271c29d2680ff4fc32",
+     "form": "CRLF",
+     "kind": "GIT_BLOB",
+     "sha256": "cb9e5091b7b930c7e7b230b641b7de7aaedc3785f689e051ad24e30bcb55cecf",
+     "where": "src/seqlogad/adaptation/contamination.py"
+    },
+    "memory_sha256": {
+     "kind": "FILE",
+     "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912",
+     "where": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json"
+    },
+    "protocol_sha256": {
+     "first_commit": "90aab4ddabf23f798d0cb80edcb28e8a62eba6a2",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "fda0176d09b99dcffbb4096c5de1d41e8467b0b643104e3f21231b25222c0bc2",
+     "where": "configs/protocols/p4.3-p4.5-prereg-v1.yaml"
+    }
+   },
+   "sha256": "bdef8b7c22161e906a262b931bb91881b75f3c905bfbc15edcaa14eb881312a2"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/buffer_scores/component.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "buffer_membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "130989c60952161a3e606ca969f6343a036209fd89d6ff06cde2885ee4dad914",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "configs/protocols/adapt-mem-statistics-v1.yaml",
+      "configs/protocols/adapt-mem-v1.yaml",
+      "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+     ]
+    },
+    "builder_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "3f58d565fde36a667811f74e71c88375e817c5d77ef32e2f05a265cb3aab8b95",
+     "where": "src/seqlogad/memory/prototypes.py"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "240d519538c4f184b63796cc7ed4dcbeff44baff23674a73f75399b4b1839ab3",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.embeddings.npy"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "8a0b7aad77bad4d8d8e301301f71103ec59ee5b85f0ac68178f4c6d11340e2f3",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "ff82c65343229183fd6caa7c0518961e58301ee5c7f71eb2d5fdce5eabbcfde3",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "colab/P2.4_GTAT/README.md",
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/protocol/P2.5-common-evidence-contract.md"
+     ]
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "ed2c822bfd018a97d38a2d8d5d6b37f714cb30a2333e7da73177988e8f0eac84",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.embeddings.npy"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "e79622d8c3f405a2b40a16901849d104949aa67e4eaaa3952485533e163daaac",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.jsonl"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "8308a1b28875c1012b8a1942ca90898a4ca39e6c68f52e46bdd3e9601c7e603f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "colab/P2.1_Semantic/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "55081b29c8e930a4a54bfae9d900c0030b2f88d9328dd4356af426f83339fa53",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9df122ec79d704cc0cf8023231cbdfc1c8cf959563949629480eb2bc9ebe59",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "eb8fe68141fde1f32516b6330b108d9965c4d7d9d130736912663ef52a68e2c4",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "colab/P2.3_Lightweight/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "0c5097d2024d63cb743aaca8bce66facce1722f9ea82224d741d7d7c609ab0d2",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "f123befbe65c31a3149ea67a2972bd9774d112d6c49925f04bcb1167192b6ffc",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c009f2cd91c37899e340d877e4902197f9f5f96b4e164dbf86cb749583265c6",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "colab/P2.2_Sequence/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "9909a5071c2bae576f56c395c2574c6d6a8a33fd97ced31604df3533359fa3bd",
+     "where": "configs/protocols/adapt-mem-prototypes-v1.yaml"
+    }
+   },
+   "sha256": "d608f88c68e52b9cb0dd186edd27dffb5a6b26d2fd62da9c869ab27c30650669"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/memory.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {},
+   "sha256": "eb66b62d525185e75e4b8727689767c060a45ad95f8d639b82be3eafd91f3b27"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/prototypes/component.json",
+   "files_changed": [],
+   "files_rehashed": 2,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "buffer_membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "130989c60952161a3e606ca969f6343a036209fd89d6ff06cde2885ee4dad914",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "configs/protocols/adapt-mem-statistics-v1.yaml",
+      "configs/protocols/adapt-mem-v1.yaml",
+      "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+     ]
+    },
+    "builder_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "3f58d565fde36a667811f74e71c88375e817c5d77ef32e2f05a265cb3aab8b95",
+     "where": "src/seqlogad/memory/prototypes.py"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "240d519538c4f184b63796cc7ed4dcbeff44baff23674a73f75399b4b1839ab3",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.embeddings.npy"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "8a0b7aad77bad4d8d8e301301f71103ec59ee5b85f0ac68178f4c6d11340e2f3",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "ff82c65343229183fd6caa7c0518961e58301ee5c7f71eb2d5fdce5eabbcfde3",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "colab/P2.4_GTAT/README.md",
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/protocol/P2.5-common-evidence-contract.md"
+     ]
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "ed2c822bfd018a97d38a2d8d5d6b37f714cb30a2333e7da73177988e8f0eac84",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.embeddings.npy"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "e79622d8c3f405a2b40a16901849d104949aa67e4eaaa3952485533e163daaac",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.jsonl"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "8308a1b28875c1012b8a1942ca90898a4ca39e6c68f52e46bdd3e9601c7e603f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "colab/P2.1_Semantic/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "55081b29c8e930a4a54bfae9d900c0030b2f88d9328dd4356af426f83339fa53",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "fa9df122ec79d704cc0cf8023231cbdfc1c8cf959563949629480eb2bc9ebe59",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "eb8fe68141fde1f32516b6330b108d9965c4d7d9d130736912663ef52a68e2c4",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "colab/P2.3_Lightweight/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "0c5097d2024d63cb743aaca8bce66facce1722f9ea82224d741d7d7c609ab0d2",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "f123befbe65c31a3149ea67a2972bd9774d112d6c49925f04bcb1167192b6ffc",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c009f2cd91c37899e340d877e4902197f9f5f96b4e164dbf86cb749583265c6",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "colab/P2.2_Sequence/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "fd5a6bccae316ff27aaa37752c3c30010507dced62dd002b22e0dd47c3da2fbe",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "9909a5071c2bae576f56c395c2574c6d6a8a33fd97ced31604df3533359fa3bd",
+     "where": "configs/protocols/adapt-mem-prototypes-v1.yaml"
+    }
+   },
+   "sha256": "5c4b48276364c3a8e079cd910a17721346b912b70bd4b2e59b5ae9489efc5686"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-BGL/statistics/component.json",
+   "files_changed": [],
+   "files_rehashed": 7,
+   "recorded_in": [
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+    "configs/protocols/adapt-mem-statistics-v1.yaml",
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "buffer_membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "130989c60952161a3e606ca969f6343a036209fd89d6ff06cde2885ee4dad914",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "configs/protocols/adapt-mem-statistics-v1.yaml",
+      "configs/protocols/adapt-mem-v1.yaml",
+      "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+     ]
+    },
+    "buffer_provenance.buffer_contract_sha256": {
+     "first_commit": "f7fa266f91c859315cb2d861fb9e55aaba12a8c0",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "1a365047956549e19ba1f75afde45e6c7dba2039de9624815f6780435a99d987",
+     "where": "configs/protocols/target-buffer-v1.yaml"
+    },
+    "buffer_provenance.normalizer_rule_file_sha256": {
+     "first_commit": "f7fa266f91c859315cb2d861fb9e55aaba12a8c0",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "305a2fa2ef1028d4828a24688ac75a279961f0c5fc9fcf93e70b12b75f5cb7f0",
+     "where": "configs/parsing/normalizer-cs-v1.yaml"
+    },
+    "buffer_provenance.split_contract_sha256": {
+     "first_commit": "f7fa266f91c859315cb2d861fb9e55aaba12a8c0",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "ce01eebb3638398579db1a76bb8d2a633be7dc38e22e3eb984ae94e740bd9154",
+     "where": "configs/protocols/cross-system-split-v1.yaml"
+    },
+    "buffer_provenance.stream_index_sha256": {
+     "kind": "FILE",
+     "sha256": "fff87ee1c31e8db8a2312d59626a259ae3ad3bf6297bb70f600c7565505676b4",
+     "where": "data/processed/protocol/streams/arch-bgl/stream-index.json"
+    },
+    "buffer_provenance.stream_parquet_sha256": {
+     "kind": "FILE",
+     "sha256": "7404db3a69eb1159f413afce11d8d37bdfb2a2c2d08b80dce70d00db77b8d695",
+     "where": "data/processed/protocol/streams/arch-bgl/stream.parquet"
+    },
+    "builder_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "87412a52f9a5130a2e274f11bd278835b41c089d0e0b673fb48ef9df44c5739d",
+     "where": "src/seqlogad/memory/build.py"
+    },
+    "contract_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "a651c8217716a87b0ac3d4f424c481a73bbb0de76f17e487278ea37a9dc590b2",
+     "where": "configs/protocols/adapt-mem-v1.yaml"
+    }
+   },
+   "sha256": "7c3e79b89c4fc3338982b5a228a6abfcea45002515ff91cbe43570cacbe23df2"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/buffer_scores/component.json",
+   "files_changed": [],
+   "files_rehashed": 1,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "buffer_membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "43a505f171d943be123eadf985ac345b11ae1f6767a1b6caccd31864c7fa3899",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "configs/protocols/adapt-mem-statistics-v1.yaml",
+      "configs/protocols/adapt-mem-v1.yaml",
+      "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+     ]
+    },
+    "builder_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "3f58d565fde36a667811f74e71c88375e817c5d77ef32e2f05a265cb3aab8b95",
+     "where": "src/seqlogad/memory/prototypes.py"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "43197c6baeb2dd7d531bed20e5153c68007e4dec975441959108a5b52e80ac34",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.embeddings.npy"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "68dc20559de10977990d6e061159fe9406edf8ded1432e1c916f4ea907801ac1",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "ff82c65343229183fd6caa7c0518961e58301ee5c7f71eb2d5fdce5eabbcfde3",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "colab/P2.4_GTAT/README.md",
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/protocol/P2.5-common-evidence-contract.md"
+     ]
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "f2ad8465a834264a706f122d16efba60bbf7a664d7011c2d447c031d9487753e",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.embeddings.npy"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "4471a2283f98dad73b41a15a14cd51f43f0ba14b932e1bb45331d37db15e40bb",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.jsonl"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "8308a1b28875c1012b8a1942ca90898a4ca39e6c68f52e46bdd3e9601c7e603f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "colab/P2.1_Semantic/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "9a5b69fe2887b2fa7a98c33fff8e47a09dd79551875002f8d34c049571e0d6ab",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "94fecb9bbc4d156ffe52b51feea97e22d962731256ab0e5b4058518e296d3b71",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "eb8fe68141fde1f32516b6330b108d9965c4d7d9d130736912663ef52a68e2c4",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "colab/P2.3_Lightweight/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "b008ea563fe5261183149ebc3ad7bafae5932d65929f3b627b9838aabb0c5a4c",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "a4b5808e72224ad28cbfd401cbf1002bfb0a5bc36d0ba47aa75039e713ae9ad4",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c009f2cd91c37899e340d877e4902197f9f5f96b4e164dbf86cb749583265c6",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "colab/P2.2_Sequence/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "9909a5071c2bae576f56c395c2574c6d6a8a33fd97ced31604df3533359fa3bd",
+     "where": "configs/protocols/adapt-mem-prototypes-v1.yaml"
+    }
+   },
+   "sha256": "32c0e41ae2364355b047a458eced926262937d0922583c30dafcc3241b26d624"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/memory.json",
+   "files_changed": [],
+   "files_rehashed": 3,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {},
+   "sha256": "c9560352ce36c25a918be7de477a515e61735e5866b43d9cfb4b9885d7e14912"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/prototypes/component.json",
+   "files_changed": [],
+   "files_rehashed": 2,
+   "recorded_in": [
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "buffer_membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "43a505f171d943be123eadf985ac345b11ae1f6767a1b6caccd31864c7fa3899",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "configs/protocols/adapt-mem-statistics-v1.yaml",
+      "configs/protocols/adapt-mem-v1.yaml",
+      "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+     ]
+    },
+    "builder_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "3f58d565fde36a667811f74e71c88375e817c5d77ef32e2f05a265cb3aab8b95",
+     "where": "src/seqlogad/memory/prototypes.py"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "43197c6baeb2dd7d531bed20e5153c68007e4dec975441959108a5b52e80ac34",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.embeddings.npy"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "68dc20559de10977990d6e061159fe9406edf8ded1432e1c916f4ea907801ac1",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.jsonl"
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "ff82c65343229183fd6caa7c0518961e58301ee5c7f71eb2d5fdce5eabbcfde3",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "colab/P2.4_GTAT/README.md",
+      "configs/protocols/p2-freeze-v1.yaml",
+      "docs/protocol/P2.5-common-evidence-contract.md"
+     ]
+    },
+    "pass_receipts.GTAT_STRUCTURAL_TEMPORAL.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "f2ad8465a834264a706f122d16efba60bbf7a664d7011c2d447c031d9487753e",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.embeddings.npy"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "4471a2283f98dad73b41a15a14cd51f43f0ba14b932e1bb45331d37db15e40bb",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.jsonl"
+    },
+    "pass_receipts.SEMANTIC_LLAMA.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "8308a1b28875c1012b8a1942ca90898a4ca39e6c68f52e46bdd3e9601c7e603f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEMANTIC_LLAMA.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "colab/P2.1_Semantic/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEMANTIC_LLAMA.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "9a5b69fe2887b2fa7a98c33fff8e47a09dd79551875002f8d34c049571e0d6ab",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "94fecb9bbc4d156ffe52b51feea97e22d962731256ab0e5b4058518e296d3b71",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "eb8fe68141fde1f32516b6330b108d9965c4d7d9d130736912663ef52a68e2c4",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "colab/P2.3_Lightweight/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LIGHTWEIGHT.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.embeddings_sha256": {
+     "kind": "FILE",
+     "sha256": "b008ea563fe5261183149ebc3ad7bafae5932d65929f3b627b9838aabb0c5a4c",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.embeddings.npy"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.evidence_sha256": {
+     "kind": "FILE",
+     "sha256": "a4b5808e72224ad28cbfd401cbf1002bfb0a5bc36d0ba47aa75039e713ae9ad4",
+     "where": "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.jsonl"
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.final_zip_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c009f2cd91c37899e340d877e4902197f9f5f96b4e164dbf86cb749583265c6",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.2_Eval/eval_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-BGL/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "Phase 4/P4.5_Contam/contam_scores/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "colab/P2.2_Sequence/README.md",
+      "configs/protocols/p2-freeze-v1.yaml"
+     ]
+    },
+    "pass_receipts.SEQUENCE_LLAMA_REFERENCE.window_ids_sha256": {
+     "kind": "RECORDED",
+     "sha256": "6c984c12fb4fe02dbeb177feb30416d8b234a3d7ce926415d7c72465e5832a9f",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json"
+     ]
+    },
+    "spec_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "9909a5071c2bae576f56c395c2574c6d6a8a33fd97ced31604df3533359fa3bd",
+     "where": "configs/protocols/adapt-mem-prototypes-v1.yaml"
+    }
+   },
+   "sha256": "89c534790ba640289d9a8de708f9009c0c5d5cf9a9ee20bbc87b05cd757cf4ab"
+  },
+  {
+   "artifact": "data/processed/memory/ADAPT-MEM-001/FOLD-TARGET-ARCH-HDFS/statistics/component.json",
+   "files_changed": [],
+   "files_rehashed": 7,
+   "recorded_in": [
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+    "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+    "configs/protocols/adapt-mem-statistics-v1.yaml",
+    "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+   ],
+   "references": {
+    "buffer_membership_sha256": {
+     "kind": "RECORDED",
+     "sha256": "43a505f171d943be123eadf985ac345b11ae1f6767a1b6caccd31864c7fa3899",
+     "where": [
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/GTAT_STRUCTURAL_TEMPORAL.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEMANTIC_LLAMA.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LIGHTWEIGHT.receipt.json",
+      "Phase 3/P3.2_Memory/buffer_pass/FOLD-TARGET-ARCH-HDFS/SEQUENCE_LLAMA_REFERENCE.receipt.json",
+      "configs/protocols/adapt-mem-statistics-v1.yaml",
+      "configs/protocols/adapt-mem-v1.yaml",
+      "configs/protocols/p3.2-p3.4-receipt-v1.yaml"
+     ]
+    },
+    "buffer_provenance.buffer_contract_sha256": {
+     "first_commit": "f7fa266f91c859315cb2d861fb9e55aaba12a8c0",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "1a365047956549e19ba1f75afde45e6c7dba2039de9624815f6780435a99d987",
+     "where": "configs/protocols/target-buffer-v1.yaml"
+    },
+    "buffer_provenance.normalizer_rule_file_sha256": {
+     "first_commit": "f7fa266f91c859315cb2d861fb9e55aaba12a8c0",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "305a2fa2ef1028d4828a24688ac75a279961f0c5fc9fcf93e70b12b75f5cb7f0",
+     "where": "configs/parsing/normalizer-cs-v1.yaml"
+    },
+    "buffer_provenance.split_contract_sha256": {
+     "first_commit": "f7fa266f91c859315cb2d861fb9e55aaba12a8c0",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "ce01eebb3638398579db1a76bb8d2a633be7dc38e22e3eb984ae94e740bd9154",
+     "where": "configs/protocols/cross-system-split-v1.yaml"
+    },
+    "buffer_provenance.stream_index_sha256": {
+     "kind": "FILE",
+     "sha256": "56738dfc975f005f480d1dd60ffc9b24d3748f6aa8e5dfc196fd54892b2448b0",
+     "where": "data/processed/protocol/streams/arch-hdfs/stream-index.json"
+    },
+    "buffer_provenance.stream_parquet_sha256": {
+     "kind": "FILE",
+     "sha256": "05b9710a0e2b15446e54f5e7943d2a159490c6af95b654a2f569605740ed5448",
+     "where": "data/processed/protocol/streams/arch-hdfs/stream.parquet"
+    },
+    "builder_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "87412a52f9a5130a2e274f11bd278835b41c089d0e0b673fb48ef9df44c5739d",
+     "where": "src/seqlogad/memory/build.py"
+    },
+    "contract_sha256": {
+     "first_commit": "7c72c5f71306a5dd2d12f2f18feaf00f52aa2a3c",
+     "form": "LF",
+     "kind": "GIT_BLOB",
+     "sha256": "a651c8217716a87b0ac3d4f424c481a73bbb0de76f17e487278ea37a9dc590b2",
+     "where": "configs/protocols/adapt-mem-v1.yaml"
+    }
+   },
+   "sha256": "3bf0eca1588bbfe2f40a94c99dfe7aea5999762f08e65d1e41e53b201749feb2"
+  }
+ ],
+ "code": {
+  "head": "7b04a0bb688c27bec34ae03cc10e5416c1fd356b",
+  "uncommitted_paths": [
+   "?? src/seqlogad/adaptation/repro.py",
+   "?? tests/test_repro.py"
+  ]
+ },
+ "datasets": {
+  "BGL": {
+   "byte_identical_to_committed": false,
+   "fingerprint": "c9ee7a8db13d37c88f896e305ed12dc7a66b586cdae4e388db4949f78afbe861",
+   "identical_to_committed_after_crlf_to_lf": true,
+   "manifest_sha256": "66c9a927bcb8847631f90f7e784fd81ae7af2a26f3a2a18d6d8c492c60ef7835",
+   "valid": true
+  },
+  "HDFS_v1": {
+   "byte_identical_to_committed": false,
+   "fingerprint": "0103c63b2847ba98b0b309a9e06eebb80ac8030e2f92d1f62320742537a34013",
+   "identical_to_committed_after_crlf_to_lf": true,
+   "manifest_sha256": "a0d702ba3072c5fe2828f7a9ddc32aa914d4d8646dcfdd8d536ad6ad9e1615a7",
+   "valid": true
+  }
+ },
+ "environment": {
+  "host": {
+   "cpu_count": 12,
+   "cpu_name": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+   "python": "3.13.9"
+  },
+  "installed": {
+   "Jinja2": "3.1.6",
+   "MarkupSafe": "3.0.3",
+   "PyYAML": "6.0.3",
+   "Pygments": "2.21.0",
+   "annotated-types": "0.8.0",
+   "cachetools": "4.2.1",
+   "cloudpickle": "3.1.2",
+   "colorama": "0.4.6",
+   "drain3": "0.9.11",
+   "et_xmlfile": "2.0.0",
+   "filelock": "4.2.4",
+   "fsspec": "2026.9.0",
+   "iniconfig": "2.3.1",
+   "joblib": "1.6.0",
+   "jsonpickle": "1.5.1",
+   "lxml": "6.1.3",
+   "mpmath": "1.3.0",
+   "narwhals": "2.28.0",
+   "networkx": "3.7",
+   "numpy": "2.5.4",
+   "openpyxl": "3.1.5",
+   "packaging": "26.3",
+   "pandas": "3.1.1",
+   "pip": "26.3",
+   "pluggy": "1.7.0",
+   "polars": "2.1.0",
+   "polars-runtime-32": "2.1.0",
+   "pyarrow": "26.0.1",
+   "pydantic": "2.14.3",
+   "pydantic_core": "2.50.4",
+   "pytest": "9.2.0",
+   "python-dateutil": "4.0.0",
+   "python-docx": "1.2.0",
+   "safetensors": "0.7.0",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "setuptools": "78.1.0",
+   "sympy": "1.14.0",
+   "threadpoolctl": "3.8.0",
+   "torch": "2.15.0+cpu",
+   "typing-inspection": "0.4.5",
+   "typing_extensions": "4.16.0",
+   "tzdata": "2026.6"
+  },
+  "lock_differences": {
+   "coverage": {
+    "installed": null,
+    "lock": "7.15.4"
+   },
+   "iniconfig": {
+    "installed": "2.3.1",
+    "lock": "2.3.0"
+   },
+   "numpy": {
+    "installed": "2.5.4",
+    "lock": "2.5.5"
+   },
+   "pluggy": {
+    "installed": "1.7.0",
+    "lock": "1.6.0"
+   },
+   "polars": {
+    "installed": "2.1.0",
+    "lock": "1.43.2"
+   },
+   "polars-runtime-32": {
+    "installed": "2.1.0",
+    "lock": "1.43.2"
+   },
+   "pyarrow": {
+    "installed": "26.0.1",
+    "lock": "19.0.1"
+   },
+   "pydantic": {
+    "installed": "2.14.3",
+    "lock": "2.13.4"
+   },
+   "pydantic_core": {
+    "installed": "2.50.4",
+    "lock": "2.46.4"
+   },
+   "pytest": {
+    "installed": "9.2.0",
+    "lock": "9.1.1"
+   },
+   "pytest-cov": {
+    "installed": null,
+    "lock": "5.0.0"
+   },
+   "typing-inspection": {
+    "installed": "0.4.5",
+    "lock": "0.4.4"
+   }
+  }
+ },
+ "files_changed_after_write": [],
+ "label_access_log": {
+  "entries": [
+   {
+    "architecture_id": "ARCH-HDFS",
+    "scope": "FINAL_EVALUATION"
+   },
+   {
+    "architecture_id": "ARCH-BGL",
+    "scope": "FINAL_EVALUATION"
+   }
+  ],
+  "sha256": "ac506e7ff550ff6030311b094b56f1f4912e8311a81eb230813dcaf5f1af7b42"
+ },
+ "metrics_not_recorded_in_a_committed_file": [],
+ "registry_digests_not_on_disk": {
+  "configs/protocols/p4.2-run-v1.yaml": [],
+  "configs/protocols/p4.3-run-v1.yaml": [],
+  "configs/protocols/p4.4-run-v1.yaml": [],
+  "configs/protocols/p4.5-run-v1.yaml": []
+ },
+ "unresolved": []
+}

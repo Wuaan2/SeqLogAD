@@ -1,0 +1,117 @@
+# REPRO-CS-001 (P4.6) run registry. Opened on 2026-12-01 on the researcher's "tự làm tiếp p4.6", after EVAL-CS-001,
+# ABL-CS-001, ROB-COLD-001 and ROB-CONTAM-001 were complete (commit 7b04a0b). The roadmap owner is AI. This audit opens
+# no label, rescored nothing that is reported, and changes no rule, model, threshold or result.
+repro_run:
+  id: REPRO-CS-001
+  task: P4.6
+  roadmap: configs/plan/excel-roadmap-v1.yaml  # P4.6 playbook: manifest, one-fold clean rerun, hash/metric comparison
+  opened_by: RESEARCHER
+  opened_on: '2026-12-01'
+  labels_opened: true  # once, by EVAL-CS-001 on 2026-12-01; this audit never calls open_labels, the rerun reads the stored labels
+  roadmap_update: none yet  # the workbook status of P4.6 is changed only on the researcher's request
+  tool: src/seqlogad/adaptation/repro.py  # sha256 892e7fc790e0697346c05ea0b86ae249e02cfa4bde8b2de2f3645554cd5928a6; tests/test_repro.py
+
+  choices:  # made by the AI before the rerun; none depends on a label or a result
+    rerun_fold: FOLD-TARGET-ARCH-BGL  # it exercises more code paths than HDFS - LOW_COVERAGE and ABSTAIN windows,
+      # alerted positive units, detected incidents and a non-empty IN_REFERENCE drift subset
+    clean_environment: a fresh local git clone of commit 7b04a0b (no uncommitted file) whose src/ is the only code on
+      PYTHONPATH, run in new processes against a scratch data root whose inputs are read-only junctions to the frozen
+      root, so a rerun can write only the stages it rebuilds; same interpreter as every local run (a new venv from
+      requirements.lock was not built - it needs downloads, and the lock is not the run environment, see discrepancies)
+    rerun_scope: EVAL-CS-001 stage C (predictions) and stage D (metrics), then the P4.3-P4.5 metrics, all on CPU; the
+      Colab GPU stages (P2 training, P3.2 buffer pass, P4.2 stage B and the P4.5 copies) are not rerun - their evidence
+      is the sanity reproduction recorded in each receipt
+    tolerance: byte identity of artifact.json and of every table it lists (stricter than any numeric tolerance)
+
+  commands:  # repo-root = the clone; python = the local venv; PYTHONPATH=src
+    scratch: python -m seqlogad.adaptation.repro scratch --root <data root> --rerun-root "Phase 4/P4.6_Repro/rerun_root"
+      --fold FOLD-TARGET-ARCH-BGL --stage <each rebuilt stage>  # 14 input folders linked, 5 stages left to rebuild
+    stage_c: python -c "from seqlogad.adaptation.eval_predict import build_predictions; build_predictions(R, '.', S, F)"
+      # the eval_predict CLI builds every fold and has no --fold; S = Phase 4/P4.2_Eval/eval_scores
+    stage_d: python -m seqlogad.adaptation.eval_metrics metrics --root R --repo-root . --scores-root S --fold F
+    robustness: python -m seqlogad.adaptation.robustness_metrics --root R --repo-root . --fold F
+    compare: python -m seqlogad.adaptation.repro compare --root <data root> --rerun-root R --stage <each rebuilt stage>
+    manifest: python -m seqlogad.adaptation.repro manifest --root <data root> --repo-root . --out
+      docs/reports/REPRO-CS-001.json --extra-root for Phase 4/P4.2_Eval/{eval_scores, P4.2_eval_scores.zip},
+      Phase 4/P4.5_Contam/{contam_scores, P4.5_contam_scores.zip, uploads}, Phase 3/P3.2_Memory/buffer_pass
+    original_runs: the commands of every frozen stage are in the logs named by the P4.2-P4.5 registries (outside git)
+
+  implementation_notes:  # failed or stopped attempts, recorded at the researcher's standing request
+    - date: '2026-12-01'
+      event: the first clean clone stopped at checkout (error invalid path 'src/seqlogad/protocol/nul.py'); NUL is a
+        reserved device name on Windows, and the working repository sets core.protectNTFS false
+      fix: the clone was checked out with core.protectNTFS false; no file changed
+    - date: '2026-12-01'
+      event: the first raw-dataset check stopped (Dataset config does not exist) because the CLI reads configs/datasets
+        under the data root, while the raw files live in the data root and the configs in the repository
+      fix: repro.datasets calls the same verifier with the repository configs and the data-root raw files
+    - date: '2026-12-01'
+      event: the first manifest pass left 56 digests unresolved, all naming P3.2 buffer-pass files (evidence,
+        embeddings, window ids) outside the indexed folders
+      fix: Phase 3/P3.2_Memory/buffer_pass was added as an extra root and its receipt files are searched; 0 unresolved
+
+  receipts:
+    manifest:  # docs/reports/REPRO-CS-001.json
+      sha256: 80b3327ed857bab0dfe4f349314a006e01ab6e800077a917e21fedfd3af00126
+      code_head: 7b04a0bb688c27bec34ae03cc10e5416c1fd356b  # uncommitted then - repro.py and its test only
+      artifacts: 44 manifests under data/processed (memory 8, adaptation 12, evaluation 24); 144 listed files re-hashed,
+        none changed after it was written
+      recorded_digests: 322 resolved - 158 to a file on disk, 96 to a git blob, 68 to a receipt (a committed file or a
+        P3.2 buffer-pass receipt); 0 unresolved
+      code_revision: every builder_sha256 resolves to a git blob and the first commit holding it (16 builders); the
+        two memory.json files carry no builder, their components do
+      no_orphan_result: every evaluation metrics artifact (4 artifacts x 2 folds) is recorded in a committed registry,
+        and every digest in the P4.2-P4.5 registries resolves to a file, a blob or a recorded manifest digest
+      label_access_log: data/processed/protocol/label-access-audit.jsonl, sha256 ac506e7ff550ff6030311b094b56f1f4912e8311a81eb230813dcaf5f1af7b42,
+        two entries (ARCH-HDFS, ARCH-BGL; FINAL_EVALUATION) - the single opening; unchanged by this audit
+      datasets:  # raw bytes against the P1.2 manifests
+        HDFS_v1: {checksums: VALID, fingerprint: 0103c63b2847ba98b0b309a9e06eebb80ac8030e2f92d1f62320742537a34013}
+        BGL: {checksums: VALID, fingerprint: c9ee7a8db13d37c88f896e305ed12dc7a66b586cdae4e388db4949f78afbe861}
+      seeds: 42 everywhere a draw exists - bootstrap (every metrics artifact), the CONTAM draw (view), the prototypes
+    rerun:  # log Phase 4/P4.6_Repro/rerun.log, comparison Phase 4/P4.6_Repro/compare.json (outside git)
+      fold: FOLD-TARGET-ARCH-BGL
+      started: '2026-12-01T19:27:12+07:00'
+      finished: '2026-12-01T19:28:48+07:00'  # stage C 23 s, stage D 25 s, P4.3-P4.5 metrics 48 s
+      result: PASS - every rebuilt stage is byte-identical to the frozen one
+      stages:  # artifact.json sha256, frozen = rerun
+        EVAL-CS-001/predictions: 07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6  # 7 tables
+        EVAL-CS-001/metrics: 2d74a8292a34256b724a7b1a9c4be4ae261334385f7f40813053a70facff8ec3  # 3 tables
+        ABL-CS-001/metrics: 9fd12887e6ed9888251219ad0414e23f3ee7bbfa8bb43678398e87c46c8a6551  # 3 tables
+        ROB-COLD-001/metrics: 3ccc6f4fbf769cb0f68d3457602e87406a8fdaf3e7619a9dd1a37a91a65c50b1  # 4 tables
+        ROB-CONTAM-001/metrics: 304bd0cff95f839e282ce12a0631149d3fd40ff051c7c2b9750cc75c1ef0afce  # 4 tables
+      in_run_checks: the rebuilt stage C repeated its encoder, forest and gate reproduction checks, and the rebuilt
+        P4.3-P4.5 metrics their reproduces_p4_2 checks, all passing
+      rerun_root: keeps only the 5 rebuilt stages; its 14 input junctions were removed (os.rmdir, link only) after the
+        comparison, and the frozen data/processed still holds its 196 files
+    latency_hardware_context:
+      local_cpu: 11th Gen Intel Core i5-11400H @ 2.70GHz, 12 logical processors, Windows 11 build 26200, Python 3.13.9,
+        torch 2.15.0+cpu, scikit-learn 1.9.1, polars 2.1.0, numpy 2.5.4  # P2.4 GTAT scoring and both CPU baselines
+      colab_gpu: P2.1-P2.3 scoring; the notebooks ask for an L4, the receipts do not name the device (P4.2 B_score)
+      fusion: EQUAL_WEIGHT and GATE seconds per window are the sum of the four experts' seconds on mixed devices
+      full_package_list: docs/reports/REPRO-CS-001.json environment.installed
+
+  discrepancies:  # explained; none changes a reported number
+    - what: four recorded digests are of Windows CRLF working copies - the builders ablation.py (eb65716b...),
+        cold_start.py (c64c11c4...) and contamination.py (cb9e5091...), and docs/reports/DIV-P2-001.json (7af1b8bf...,
+        named by EXPL-CS-001)
+      cause: git stores them with LF (.gitattributes eol=lf) while the working copies have CRLF; the hashes were taken
+        from the working copies
+      evidence: each digest equals its committed git blob converted to CRLF, so the content is the committed one
+      effect: a clean checkout gives LF files, so rebuilding ABL-CS-001, ROB-COLD-001, ROB-CONTAM-001 predictions or
+        EXPL-CS-001 from it would record other builder or report digests; their tables are not affected. These stages
+        were not rebuilt here; the working copies were left as they are, so the recorded digests stay checkable
+    - what: data/manifests/{hdfs,bgl}_manifest.json at the data root are CRLF copies of the committed LF manifests
+      evidence: identical after CRLF-to-LF, same fingerprints; the raw bytes verify against them
+    - what: requirements.lock is a Python 3.12 macOS ARM64 snapshot; every local run used the Windows venv above
+      differences: 12 pins differ (polars 2.1.0 vs 1.43.2, pyarrow 26.0.1 vs 19.0.1, numpy 2.5.4 vs 2.5.5, pydantic,
+        test tools); coverage and pytest-cov are not installed
+      effect: reproduction is shown in the run environment only, whose full package list is in the manifest; a run
+        under the lock's versions was not tested
+    - what: a default git clone cannot check out on Windows because of src/seqlogad/protocol/nul.py
+      effect: a Windows clone needs core.protectNTFS false; renaming the module would touch hash-bound files
+
+  not_covered:
+    - the HDFS fold was not rerun (one fold, as the playbook asks)
+    - GPU stages and the ABL/COLD/CONTAM prediction builders were not rerun
+    - the numbers written in the registries are not checked against the tables here; P4.7 links each claim to its
+      artifact, fold, metric and interval
