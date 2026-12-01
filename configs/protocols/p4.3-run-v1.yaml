@@ -30,8 +30,8 @@ ablation_run:
           # leave one scored expert once a third is removed, below quorum 2
       observation_before_labels: without target adaptation the source q99 threshold alerts on 28.6% (HDFS) and 77.6%
         (BGL) of evaluation windows, against 1.3% and 6.4% for the reference; recorded before any label is opened
-      optional_variants: BASE_SEMANTIC and BASE_SEQUENCE need a Colab GPU pass; NOT_RUN unless it finishes before the
-        EVAL-CS-001 label step
+      optional_variants: BASE_SEMANTIC and BASE_SEQUENCE NOT_RUN - the researcher chose on 2026-12-01 ("Bỏ qua BASE_*"),
+        before any label was read, not to run their Colab GPU pass; the metrics report them as NOT_RUN (DECISION 0)
   metrics:  # src/seqlogad/adaptation/robustness_metrics.py (builder 81c3cfb9fa8d...), run after the EVAL-CS-001 stage D
     status: pending the single EVAL-CS-001 label opening
     dry_run: 2026-12-01, synthetic labels in a scratch root (no real label read); both folds ran, the unchanged
