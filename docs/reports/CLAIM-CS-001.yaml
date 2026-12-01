@@ -6,7 +6,18 @@
 claim_map:
   id: CLAIM-CS-001
   task: P4.7
-  status: DRAFT_FOR_RESEARCHER_REVIEW  # the researcher approves the wording before P4.8 and G4
+  status: APPROVED
+  approval:  # the researcher delegated the review to the AI ("tự duyệt claim map", 2026-12-01); G4 stays theirs to sign
+    approved_by: AI_ON_RESEARCHER_DELEGATION
+    approved_on: '2026-12-01'
+    review_changes:  # made in the review, before approval; no number changed
+      - C1.2 "no method ranked them well" (a judgement) replaced by the highest AP and its ratio to the base rate
+      - C2.1 narrowed to what the label-access log and the write-once store show
+      - C2.2 "close to the nominal rate" was an overclaim for BGL (6.4%); it now says the volume was cut, with rates
+      - C3.2 names the best single expert and adds GTAT, which equal-weight fusion was not distinguishable from
+      - C3.3 "no expert" overgeneralised; the lightweight sequence expert was not ablated
+      - C4.1 "every unit" is the equal-weight fusion's units; C4.3 "burn-in buffer" corrected to every burn-in record
+      - L16 added - ground truth source and evaluation time span
   rules:
     - per fold only; the two folds are never pooled (EVAL-PROTO-001 forbidden)
     - no claim that fusion is superior (G3 NOT_PASSED) and no universal-generalisation claim (G4)
@@ -45,6 +56,8 @@ claim_map:
     COLD_PRED_BGL: {artifact: ROB-COLD-001/FOLD-TARGET-ARCH-BGL/predictions, sha256: 61e212355b5bd7fc64312f4159b16758060b6bcaf97ad1a76a7eccca92edb329}
     CONTAM_HDFS: {artifact: ROB-CONTAM-001/FOLD-TARGET-ARCH-HDFS/metrics, sha256: 7487125b691ab2dbc5d2728e6564a4a828eafc943fd68cdd6a469f04e867dcac}
     CONTAM_BGL: {artifact: ROB-CONTAM-001/FOLD-TARGET-ARCH-BGL/metrics, sha256: 304bd0cff95f839e282ce12a0631149d3fd40ff051c7c2b9750cc75c1ef0afce}
+    VIEW_HDFS: {artifact: EVAL-CS-001/FOLD-TARGET-ARCH-HDFS/view, sha256: e3287eab2d13bc0702556f93835db89a54abf7b4d395d92f9d5dcbc612bc488c}
+    VIEW_BGL: {artifact: EVAL-CS-001/FOLD-TARGET-ARCH-BGL/view, sha256: 18278838e746cfa14193f593849188fe167eb997e44f13531578ece12b7d1ea3}
     REPRO: {report: docs/reports/REPRO-CS-001.json, sha256: 80b3327ed857bab0dfe4f349314a006e01ab6e800077a917e21fedfd3af00126}
     REPRO_RUN: {report: configs/protocols/p4.6-run-v1.yaml, sha256: 5cafad69ed91cb4c93235f442649bd14c068d8a63f8d3e79faea8a98ed24a499}
 
@@ -56,7 +69,7 @@ claim_map:
       statement: On the BGL target fold, zero-label equal-weight fusion ranked anomalous log lines above their base
         rate - AP 0.1090 [95% CI 0.0666, 0.1648] against a positive share of 440/8192 (0.0537), AUROC 0.70. The
         comparison with the base rate is descriptive.
-      limitations: [L1, L2, L3, L12]
+      limitations: [L1, L2, L3, L12, L16]
       evidence:
         - {use: EVAL_BGL, table: metrics, where: {method: EQUAL_WEIGHT, view: EXCLUDED},
            values: {average_precision: '0.1090', auroc: '0.70', units: 8192, positives: 440}}
@@ -66,9 +79,9 @@ claim_map:
       rq: RQ1
       status: ALLOWED
       statement: On the HDFS target fold, equal-weight fusion did not rank anomalous blocks above their base rate - AP
-        0.0192 [0.0162, 0.0234] against a positive share of 159/8103 (0.0196), AUROC 0.52. No method ranked them
-        well; the highest AP, Isolation Forest's, was 0.0458 [0.0342, 0.0699].
-      limitations: [L1, L2, L11, L12]
+        0.0192 [0.0162, 0.0234] against a positive share of 159/8103 (0.0196), AUROC 0.52. The highest AP of any
+        evaluated method, Isolation Forest's, was 0.0458 [0.0342, 0.0699], about 2.3 times the base rate.
+      limitations: [L1, L2, L11, L12, L16]
       evidence:
         - {use: EVAL_HDFS, table: metrics, where: {method: EQUAL_WEIGHT, view: EXCLUDED},
            values: {average_precision: '0.0192', auroc: '0.52', units: 8103, positives: 159}}
@@ -87,11 +100,12 @@ claim_map:
     - id: C2.1
       rq: RQ2
       status: ALLOWED
-      statement: No target label was used to build, calibrate or threshold the system. Every method's predictions on
-        both folds were written and hashed before the target labels were opened, the labels were opened once per fold
-        (scope FINAL_EVALUATION), and no model, threshold or rule changed afterwards.
+      statement: The label-access log records two target-label openings, one per fold, both with scope
+        FINAL_EVALUATION and both made after every method's predictions on that fold were written and hashed; no
+        artifact changed after it was written.
       limitations: [L4]
       evidence:
+        - {use: REPRO, field: [], values: {files_changed_after_write: []}}
         - {use: LABELS_HDFS, field: [], values: {prediction_manifest_sha256: fa9fa62608102939f06f6b84684bbfc98abf02a20b72dc98f4dde969c150a443, target_labels_read: true}}
         - {use: LABELS_BGL, field: [], values: {prediction_manifest_sha256: 07ae9dff831fa6d5228975489dfa79b74148e6159891d0cdc45717811fe00cd6, target_labels_read: true}}
         - {use: REPRO, field: [label_access_log], values: {entries: [{architecture_id: ARCH-HDFS, scope: FINAL_EVALUATION},
@@ -99,10 +113,11 @@ claim_map:
     - id: C2.2
       rq: RQ2
       status: ALLOWED
-      statement: Target normal-only adaptation kept the alert volume close to the nominal rate, which source
-        calibration did not. With target-buffer anchors and thresholds, equal-weight fusion alerted on 109/8192 (HDFS)
-        and 524/8192 (BGL) evaluation windows; with the source anchors and threshold (NO_TARGET_ADAPTATION) it alerted
-        on 2340/8192 and 6360/8192. These counts were recorded before the labels were opened.
+      statement: Target normal-only adaptation cut the alert volume that source calibration produced. With
+        target-buffer anchors and thresholds, equal-weight fusion alerted on 109/8192 (HDFS, 1.3%) and 524/8192 (BGL,
+        6.4%) evaluation windows; with the source anchors and threshold (NO_TARGET_ADAPTATION) it alerted on 2340/8192
+        (28.6%) and 6360/8192 (77.6%). These counts were recorded before the labels were opened; the BGL rate is still
+        above the nominal 1% (C2.3).
       limitations: [L4]
       evidence:
         - {use: PRED_HDFS, field: [methods], where: {method: EQUAL_WEIGHT}, values: {alerts: 109, scored: 8192}}
@@ -119,6 +134,7 @@ claim_map:
       evidence:
         - {use: EVAL_HDFS, table: metrics, where: {method: EQUAL_WEIGHT, view: EXCLUDED}, values: {far_at_threshold: '0.0137'}}
         - {use: EVAL_BGL, table: metrics, where: {method: EQUAL_WEIGHT, view: EXCLUDED}, values: {far_at_threshold: '0.0645'}}
+        - {use: PRED_BGL, field: [methods], where: {method: EQUAL_WEIGHT}, values: {alerts: 524, scored: 8192}}
     - id: C2.4
       rq: RQ2
       status: ALLOWED
@@ -175,10 +191,11 @@ claim_map:
     - id: C3.2
       rq: RQ3
       status: ALLOWED
-      statement: On HDFS, equal-weight fusion ranked below the best single expert (-0.0129 [-0.0300, -0.0033]), below
-        both sequence experts (reference -0.0081 [-0.0218, -0.0030]), below the Transformer encoder (-0.0164 [-0.0258,
-        -0.0094]) and below Isolation Forest (-0.0266 [-0.0493, -0.0156]); it ranked above the semantic expert only
-        (+0.0036 [+0.0022, +0.0058]).
+      statement: On HDFS, equal-weight fusion ranked below the best single expert, the lightweight sequence expert
+        (-0.0129 [-0.0300, -0.0033]), below the reference sequence expert (-0.0081 [-0.0218, -0.0030]), the
+        Transformer encoder (-0.0164 [-0.0258, -0.0094]) and Isolation Forest (-0.0266 [-0.0493, -0.0156]); it was not
+        distinguishable from GTAT (-0.0008 [-0.0050, +0.0019]) and ranked above the semantic expert only (+0.0036
+        [+0.0022, +0.0058]).
       limitations: [L11, L15]
       evidence:
         - {use: EVAL_HDFS, table: comparisons, where: {comparison: EQUAL_WEIGHT minus ORACLE_BEST_SINGLE, view: EXCLUDED},
@@ -193,12 +210,16 @@ claim_map:
            values: {delta_ap: '-0.0266', ci_lower: '-0.0493', ci_upper: '-0.0156'}}
         - {use: EVAL_HDFS, table: comparisons, where: {comparison: EQUAL_WEIGHT minus SINGLE_SEMANTIC_LLAMA, view: EXCLUDED},
            values: {delta_ap: '+0.0036', ci_lower: '+0.0022', ci_upper: '+0.0058'}}
+        - {use: EVAL_HDFS, table: comparisons, where: {comparison: EQUAL_WEIGHT minus SINGLE_GTAT_STRUCTURAL_TEMPORAL, view: EXCLUDED},
+           values: {delta_ap: '-0.0008', ci_lower: '-0.0050', ci_upper: '+0.0019'}}
+        - {use: EVAL_HDFS, field: [summary, oracle_best_single], values: {EXCLUDED: SINGLE_SEQUENCE_LIGHTWEIGHT}}
     - id: C3.3
       rq: RQ3
       status: ALLOWED
-      statement: No expert and not the target adaptation was shown to contribute to equal-weight AP on either fold
-        (ABL-PROTO-001 NOT_SHOWN for all four). On HDFS, removing the semantic expert raised AP by +0.0048 [+0.0026,
-        +0.0082]; the rule has no category for that direction, so it is reported as observed.
+      statement: None of the four ablated components - the semantic expert, the reference sequence expert, GTAT and
+        the target adaptation - was shown to contribute to equal-weight AP on either fold (ABL-PROTO-001 NOT_SHOWN for
+        all four); the lightweight sequence expert was not ablated. On HDFS, removing the semantic expert raised AP by
+        +0.0048 [+0.0026, +0.0082]; the rule has no category for that direction, so it is reported as observed.
       limitations: [L10, L15]
       evidence:
         - {use: ABL_HDFS, field: [summary, contribution], values: {SEMANTIC_LLAMA: NOT_SHOWN, SEQUENCE_LLAMA_REFERENCE: NOT_SHOWN,
@@ -229,7 +250,8 @@ claim_map:
       rq: RQ4
       status: ALLOWED
       statement: With 1/16 of the burn-in buffer (2,048 windows, 521 HDFS and 514 BGL buffer scores per expert, below
-        the 1,000 the calibration needs) every evaluation unit was UNKNOWN_REVIEW on both folds. From 1/8 of the buffer
+        the 1,000 the calibration needs) equal-weight fusion returned UNKNOWN_REVIEW for every evaluation unit on both
+        folds. From 1/8 of the buffer
         on, equal-weight AP stayed close to the full buffer (difference at 1/8 - HDFS +0.0007 [+0.0002, +0.0015], BGL
         -0.0024 [-0.0126, +0.0068]); the readiness threshold is 1/8 on both folds.
       limitations: [L5]
@@ -256,10 +278,10 @@ claim_map:
     - id: C4.3
       rq: RQ4
       status: ALLOWED
-      statement: On BGL, 432 of the 440 anomalous evaluation lines carry a template absent from the burn-in buffer
+      statement: On BGL, 432 of the 440 anomalous evaluation lines carry a template absent from every burn-in record
         (5,011 of 8,192 units), and equal-weight AP on that subset was 0.200 (point estimate). The seen-template subset
         holds 8 positives (insufficient power), so seen and unseen anomalies are not compared. No evaluation unit of
-        either fold carried a service absent from the burn-in.
+        either fold carried a service absent from the burn-in records.
       limitations: [L9]
       evidence:
         - {use: COLD_BGL, table: unseen, where: {subset: UNSEEN_TEMPLATE, method: EQUAL_WEIGHT},
@@ -422,3 +444,10 @@ claim_map:
       text: Each interval is a 95% paired cluster-bootstrap percentile interval (2,000 replicates) for one comparison;
         no correction for the number of comparisons was preregistered, so a single interval that excludes 0 is read
         with that in mind.
+    - id: L16
+      area: ground truth and time span
+      text: The ground truth is the public dataset labels (HDFS block labels, BGL alert flags), whose noise was not
+        assessed; the HDFS evaluation windows cover about 8.4 hours of one day, the BGL ones about 5.4 months.
+      evidence:
+        - {use: VIEW_HDFS, field: [], values: {target_ts_span_us: [1226371506000000, 1226401669000000]}}
+        - {use: VIEW_BGL, field: [], values: {target_ts_span_us: [1122140384845233, 1136359508769689]}}
