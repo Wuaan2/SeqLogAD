@@ -1,0 +1,48 @@
+# CLAIM-CS-001 (P4.7) run registry. Opened on 2026-12-01 on the researcher's "tự làm tiếp p4.7", after REPRO-CS-001
+# (P4.6). The claim map is an AI draft for the researcher's review (owner AI + researcher); it changes no result.
+claim_run:
+  id: CLAIM-CS-001
+  task: P4.7
+  roadmap: configs/plan/excel-roadmap-v1.yaml  # P4.7 playbook: link each claim to artifact, fold, metric and CI;
+    # write the limits; withdraw claims without an evidence bundle
+  opened_by: RESEARCHER
+  opened_on: '2026-12-01'
+  labels_opened: true  # once, by EVAL-CS-001 on 2026-12-01; this task reads stored metrics only
+  roadmap_update: none yet  # the workbook status of P4.7 is changed only on the researcher's request
+  status: DRAFT_FOR_RESEARCHER_REVIEW  # G4 needs the researcher's approval of the claim wording
+
+  outputs:
+    claim_map: docs/reports/CLAIM-CS-001.yaml  # sha256 0b990e5ae44525a23dfa203aa8537d8c7ca0735a23551de088c96556f81546c8
+    checker: src/seqlogad/adaptation/claims.py  # sha256 a7e71a05bf28bc4112fb371b86e46f39a24194b4c74bb8715549efff0674272c
+    tests: tests/test_claims.py  # rounding rule, a wrong value and a wrong artifact flagged, lint of the committed map
+
+  method:
+    claims: one or more per research question RQ1-RQ5, per fold, written as the thesis prints them; each kept claim
+      names its evidence items (artifact stage with its artifact.json sha256, table row or manifest field, values)
+    rules: the roadmap RQ claim_allowed / claim_forbidden, EVAL-PROTO-001 forbidden list, G3 NOT_PASSED, GATE
+      exploratory, oracle as an upper bound, no pooling, intervals including 0 read as not distinguishable
+    check: every stated value must equal the stored one to the last digit it prints; the artifact is re-hashed first
+    withdrawn: claims the evidence does not carry, or the protocol forbids, stay in the map as WITHDRAWN with a reason
+    existing_text: README.md and docs/*.md were searched for superiority, universal, generalisation, state-of-the-art,
+      real-time and robustness wording; every hit is a disclaimer or a literature note, none claims a result
+
+  receipts:
+    check:  # log Phase 4/P4.7_Claims/claims_check.log (outside git)
+      run_at: '2026-12-01T19:46:46+07:00'
+      command: python -m seqlogad.adaptation.claims --root <data root> --repo-root .
+      result: PASS - 0 errors
+      claims: 25  # ALLOWED 17, QUALIFIED 2, WITHDRAWN 6
+      limitations: 15
+      evidence_items: 74
+      values_checked: 163
+    withdrawn:
+      - C1.3 generalisation across log syntaxes (HDFS does not carry it; universal claims forbidden)
+      - C2.6 working from the first target logs (calibration fails below 1/8 of the buffer)
+      - C3.4 fusion superiority (G3 NOT_PASSED)
+      - C3.5 the learned gate improving on equal weighting (exploratory only)
+      - C4.9 robustness to drift, cold start and contamination (only the evaluated envelope)
+      - C5.2 reproduction in any environment (one environment shown)
+
+  for_p4_8:
+    - README.md still says "No target result exists yet"; the status text is rewritten with the report
+    - the report carries the 15 limitations (L1-L15) and cites claims by id
