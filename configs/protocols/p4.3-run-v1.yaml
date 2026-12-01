@@ -32,4 +32,8 @@ ablation_run:
         (BGL) of evaluation windows, against 1.3% and 6.4% for the reference; recorded before any label is opened
       optional_variants: BASE_SEMANTIC and BASE_SEQUENCE need a Colab GPU pass; NOT_RUN unless it finishes before the
         EVAL-CS-001 label step
-  metrics: pending the single EVAL-CS-001 label opening
+  metrics:  # src/seqlogad/adaptation/robustness_metrics.py (builder 81c3cfb9fa8d...), run after the EVAL-CS-001 stage D
+    status: pending the single EVAL-CS-001 label opening
+    dry_run: 2026-12-01, synthetic labels in a scratch root (no real label read); both folds ran, the unchanged
+      references reproduced the P4.2 AP intervals exactly, every output table was written once
+    researcher_decisions: approved 2026-12-01 with the P4.2 ones (configs/protocols/p4.2-run-v1.yaml researcher_decisions)

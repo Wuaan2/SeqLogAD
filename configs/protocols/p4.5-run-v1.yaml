@@ -77,4 +77,8 @@ contamination_run:
           its alert rate falls (HDFS 2.16% to 0.0% from the 2% rate, BGL 3.99% to 2.39%).
         - The EQUAL_WEIGHT alert rate falls a little (HDFS 1.33% to 1.15%, BGL 6.40% to 5.25% at 10%).
         - The drift review share does not change with the rate (HDFS 1.0, BGL 0.875, as in stage C).
-  metrics: pending the single EVAL-CS-001 label opening
+  metrics:  # src/seqlogad/adaptation/robustness_metrics.py (builder 81c3cfb9fa8d...), run after the EVAL-CS-001 stage D
+    status: pending the single EVAL-CS-001 label opening
+    dry_run: 2026-12-01, synthetic labels in a scratch root (no real label read); both folds ran, the unchanged
+      references reproduced the P4.2 AP intervals exactly, every output table was written once
+    researcher_decisions: approved 2026-12-01 with the P4.2 ones (configs/protocols/p4.2-run-v1.yaml researcher_decisions)

@@ -72,7 +72,7 @@ eval_run:
       reproduction_checks:
         FOLD-TARGET-ARCH-HDFS: {encoder_max_abs_diff: 3.8e-6, forest_refit_exact: true, gate_max_abs_diff: 0.0}
         FOLD-TARGET-ARCH-BGL: {encoder_max_abs_diff: 1.9e-6, forest_refit_exact: true, gate_max_abs_diff: 0.0}
-      unit_rule:  # implementation choices the protocol leaves open; see pending_researcher_decisions
+      unit_rule:  # implementation choices the protocol leaves open; see researcher_decisions
         score: MEAN_OF_SCORED_SAMPLED_WINDOWS
         status: UNKNOWN_REVIEW_WHEN_NO_SAMPLED_WINDOW_IS_SCORED
         alert: ANY_SAMPLED_WINDOW_ALERTED
@@ -106,9 +106,27 @@ eval_run:
       - the single label opening also stores burn-in label COUNTS for CONTAM-PROTO-001 (DECISION 8); EVAL-PROTO-001
         metrics, units and the one-opening rule are unchanged
 
-  pending_researcher_decisions:  # stage D runs only after the researcher approves these and writes "mở label đi"
+  researcher_decisions:  # all 11 approved by the researcher on 2026-12-01 ("Duyệt cả 11"), before any label was read;
+    # stage D still runs only after the researcher writes "mở label đi"
     - HDFS block alert = any of its sampled windows alerted
     - a unit with no scored sampled window is UNKNOWN_REVIEW
     - ORACLE_BEST_SINGLE is chosen separately in each abstention view
     - latency of EQUAL_WEIGHT and GATE = sum of the four experts' seconds per window (mixed devices, reported as such)
     - PR_AUC by sklearn precision_recall_curve and auc (the trapezoid the protocol names; listed for completeness)
+    # P4.3-P4.5 metrics (src/seqlogad/adaptation/robustness_metrics.py, added 2026-12-01; run after stage D metrics)
+    - COLD and CONTAM compare each method with the same method on the full or clean buffer (for EQUAL_WEIGHT this is
+      the EVAL-CS-001 reference the preregistration names); ABL compares every variant with EVAL-CS-001 EQUAL_WEIGHT
+    - bootstrap intervals in the EXCLUDED view only (the primary contrast); the other two views give point metrics
+    - an HDFS block is in an unseen-template, unseen-service or DRIFT_REVIEW subset if any of its sampled windows is
+    - subset results (unseen scenario, controlled drift) are point metrics without an interval, with a power flag
+      (EMPTY, or INSUFFICIENT_POWER below 20 positive units)
+    - readiness threshold - a fraction with no valid EQUAL_WEIGHT AP interval (every unit UNKNOWN_REVIEW) never overlaps
+    - GATE_MINUS_EQUAL_WEIGHT is read from the EVAL-CS-001 metrics comparisons, so stage D metrics run first
+
+  implementation_notes:  # recorded at the researcher's standing request
+    - date: '2026-12-01'
+      event: the label-and-order block of fold_metrics moved into eval_metrics.sampled_units, so the P4.3-P4.5 metrics
+        read the same labels in the same bootstrap order; builder sha256 now a52e30e565ce...
+      check: a fresh synthetic-label dry run (scratch root, no real label read) gave metrics, ap_intervals,
+        comparisons and summary identical to the earlier dry run; the second opening was refused
+      deviation: none
