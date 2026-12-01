@@ -23,7 +23,7 @@ eval_run:
       scored windows; every method's predictions written and hashed in a prediction manifest
     D_labels_and_metrics: target labels opened once per fold (open_labels, scope FINAL_EVALUATION) after the manifest
       hash is recorded; metrics, cluster-bootstrap CIs and explanations
-  labels_opened: false
+  labels_opened: true  # once, 2026-12-01, on the researcher's "mở label đi", at commit bef16cd; see receipts.D_labels
   storage: data/processed/evaluation/EVAL-CS-001/<fold>/
 
   # Receipts of the label-free steps A-C, recorded on 2026-12-01 before any target label was opened. Every artifact
@@ -98,6 +98,74 @@ eval_run:
         FOLD-TARGET-ARCH-BGL: {TRANSFORMER_ENCODER: 1.5e-5, ISOLATION_FOREST: 1.7e-5}
       note: stage D reads these for both CPU baselines and reports a device per method; EW and GATE latency is the sum of
         the four experts' seconds measured on different devices
+    D_labels:  # the single opening, 2026-12-01, after "mở label đi"; log Phase 4/P4.2_Eval/open_labels.log (outside git)
+      code_commit: bef16cd  # clean tree; every prediction receipt above and in p4.3-p4.5 was committed before it
+      builder: src/seqlogad/adaptation/eval_metrics.py  # builder_sha256 a52e30e565ce... in both label manifests
+      scope: FINAL_EVALUATION
+      artifact_json_sha256:
+        FOLD-TARGET-ARCH-HDFS: 2ce66b97fd2bc98a05c101c3fb00c5509590bcccf1741988e20f2748582416de
+        FOLD-TARGET-ARCH-BGL: 667dc52f3e5c7c79211a4297591f8f2dc9cd729f006f84012b47697bb444d8f3
+      prediction_manifest_sha256_recorded: the C_predictions hashes above, both folds
+      target_units:  # whole target split (EVAL-PROTO-001 units); the metrics read the sampled units only
+        FOLD-TARGET-ARCH-HDFS: {units: 252729, positive: 5434, incidents: 5434}
+        FOLD-TARGET-ARCH-BGL: {units: 2136584, positive: 116770, incidents: 7812}
+      burn_in_counts:  # stored for CONTAM-PROTO-001 (DECISION 8); counts only
+        FOLD-TARGET-ARCH-HDFS: {early_segment: 8496/215638 HDFS blocks (3.94%), buffer_window_targets: 864/32768 (2.64%)}
+        FOLD-TARGET-ARCH-BGL: {early_segment: 229848/2373981 lines (9.68%), buffer_window_targets: 3266/32768 (9.97%)}
+    D_metrics:  # 2026-12-01, right after D_labels; log Phase 4/P4.2_Eval/metrics.log (outside git); nothing rescored
+      builder: src/seqlogad/adaptation/eval_metrics.py  # builder_sha256 a52e30e565ce...
+      artifact_json_sha256:
+        FOLD-TARGET-ARCH-HDFS: b191108c1d38a304c40b89ae3e5738ef737b50427d600b858071246ed852b69b
+        FOLD-TARGET-ARCH-BGL: 2d74a8292a34256b724a7b1a9c4be4ae261334385f7f40813053a70facff8ec3
+      sampled_units:  # power: SUFFICIENT on both folds (minimum 20 positive units)
+        FOLD-TARGET-ARCH-HDFS: {units: 8103, positive: 159, prevalence: 0.0196}
+        FOLD-TARGET-ARCH-BGL: {units: 8192, positive: 440, prevalence: 0.0537}
+      average_precision_excluded_view:  # point [95% paired cluster bootstrap, 2000 replicates, seed 42]
+        FOLD-TARGET-ARCH-HDFS:
+          EQUAL_WEIGHT: 0.0192 [0.0162, 0.0234]
+          GATE: 0.0263 [0.0205, 0.0378]  # exploratory
+          SINGLE_SEMANTIC_LLAMA: 0.0157 [0.0132, 0.0187]
+          SINGLE_SEQUENCE_LLAMA_REFERENCE: 0.0273 [0.0212, 0.0423]
+          SINGLE_SEQUENCE_LIGHTWEIGHT: 0.0321 [0.0214, 0.0506]  # ORACLE_BEST_SINGLE in all three views
+          SINGLE_GTAT_STRUCTURAL_TEMPORAL: 0.0200 [0.0165, 0.0260]
+          TRANSFORMER_ENCODER: 0.0357 [0.0277, 0.0465]
+          ISOLATION_FOREST: 0.0458 [0.0342, 0.0699]
+        FOLD-TARGET-ARCH-BGL:
+          EQUAL_WEIGHT: 0.1090 [0.0666, 0.1648]
+          GATE: 0.0894 [0.0522, 0.1440]  # exploratory
+          SINGLE_SEMANTIC_LLAMA: 0.0760 [0.0451, 0.1241]
+          SINGLE_SEQUENCE_LLAMA_REFERENCE: 0.1115 [0.0551, 0.1995]  # ORACLE_BEST_SINGLE in EXCLUDED and COUNTED_AS_ALERT
+          SINGLE_SEQUENCE_LIGHTWEIGHT: 0.1047 [0.0610, 0.1749]
+          SINGLE_GTAT_STRUCTURAL_TEMPORAL: 0.1104 [0.0602, 0.1938]  # ORACLE_BEST_SINGLE in COUNTED_AS_NORMAL
+          TRANSFORMER_ENCODER: 0.0834 [0.0516, 0.1211]
+          ISOLATION_FOREST: 0.0516 [0.0323, 0.0776]
+      delta_ap_excluded_view:  # EQUAL_WEIGHT minus X; an interval that excludes 0 is marked
+        FOLD-TARGET-ARCH-HDFS:
+          ORACLE_BEST_SINGLE: -0.0129 [-0.0300, -0.0033]  # below 0
+          SINGLE_SEMANTIC_LLAMA: 0.0036 [0.0022, 0.0058]  # above 0
+          SINGLE_SEQUENCE_LLAMA_REFERENCE: -0.0081 [-0.0218, -0.0030]  # below 0
+          SINGLE_SEQUENCE_LIGHTWEIGHT: -0.0129 [-0.0300, -0.0033]  # below 0
+          SINGLE_GTAT_STRUCTURAL_TEMPORAL: -0.0008 [-0.0050, 0.0019]
+          TRANSFORMER_ENCODER: -0.0164 [-0.0258, -0.0094]  # below 0
+          ISOLATION_FOREST: -0.0266 [-0.0493, -0.0156]  # below 0
+          GATE_MINUS_EQUAL_WEIGHT: 0.0070 [0.0023, 0.0174]  # exploratory, never a claim
+        FOLD-TARGET-ARCH-BGL:
+          ORACLE_BEST_SINGLE: -0.0025 [-0.0735, 0.0571]
+          SINGLE_SEMANTIC_LLAMA: 0.0331 [0.0089, 0.0580]  # above 0
+          SINGLE_SEQUENCE_LLAMA_REFERENCE: -0.0025 [-0.0735, 0.0571]
+          SINGLE_SEQUENCE_LIGHTWEIGHT: 0.0044 [-0.0256, 0.0239]
+          SINGLE_GTAT_STRUCTURAL_TEMPORAL: -0.0014 [-0.0695, 0.0532]
+          TRANSFORMER_ENCODER: 0.0257 [-0.0015, 0.0624]
+          ISOLATION_FOREST: 0.0574 [0.0192, 0.1025]  # above 0
+          GATE_MINUS_EQUAL_WEIGHT: -0.0197 [-0.0486, 0.0075]  # exploratory, never a claim
+      equal_weight_at_frozen_threshold:  # alerted units, alerted positive units, FAR at threshold (nominal 1%)
+        FOLD-TARGET-ARCH-HDFS: {alerted: 109, alerted_positive: 0, far: 0.0137, auroc: 0.5153}
+        FOLD-TARGET-ARCH-BGL: {alerted: 524, alerted_positive: 24, far: 0.0645, auroc: 0.7006}
+      time_to_detect_equal_weight:  # incidents holding a sampled window; upper bound set by sampling
+        FOLD-TARGET-ARCH-HDFS: {detected: 0, incidents: 159}
+        FOLD-TARGET-ARCH-BGL: {detected: 20, incidents: 222, median_seconds: 1.31}
+      abstention: the three views give the same AP except where SEQUENCE experts are LOW_COVERAGE on BGL (202 windows)
+        or GTAT abstains (4 BGL windows); EQUAL_WEIGHT has no UNKNOWN_REVIEW unit on either fold
 
   robustness_preregistration:  # approved 2026-12-01 ("theo khuyến nghị"), configs/protocols/p4.3-p4.5-prereg-v1.yaml
     effect_on_stage_D:

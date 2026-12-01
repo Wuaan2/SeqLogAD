@@ -6,7 +6,7 @@ ablation_run:
   protocol: configs/protocols/p4.3-p4.5-prereg-v1.yaml  # ablation section, ABL-PROTO-001
   opened_by: RESEARCHER
   opened_on: '2026-12-01'
-  labels_opened: false  # the EVAL-CS-001 label step has not run; these predictions precede it (DECISION 0)
+  labels_opened: true  # EVAL-CS-001 opened them once on 2026-12-01 (commit bef16cd); these predictions were hashed before it (DECISION 0)
   storage: data/processed/evaluation/ABL-CS-001/<fold>/predictions/
   roadmap_update: none yet  # the workbook status of P4.3 is changed only on the researcher's request
 
@@ -33,7 +33,29 @@ ablation_run:
       optional_variants: BASE_SEMANTIC and BASE_SEQUENCE NOT_RUN - the researcher chose on 2026-12-01 ("Bỏ qua BASE_*"),
         before any label was read, not to run their Colab GPU pass; the metrics report them as NOT_RUN (DECISION 0)
   metrics:  # src/seqlogad/adaptation/robustness_metrics.py (builder 81c3cfb9fa8d...), run after the EVAL-CS-001 stage D
-    status: pending the single EVAL-CS-001 label opening
+    status: DONE 2026-12-01, right after the EVAL-CS-001 stage D metrics; log Phase 4/P4.3-P4.5_Metrics/robustness_metrics.log (outside git)
     dry_run: 2026-12-01, synthetic labels in a scratch root (no real label read); both folds ran, the unchanged
       references reproduced the P4.2 AP intervals exactly, every output table was written once
     researcher_decisions: approved 2026-12-01 with the P4.2 ones (configs/protocols/p4.2-run-v1.yaml researcher_decisions)
+    artifact_json_sha256:
+      FOLD-TARGET-ARCH-HDFS: e77d8acf27181ae4661b7559758bda71ed793463c4a0f4aa76087016b6cdb2e8
+      FOLD-TARGET-ARCH-BGL: 9fd12887e6ed9888251219ad0414e23f3ee7bbfa8bb43678398e87c46c8a6551
+    reproduces_p4_2: true  # EQUAL_WEIGHT reference AP interval equals EVAL-CS-001 exactly, both folds
+    delta_ap_excluded_view:  # variant minus EVAL-CS-001 EQUAL_WEIGHT [95% paired cluster bootstrap]; AP in parentheses
+      FOLD-TARGET-ARCH-HDFS:  # reference 0.0192 [0.0162, 0.0234]
+        MINUS_SEMANTIC: +0.0048 [+0.0026, +0.0082] (0.0241)  # interval above 0
+        MINUS_SEQUENCE: -0.0008 [-0.0019, +0.0001] (0.0185)
+        MINUS_GTAT: +0.0004 [-0.0006, +0.0021] (0.0196)
+        NO_TARGET_ADAPTATION: +0.0023 [+0.0005, +0.0066] (0.0216)  # interval above 0
+      FOLD-TARGET-ARCH-BGL:  # reference 0.1090 [0.0666, 0.1648]
+        MINUS_SEMANTIC: -0.0035 [-0.0191, +0.0113] (0.1055)
+        MINUS_SEQUENCE: -0.0006 [-0.0216, +0.0210] (0.1084)
+        MINUS_GTAT: -0.0086 [-0.0356, +0.0275] (0.1004)
+        NO_TARGET_ADAPTATION: -0.0192 [-0.0433, +0.0039] (0.0898)
+    contribution:  # ABL-PROTO-001 contribution_rule (interval entirely below 0)
+      FOLD-TARGET-ARCH-HDFS: {SEMANTIC_LLAMA: NOT_SHOWN, SEQUENCE_LLAMA_REFERENCE: NOT_SHOWN, GTAT_STRUCTURAL_TEMPORAL: NOT_SHOWN, TARGET_ADAPTATION: NOT_SHOWN}
+      FOLD-TARGET-ARCH-BGL: {SEMANTIC_LLAMA: NOT_SHOWN, SEQUENCE_LLAMA_REFERENCE: NOT_SHOWN, GTAT_STRUCTURAL_TEMPORAL: NOT_SHOWN, TARGET_ADAPTATION: NOT_SHOWN}
+    gate_minus_equal_weight: {FOLD-TARGET-ARCH-HDFS: '+0.0070 [+0.0023, +0.0174]', FOLD-TARGET-ARCH-BGL: '-0.0197 [-0.0486, +0.0075]'}  # exploratory
+    optional_variants: {BASE_SEMANTIC: NOT_RUN, BASE_SEQUENCE: NOT_RUN}
+    observation: on HDFS removing SEMANTIC_LLAMA or the target adaptation raises AP (intervals above 0); the rule has
+      no category for that direction, so it is reported here as observed and not as a contribution

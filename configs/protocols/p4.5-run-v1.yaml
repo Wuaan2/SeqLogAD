@@ -6,7 +6,7 @@ contamination_run:
   protocol: configs/protocols/p4.3-p4.5-prereg-v1.yaml  # contamination section, CONTAM-PROTO-001
   opened_by: RESEARCHER
   opened_on: '2026-12-01'
-  labels_opened: false  # the EVAL-CS-001 label step has not run; these predictions precede it (DECISION 0)
+  labels_opened: true  # EVAL-CS-001 opened them once on 2026-12-01 (commit bef16cd); these predictions were hashed before it (DECISION 0)
   storage: data/processed/evaluation/ROB-CONTAM-001/<fold>/{view,predictions}/
   roadmap_update: none yet  # the workbook status of P4.5 is changed only on the researcher's request
   steps:
@@ -78,7 +78,28 @@ contamination_run:
         - The EQUAL_WEIGHT alert rate falls a little (HDFS 1.33% to 1.15%, BGL 6.40% to 5.25% at 10%).
         - The drift review share does not change with the rate (HDFS 1.0, BGL 0.875, as in stage C).
   metrics:  # src/seqlogad/adaptation/robustness_metrics.py (builder 81c3cfb9fa8d...), run after the EVAL-CS-001 stage D
-    status: pending the single EVAL-CS-001 label opening
+    status: DONE 2026-12-01, right after the EVAL-CS-001 stage D metrics; log Phase 4/P4.3-P4.5_Metrics/robustness_metrics.log (outside git)
     dry_run: 2026-12-01, synthetic labels in a scratch root (no real label read); both folds ran, the unchanged
       references reproduced the P4.2 AP intervals exactly, every output table was written once
     researcher_decisions: approved 2026-12-01 with the P4.2 ones (configs/protocols/p4.2-run-v1.yaml researcher_decisions)
+    artifact_json_sha256:
+      FOLD-TARGET-ARCH-HDFS: 7487125b691ab2dbc5d2728e6564a4a828eafc943fd68cdd6a469f04e867dcac
+      FOLD-TARGET-ARCH-BGL: 304bd0cff95f839e282ce12a0631149d3fd40ff051c7c2b9750cc75c1ef0afce
+    reproduces_p4_2: true  # every method at rate 0.0 equals its EVAL-CS-001 AP interval exactly, both folds
+    equal_weight_delta_ap_vs_clean:  # EXCLUDED view, [95% paired cluster bootstrap]
+      FOLD-TARGET-ARCH-HDFS:  # clean AP 0.0192; AP rounds to 0.0192 at every rate
+        '0.01': -5.1e-06 [-2.9e-05, +1.6e-05]
+        '0.02': -1.2e-05 [-6.2e-05, +3.1e-05]
+        '0.05': -2.0e-05 [-5.5e-05, +8.4e-06]
+        '0.1': -4.6e-05 [-8.9e-05, -1.1e-05]  # interval below 0, size about 0.2% of the clean AP
+      FOLD-TARGET-ARCH-BGL:  # clean AP 0.1090
+        '0.01': -0.0027 [-0.0070, +0.0006]  # AP 0.1063
+        '0.02': -0.0045 [-0.0132, +0.0019]  # AP 0.1045
+        '0.05': -0.0060 [-0.0172, +0.0025]  # AP 0.1030
+        '0.1': -0.0068 [-0.0173, +0.0016]  # AP 0.1022
+    controlled_drift_equal_weight:  # point metrics, clean buffer, EXCLUDED view
+      FOLD-TARGET-ARCH-HDFS: {DRIFT_REVIEW: '8103 units, 159 positive, AP 0.0192', IN_REFERENCE: EMPTY}
+      FOLD-TARGET-ARCH-BGL: {DRIFT_REVIEW: '7168 units, 439 positive, AP 0.1166', IN_REFERENCE: '1024 units, 1 positive, AP 0.0013, INSUFFICIENT_POWER'}
+    realised_contamination:  # burn-in label counts stored by the single opening (DECISION 8)
+      FOLD-TARGET-ARCH-HDFS: {early_segment: 3.94% of blocks, buffer_window_targets: 2.64%}
+      FOLD-TARGET-ARCH-BGL: {early_segment: 9.68% of lines, buffer_window_targets: 9.97%}

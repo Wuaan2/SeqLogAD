@@ -6,7 +6,7 @@ cold_start_run:
   protocol: configs/protocols/p4.3-p4.5-prereg-v1.yaml  # cold_start section, COLD-PROTO-001
   opened_by: RESEARCHER
   opened_on: '2026-12-01'
-  labels_opened: false  # the EVAL-CS-001 label step has not run; these predictions precede it (DECISION 0)
+  labels_opened: true  # EVAL-CS-001 opened them once on 2026-12-01 (commit bef16cd); these predictions were hashed before it (DECISION 0)
   storage: data/processed/evaluation/ROB-COLD-001/<fold>/predictions/
   roadmap_update: none yet  # the workbook status of P4.4 is changed only on the researcher's request
 
@@ -60,7 +60,29 @@ cold_start_run:
         empty and only the template subset is reported; 61% of BGL evaluation targets carry a template absent from the
         burn-in (HDFS 6%)
   metrics:  # src/seqlogad/adaptation/robustness_metrics.py (builder 81c3cfb9fa8d...), run after the EVAL-CS-001 stage D
-    status: pending the single EVAL-CS-001 label opening
+    status: DONE 2026-12-01, right after the EVAL-CS-001 stage D metrics; log Phase 4/P4.3-P4.5_Metrics/robustness_metrics.log (outside git)
     dry_run: 2026-12-01, synthetic labels in a scratch root (no real label read); both folds ran, the unchanged
       references reproduced the P4.2 AP intervals exactly, every output table was written once
     researcher_decisions: approved 2026-12-01 with the P4.2 ones (configs/protocols/p4.2-run-v1.yaml researcher_decisions)
+    artifact_json_sha256:
+      FOLD-TARGET-ARCH-HDFS: c201657639dbaadde34962eb5bcfda7b09292ef8f5ee8c2261273bd33601f73a
+      FOLD-TARGET-ARCH-BGL: 3ccc6f4fbf769cb0f68d3457602e87406a8fdaf3e7619a9dd1a37a91a65c50b1
+    reproduces_p4_2: true  # every method at 1.0 equals its EVAL-CS-001 AP interval exactly, both folds
+    equal_weight_ap_excluded_view:  # AP [95% interval]; delta vs 1.0 [95% interval]
+      FOLD-TARGET-ARCH-HDFS:
+        '0.0625': NaN  # every unit UNKNOWN_REVIEW (calibration below 1,000), no interval
+        '0.125': 0.0199 [0.0167, 0.0245]; +0.0007 [+0.0002, +0.0015]
+        '0.25': 0.0198 [0.0167, 0.0244]; +0.0006 [+0.0002, +0.0013]
+        '0.5': 0.0191 [0.0161, 0.0232]; -0.0002 [-0.0004, +0.0000]
+        '1.0': 0.0192 [0.0162, 0.0234]
+      FOLD-TARGET-ARCH-BGL:
+        '0.0625': NaN  # every unit UNKNOWN_REVIEW (calibration below 1,000) although readiness is READY
+        '0.125': 0.1067 [0.0667, 0.1589]; -0.0024 [-0.0126, +0.0068]
+        '0.25': 0.1044 [0.0659, 0.1561]; -0.0046 [-0.0179, +0.0061]
+        '0.5': 0.1070 [0.0659, 0.1634]; -0.0020 [-0.0059, +0.0018]
+        '1.0': 0.1090 [0.0666, 0.1648]
+    readiness_threshold: {FOLD-TARGET-ARCH-HDFS: 0.125, FOLD-TARGET-ARCH-BGL: 0.125}  # reported, not tuned
+    unseen_template_equal_weight:  # point metrics at 1.0, EXCLUDED view; units, positives, AP, power
+      FOLD-TARGET-ARCH-HDFS: {UNSEEN: '501 units, 17 positive, AP 0.0366, INSUFFICIENT_POWER', SEEN: '7602 units, 142 positive, AP 0.0183, SUFFICIENT'}
+      FOLD-TARGET-ARCH-BGL: {UNSEEN: '5011 units, 432 positive, AP 0.2000, SUFFICIENT', SEEN: '3181 units, 8 positive, AP 0.0112, INSUFFICIENT_POWER'}
+    unseen_service: EMPTY on both folds (no evaluation target carries an unseen service)
