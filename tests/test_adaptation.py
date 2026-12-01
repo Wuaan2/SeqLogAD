@@ -681,13 +681,16 @@ def test_p4_1_signature_binds_the_frozen_protocol_and_its_workbook_update():
 
 
 
-def test_p4_2_run_registry_opens_the_locked_run_without_labels():
+def test_p4_2_run_registry_records_the_locked_run_and_its_single_label_opening():
     import openpyxl
 
     from seqlogad.common.checksum import sha256_file
 
-    assert P42_RUN["labels_opened"] is False and list(P42_RUN["steps"]) == ["A_view", "B_score", "C_predictions",
-                                                                           "D_labels_and_metrics"]
+    assert P42_RUN["labels_opened"] is True and list(P42_RUN["steps"]) == ["A_view", "B_score", "C_predictions",
+                                                                          "D_labels_and_metrics"]
+    opening, predictions = P42_RUN["receipts"]["D_labels"], P42_RUN["receipts"]["C_predictions"]
+    assert opening["scope"] == "FINAL_EVALUATION"  # one opening per fold, after every fold's prediction manifest
+    assert set(opening["artifact_json_sha256"]) == set(predictions["prediction_manifest_sha256"])
     update = P42_RUN["roadmap_update"]
     before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
     assert sha256_file(before_path) == update["from_sha256"] == P41_SIGNATURE["roadmap_update"]["to_sha256"]
