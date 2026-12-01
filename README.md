@@ -6,16 +6,19 @@ A research project testing **whether knowledge transfers across heterogeneous lo
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 ![Plan](https://img.shields.io/badge/plan-Bang__ke__hoach__SeqLogAD.xlsx-informational)
-![Phase](https://img.shields.io/badge/phase-P2.6%20complete-success)
+![Phase](https://img.shields.io/badge/phase-P4.8%20report-success)
 ![Gate](https://img.shields.io/badge/G0-PASSED%20%C2%B7%20signed%202026--09--06-success)
+![G1](https://img.shields.io/badge/G1-PASSED%20%C2%B7%20signed%202026--11--29-success)
 ![G2](https://img.shields.io/badge/G2-PARTIAL%20%C2%B7%20signed%202026--11--22-yellow)
-![Results](https://img.shields.io/badge/target%20results-NOT__EVALUATED-lightgrey)
+![G3](https://img.shields.io/badge/G3-NOT__PASSED%20%C2%B7%20signed%202026--11--29-orange)
+![G4](https://img.shields.io/badge/G4-PASSED%20%C2%B7%20signed%202026--12--01-success)
+![Results](https://img.shields.io/badge/target%20results-EVALUATED%20%C2%B7%20HDFS%2C%20BGL-blue)
 ![Type](https://img.shields.io/badge/type-research%20prototype-8A2BE2)
 
 </div>
 
 > [!IMPORTANT]
-> The authoritative scientific plan is **`Bang_ke_hoach_SeqLogAD.xlsx`**. Phase 1 is complete and G0 passed. Phase 2 development (seed 42) is complete through P2.6: the four experts P2.1–P2.4 are trained, the common evidence contract P2.5 holds for all of them, and the diversity study P2.6 led the researcher to sign **G2 = PARTIAL** (2026-11-22). Under EXC-007 only HDFS and BGL are target folds. No target result exists yet. P2.7 froze the Phase-2 package (P2-FREEZE-001); the researcher accepted it on 2026-11-22, with the seed-42 runs as the Phase-2 deliverables (confirmation seeds deferred, no multi-seed stability claim). The workbook and the registry now record P2.PRE–P2.7 as Done and P3.1–P3.4 as Done: the G2 handoff (G2-HANDOFF-001), the frozen target memory of both folds (ADAPT-MEM-001), its target-normal calibration (CAL-CS-001) and its drift references (DRIFT-CS-001), accepted by the researcher on 2026-11-28 (`configs/protocols/p3.2-p3.4-receipt-v1.yaml`). P3.5 (uncertainty and abstention, UNC-CS-001) is Done too (`configs/protocols/p3.5-receipt-v1.yaml`). P3.6 (fusion baselines, FUS-BASE-001) is Done too (`configs/protocols/p3.6-receipt-v1.yaml`). P3.7 (learned gate, FUS-GATE-001) is Done as an exploratory analysis only (`configs/protocols/p3.7-receipt-v1.yaml`): G2 stays PARTIAL, and the gate was trained self-supervised on synthetic anomalies. P3.8 (complementarity and explanation, EXPL-CS-001) is Done too (`configs/protocols/p3.8-receipt-v1.yaml`); its preregistered G3 recommendation was NOT_SHOWN, and the researcher signed **G3 = NOT_PASSED** (2026-11-29, `configs/protocols/g3-signature.yaml`): no final claim that fusion is superior, while equal-weight fusion and the exploratory gate are still evaluated. The researcher signed **G1 = PASSED** on the same day with three stated limitations (`configs/protocols/g1-signature.yaml`). P4.1 is Done: the researcher signed the locked target evaluation protocol EVAL-PROTO-001 on 2026-11-29 (`configs/protocols/p4.1-signature-v1.yaml`). `NEXT_AUTHORIZED_TASK = P4.2` (core evaluation, EVAL-CS-001) is in progress; no target label has been opened.
+> The authoritative scientific plan is **`Bang_ke_hoach_SeqLogAD.xlsx`**. Phase 1 is complete and G0 passed. Phase 2 development (seed 42) is complete through P2.6: the four experts P2.1–P2.4 are trained, the common evidence contract P2.5 holds for all of them, and the diversity study P2.6 led the researcher to sign **G2 = PARTIAL** (2026-11-22). Under EXC-007 only HDFS and BGL are target folds. Target results exist since 2026-12-01: see [REPORT-CS-001](docs/reports/REPORT-CS-001.md) and its approved claims [CLAIM-CS-001](docs/reports/CLAIM-CS-001.yaml). P2.7 froze the Phase-2 package (P2-FREEZE-001); the researcher accepted it on 2026-11-22, with the seed-42 runs as the Phase-2 deliverables (confirmation seeds deferred, no multi-seed stability claim). The workbook and the registry now record P2.PRE–P2.7 as Done and P3.1–P3.4 as Done: the G2 handoff (G2-HANDOFF-001), the frozen target memory of both folds (ADAPT-MEM-001), its target-normal calibration (CAL-CS-001) and its drift references (DRIFT-CS-001), accepted by the researcher on 2026-11-28 (`configs/protocols/p3.2-p3.4-receipt-v1.yaml`). P3.5 (uncertainty and abstention, UNC-CS-001) is Done too (`configs/protocols/p3.5-receipt-v1.yaml`). P3.6 (fusion baselines, FUS-BASE-001) is Done too (`configs/protocols/p3.6-receipt-v1.yaml`). P3.7 (learned gate, FUS-GATE-001) is Done as an exploratory analysis only (`configs/protocols/p3.7-receipt-v1.yaml`): G2 stays PARTIAL, and the gate was trained self-supervised on synthetic anomalies. P3.8 (complementarity and explanation, EXPL-CS-001) is Done too (`configs/protocols/p3.8-receipt-v1.yaml`); its preregistered G3 recommendation was NOT_SHOWN, and the researcher signed **G3 = NOT_PASSED** (2026-11-29, `configs/protocols/g3-signature.yaml`): no final claim that fusion is superior, while equal-weight fusion and the exploratory gate are still evaluated. The researcher signed **G1 = PASSED** on the same day with three stated limitations (`configs/protocols/g1-signature.yaml`). P4.1 is Done: the researcher signed the locked target evaluation protocol EVAL-PROTO-001 on 2026-11-29 (`configs/protocols/p4.1-signature-v1.yaml`). `NEXT_AUTHORIZED_TASK = NONE`: every workbook task is Done (P4-STATUS-001, 2026-12-01, `configs/protocols/p4-status-v1.yaml`). The target labels were opened once on 2026-12-01 and are never opened again, and P4.3-P4.8 are recorded in their run registries (`configs/protocols/p4.3-run-v1.yaml` to `p4.7-run-v1.yaml`). The researcher signed **G4 = PASSED** with stated limitations on 2026-12-01 (`configs/protocols/g4-signature.yaml`).
 
 ## The question
 
@@ -109,7 +112,35 @@ Each expert trains on Colab from the notebook in [`colab/`](colab/) and writes a
 
 P2.6 summary: P2.3 matches P2.2 at 0.46% of its parameters ([comparison](docs/reports/P2.3-vs-P2.2-sequence-comparison.md)). In the HDFS fold, combining P2.3 or P2.4 with P2.2 raised AP; in the BGL fold no expert added evidence. The P2.4 gain is not robust to duplicated log lines ([review](docs/reports/DIV-P2-001-review.md)). G2 is therefore PARTIAL: learned fusion stays closed and equal-weight fusion remains the comparator.
 
+## Phase 3 — Zero-label target adaptation
+
+| Task | Artifact | Record |
+| --- | --- | --- |
+| P3.2 | Target normal memory ADAPT-MEM-001 | [design](docs/protocol/P3.2-target-memory.md) |
+| P3.3-P3.4 | Calibration CAL-CS-001, drift DRIFT-CS-001 | [design](docs/protocol/P3.3-P3.4-calibration-drift.md) |
+| P3.5 | Uncertainty and abstention UNC-CS-001 | [design](docs/protocol/P3.5-uncertainty.md) |
+| P3.6 | Fusion baselines FUS-BASE-001 (equal weight, Transformer encoder, Isolation Forest) | [design](docs/protocol/P3.6-fusion-baselines.md) |
+| P3.7 | Exploratory gate FUS-GATE-001 | [design](docs/protocol/P3.7-exploratory-gate.md) |
+| P3.8 | Thresholds and explanations EXPL-CS-001; G3 = NOT_PASSED | [receipt](configs/protocols/p3.8-receipt-v1.yaml) · [G3 record](configs/protocols/g3-signature.yaml) |
+
+## Phase 4 — Cross-system validation
+
+| Task | Output | Record |
+| --- | --- | --- |
+| P4.1 | Locked evaluation protocol EVAL-PROTO-001 | [protocol](configs/protocols/eval-protocol-v1.yaml) · [signature](configs/protocols/p4.1-signature-v1.yaml) |
+| P4.2 | Locked target evaluation EVAL-CS-001 (labels opened once) | [registry](configs/protocols/p4.2-run-v1.yaml) |
+| P4.3-P4.5 | Ablation, cold start, contamination | [preregistration](docs/protocol/P4.3-P4.5-preregistration.md) · registries [P4.3](configs/protocols/p4.3-run-v1.yaml), [P4.4](configs/protocols/p4.4-run-v1.yaml), [P4.5](configs/protocols/p4.5-run-v1.yaml) |
+| P4.6 | Reproducibility audit REPRO-CS-001 | [manifest](docs/reports/REPRO-CS-001.json) · [registry](configs/protocols/p4.6-run-v1.yaml) |
+| P4.7 | Claim-evidence map CLAIM-CS-001 | [claim map](docs/reports/CLAIM-CS-001.yaml) · [registry](configs/protocols/p4.7-run-v1.yaml) |
+| P4.8 | Report REPORT-CS-001 and handoff bundle | [report](docs/reports/REPORT-CS-001.md) · [handoff](docs/HANDOFF.md) · [registry](configs/protocols/p4.8-run-v1.yaml) |
+
+In short: on BGL, zero-label equal-weight fusion ranked anomalies above their base rate and was not distinguishable
+from the best single expert; on HDFS it did not rank them above their base rate. No fusion superiority and no
+generalisation beyond these two targets is claimed. Every number, claim and limitation is in the report.
+
 ## Reproduce
+
+Full bundle, licences and rebuild order: [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ```bash
 python scripts/extract_excel_roadmap.py   # workbook -> machine-readable plan

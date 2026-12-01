@@ -1,0 +1,53 @@
+# G4 (FINAL_EVALUATION) decision. Signed by the researcher in the project chat on 2026-12-01 ("Ký G4", then "PASSED
+# with limitations" after the agent recommended it), once the three G1 limitations had been added to the claim map and
+# the report ("Add, then re-approve"); recorded here by the coding agent, which does not sign gates itself.
+g4_signature:
+  gate: G4
+  decision: PASSED
+  signed_by: RESEARCHER
+  signed_on: '2026-12-01'
+  roadmap_update:
+    id: G4-SIGNATURE-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--P4.2-in-progress.xlsx
+    previous_projection: docs/history/excel-roadmap--P4.2-in-progress.yaml
+    from_sha256: 746f35e3b204454c33e9deb9ade49e2f571daf79bfd6cb5511e1945dc41b608a
+    to_sha256: 8b795d7900cbb77db2afdadbabef3526b2692c89cb163af8358d80b3c53a3783
+    changed_cells:
+      Gates!G9: {before: Not passed, after: Passed}
+      Gates!H9: {before: —, after: configs/protocols/g4-signature.yaml}
+    gate_signature_created: true
+  criteria:  # Gates!C9 and D9 of the workbook
+    required_evidence: Data/model/buffer/gate/threshold freeze and reproducibility receipt
+    forbidden_before_pass: Post-hoc tuning or universal-generalisation claim
+  basis:
+    protocol: {path: configs/protocols/eval-protocol-v1.yaml, sha256: f5bc9043ce873c3c41fb2602b8f7591ee80311cc2b4de15d3afd3f5b20a67660}
+    evaluation_run: {path: configs/protocols/p4.2-run-v1.yaml, sha256: e0854bebf4345753fcc87bfa30abf23877b6019739a7fad924119b9f184850e2}
+    reproducibility_manifest: {path: docs/reports/REPRO-CS-001.json, sha256: 80b3327ed857bab0dfe4f349314a006e01ab6e800077a917e21fedfd3af00126}
+    reproducibility_receipt: {path: configs/protocols/p4.6-run-v1.yaml, sha256: 5cafad69ed91cb4c93235f442649bd14c068d8a63f8d3e79faea8a98ed24a499}
+    claim_map: {path: docs/reports/CLAIM-CS-001.yaml, sha256: ec6eea96b80ee657cc6b147323d0dafbf0e33b931ae854630bc3c471a538ad57}
+    claim_receipt: {path: configs/protocols/p4.7-run-v1.yaml, sha256: c6e511202b4b79e1b68c9ff1477f1023af89a6cafea2e4c89e84d2b8484492f6}
+    report: {path: docs/reports/REPORT-CS-001.md, sha256: d93cfa6dd520c36d55a2dd5de6730b3597d26fb0e72352a835a782e9feb41d67}
+    report_receipt: {path: configs/protocols/p4.8-run-v1.yaml, sha256: 29192a18a96ebd568f725c91761b6cc646629d4d9419e85f6cdd53a72c4a1ea4}
+    g1_signature: {path: configs/protocols/g1-signature.yaml, sha256: cc8d9c9f5c84bff28bda9f1635eb95f2017776bfd0f0b0cbd754f1d43b49fb00}
+  criteria_check:
+    freeze: data, buffer, model, gate and threshold artifacts are written once and re-hashed; none changed after it was
+      written (REPRO-CS-001 files_changed_after_write empty); the Phase-2 package is P2-FREEZE-001
+    reproducibility_receipt: REPRO-CS-001 resolves every recorded digest, and a clean-checkout rerun of the BGL fold was
+      byte-identical (P4.6)
+    no_post_hoc_tuning: the target labels were opened once per fold after every prediction manifest was hashed; the
+      label-access log holds those two openings only, and nothing was rescored, refitted or reselected afterwards
+    no_universal_claim: CLAIM-CS-001 keeps no universal or superiority claim (C1.3, C3.4 and C4.9 are withdrawn) and its
+      forbidden-phrase lint passes
+  scope: [FOLD-TARGET-ARCH-HDFS, FOLD-TARGET-ARCH-BGL]  # Hadoop and OpenStack are source-only (EXC-007, EXC-004)
+  limitations:  # accepted with the decision; all are in CLAIM-CS-001 and REPORT-CS-001
+    - G1_LIMITATIONS_CARRIED: calibration not temporally stable (L17), contamination bound not measured (L18), zero
+        topology threshold (L19)
+    - BGL_BUFFER_ABOVE_G1_BOUND: the BGL burn-in buffer held 9.97% anomalous window targets, about twice the 5% bound
+        accepted at G1, so the BGL adaptation ran outside that assumption (C4.5, L18)
+    - HDFS_AT_BASE_RATE: equal-weight fusion did not rank HDFS anomalies above their base rate (C1.2)
+    - FUSION_NOT_SHOWN: G3 stays NOT_PASSED; no component was shown to contribute (C3.3)
+    - REPRODUCTION_SCOPE: one fold rerun, GPU stages not rerun, one software environment (L14, C5.2)
+  meaning: G4 is PASSED with these limitations. The final evaluation is accepted as run under EVAL-PROTO-001 and the
+    P4.3-P4.5 preregistration, and CLAIM-CS-001 is the only basis for result claims. PASSED is not a statement that the
+    results are strong. The target labels stay closed for any new analysis; one would need a new preregistration and
+    would be reported as post-hoc.

@@ -2,10 +2,10 @@ active_state:
   id: ACTIVE-STATE-G0-SIGNED-001
   version: '3.20'
   status: SYNCHRONIZED
-  synchronized_by: P4.2-STATUS-001
+  synchronized_by: P4-STATUS-001
   authoritative_plan:
     path: Bang_ke_hoach_SeqLogAD.xlsx
-    sha256: 746f35e3b204454c33e9deb9ade49e2f571daf79bfd6cb5511e1945dc41b608a
+    sha256: 63d3eb92fdfc26b26b052527c3c232454b32f8fc98edaf27cefe1f12a9b1a7fe
     authority: HUMAN_DECLARED_PRIMARY_SCIENTIFIC_ROADMAP
     machine_readable_projection: configs/plan/excel-roadmap-v1.yaml
     regenerate_with: python scripts/extract_excel_roadmap.py
@@ -62,13 +62,13 @@ active_state:
     G1: PASSED  # signed 2026-11-29 with stated limitations, configs/protocols/g1-signature.yaml
     G2: PARTIAL  # signed 2026-11-22, configs/protocols/g2-signature.yaml; learned fusion stays closed
     G3: NOT_PASSED  # signed 2026-11-29, configs/protocols/g3-signature.yaml; no claim that fusion is superior
-    G4: NOT_PASSED
+    G4: PASSED  # signed 2026-12-01 with stated limitations, configs/protocols/g4-signature.yaml
   g0_receipt: data/processed/protocol/G0-receipt.json
   g1_evidence: configs/protocols/g1-evidence-v1.yaml  # the evidence the researcher signed G1 on (2026-11-29)
-  next_authorized_task: P4.2
-  next_authorized_task_name: Core evaluation
+  next_authorized_task: NONE  # every workbook task is Done (P4-STATUS-001, 2026-12-01)
+  next_authorized_task_name: none - all 32 workbook tasks are Done
   next_authorized_task_blocked_by: []
-  scientific_results_status: NOT_RUN  # no target result; DIV-P2-001 is a source-side diagnostic
+  scientific_results_status: FINAL_EVALUATION_COMPLETE  # EVAL-CS-001 and P4.3-P4.5, claims CLAIM-CS-001, report REPORT-CS-001
   representation_training_status: COMPLETE_SEED_42
   phase2_freeze: configs/protocols/p2-freeze-v1.yaml
   g2_handoff: configs/protocols/p3.1-g2-handoff-v1.yaml  # P3.1 Done: verified and accepted by the researcher on 2026-11-22
@@ -77,7 +77,7 @@ active_state:
   explanation_receipt: configs/protocols/p3.8-receipt-v1.yaml  # EXPL-CS-001 and the G3 evidence
   evaluation_protocol: configs/protocols/eval-protocol-v1.yaml  # EVAL-PROTO-001, signed by the researcher 2026-11-29
   evaluation_protocol_signature: configs/protocols/p4.1-signature-v1.yaml
-  evaluation_run: configs/protocols/p4.2-run-v1.yaml  # EVAL-CS-001; target labels not opened
+  evaluation_run: configs/protocols/p4.2-run-v1.yaml  # EVAL-CS-001; target labels opened once on 2026-12-01, never again
   adaptation_receipt: configs/protocols/p3.2-p3.4-receipt-v1.yaml  # frozen memory, CAL-CS-001, DRIFT-CS-001
   uncertainty_receipt: configs/protocols/p3.5-receipt-v1.yaml  # UNC-CS-001
   baseline_receipt: configs/protocols/p3.6-receipt-v1.yaml  # FUS-BASE-001
@@ -143,7 +143,7 @@ active_state:
       no final claim that fusion is superior; equal-weight fusion and the exploratory gate are still evaluated.
     G2: Expert Diversity. PARTIAL, signed by the researcher on 2026-11-22 (DIV-P2-001); equal-weight fusion is the
       mandatory comparator.
-  next_authorized_task_status: IN_PROGRESS  # opened 2026-11-29; the locked evaluation runs under the signed EVAL-PROTO-001
+  next_authorized_task_status: ALL_TASKS_DONE  # P4-STATUS-001, 2026-12-01, after G4 was signed PASSED
   researcher_signatures:
     ledger: configs/protocols/g0-signatures.yaml
     signed_on: '2026-09-06'

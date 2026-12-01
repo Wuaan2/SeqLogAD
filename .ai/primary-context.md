@@ -49,8 +49,8 @@ Phase 1 (P1.1–P1.8) is **complete and signed**. All eight tasks are `DONE` and
 signatures are in `../configs/protocols/g0-signatures.yaml` and are re-verified by
 exact payload match on every build.
 
-`NEXT_AUTHORIZED_TASK = P4.2` — Core evaluation, in progress (EVAL-CS-001, run registry
-`configs/protocols/p4.2-run-v1.yaml`); target labels not opened yet. P4.1 is Done: EVAL-PROTO-001
+`NEXT_AUTHORIZED_TASK = NONE` — every workbook task is Done (P4-STATUS-001, 2026-12-01; P4.2 run registry
+`configs/protocols/p4.2-run-v1.yaml`); the target labels were opened once on 2026-12-01 and are never opened again; P4.3-P4.7 are recorded in their run registries and the P4.8 report is `docs/reports/REPORT-CS-001.md`. P4.1 is Done: EVAL-PROTO-001
 (`configs/protocols/eval-protocol-v1.yaml`) was signed on 2026-11-29 (`configs/protocols/p4.1-signature-v1.yaml`). P3.8 is Done (EXPL-CS-001,
 `configs/protocols/expl-cs-v1.yaml`; receipt `configs/protocols/p3.8-receipt-v1.yaml`, 2026-11-29). G3 = NOT_PASSED, signed by the researcher
 on 2026-11-29 (`configs/protocols/g3-signature.yaml`): no final claim that fusion is superior. P3.7 is Done as an **EXPLORATORY** analysis (FUS-GATE-001; receipt
@@ -68,7 +68,7 @@ crosswalk: `configs/protocols/phase2-roadmap-migration-v1.yaml`. Phase-2 contrac
 `configs/protocols/phase2-architecture-v1.yaml`; source-label C2 resolved (source validation labels only).
 
 G1 = PASSED (2026-11-29, `configs/protocols/g1-signature.yaml`) for the HDFS and BGL folds, with three stated
-limitations; target labels may be read only in the locked final evaluation. G2 = PARTIAL, G3 and G4 = NOT_PASSED.
+limitations; target labels may be read only in the locked final evaluation. G2 = PARTIAL, G3 = NOT_PASSED, G4 = PASSED with stated limitations (2026-12-01, `configs/protocols/g4-signature.yaml`).
 ARCH-HADOOP is source-only (EXC-007); its burn-in buffer is `REJECTED` under `BUFFER-REJECT-001` (EXC-003), so it
 may not build target memory, calibrate, fit drift or set abstention thresholds. Relaxing the readiness
 minima is a forbidden remedy.

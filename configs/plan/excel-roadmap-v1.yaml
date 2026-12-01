@@ -2,7 +2,7 @@ roadmap:
   schema_version: '1.0'
   authority: HUMAN_DECLARED_PRIMARY_SCIENTIFIC_ROADMAP
   source_workbook: Bang_ke_hoach_SeqLogAD.xlsx
-  source_workbook_sha256: 746f35e3b204454c33e9deb9ade49e2f571daf79bfd6cb5511e1945dc41b608a
+  source_workbook_sha256: 63d3eb92fdfc26b26b052527c3c232454b32f8fc98edaf27cefe1f12a9b1a7fe
   worksheets:
   - Executive
   - Roadmap
@@ -91,8 +91,8 @@ roadmap:
     owner: Researcher
     depends_on:
     - P4.1–P4.7
-    workbook_status: Not passed
-    evidence_link: —
+    workbook_status: Passed
+    evidence_link: configs/protocols/g4-signature.yaml
   research_questions:
   - rq: RQ1
     question: Can a representation generalise across log syntaxes?
@@ -855,7 +855,7 @@ roadmap:
     dependencies:
     - P4.1
     definition_of_done: Per-target AP/PR-AUC, AUROC, FAR, TTD, latency and CI traceable.
-    workbook_status: In progress
+    workbook_status: Done
     playbook:
       method: '1) Chạy chronological evaluation cho từng held-out target với model đã freeze.
 
@@ -880,7 +880,7 @@ roadmap:
     dependencies:
     - P4.2
     definition_of_done: Contribution claims follow paired/cluster uncertainty.
-    workbook_status: Not started
+    workbook_status: Done
     playbook:
       method: '1) Tháo đúng một thành phần/biến thể mỗi run (LoRA-A, LoRA-B, GTAT, adaptation, gate).
 
@@ -905,7 +905,7 @@ roadmap:
     dependencies:
     - P4.2
     definition_of_done: Report readiness threshold and failure modes.
-    workbook_status: Not started
+    workbook_status: Done
     playbook:
       method: '1) Predefine burn-in lengths và unseen service/template scenarios.
 
@@ -929,7 +929,7 @@ roadmap:
     dependencies:
     - P4.2
     definition_of_done: Quantify degradation; no hidden target labels.
-    workbook_status: Not started
+    workbook_status: Done
     playbook:
       method: '1) Định nghĩa controlled contamination/drift scenario và tỷ lệ trước run.
 
@@ -956,7 +956,7 @@ roadmap:
     - P4.4
     - P4.5
     definition_of_done: All reported metrics trace to immutable artifacts.
-    workbook_status: Not started
+    workbook_status: Done
     playbook:
       method: '1) Lập manifest dataset/model/adapter/gate/buffer/threshold hashes, seed và command.
 
@@ -981,7 +981,7 @@ roadmap:
     dependencies:
     - P4.6
     definition_of_done: No universal-generalisation claim beyond evaluated domains.
-    workbook_status: Not started
+    workbook_status: Done
     playbook:
       method: '1) Với mỗi claim, link trực tiếp artifact, fold, metric và CI.
 
@@ -1006,7 +1006,7 @@ roadmap:
     dependencies:
     - P4.7
     definition_of_done: Architecture, protocol, results, limitations and source links complete.
-    workbook_status: Not started
+    workbook_status: Done
     playbook:
       method: '1) Viết phương pháp theo protocol frozen; tách rõ planned method và empirical finding.
 

@@ -1,0 +1,32 @@
+# P4-STATUS-001: the workbook status of P4.2-P4.8 set to Done, at the researcher's request in the project chat on
+# 2026-12-01 ("Cập nhật workbook"), after G4 was signed PASSED. The run registries keep "roadmap_update: none yet" as
+# written; their digests are bound by the G4 signature, so this record carries the update instead of editing them.
+p4_status:
+  requested_by: RESEARCHER
+  requested_on: '2026-12-01'
+  roadmap_update:
+    id: P4-STATUS-001
+    previous_workbook: docs/history/Bang_ke_hoach_SeqLogAD--G4-signed.xlsx
+    previous_projection: docs/history/excel-roadmap--G4-signed.yaml
+    from_sha256: 8b795d7900cbb77db2afdadbabef3526b2692c89cb163af8358d80b3c53a3783
+    to_sha256: 63d3eb92fdfc26b26b052527c3c232454b32f8fc98edaf27cefe1f12a9b1a7fe
+    changed_cells:
+      Task Register!K30: {before: In progress, after: Done}
+      Task Register!K31: {before: Not started, after: Done}
+      Task Register!K32: {before: Not started, after: Done}
+      Task Register!K33: {before: Not started, after: Done}
+      Task Register!K34: {before: Not started, after: Done}
+      Task Register!K35: {before: Not started, after: Done}
+      Task Register!K36: {before: Not started, after: Done}
+    gate_signature_created: false
+  evidence:  # the definition of done of each task is met in its record
+    P4.2: configs/protocols/p4.2-run-v1.yaml  # EVAL-CS-001, labels opened once, metrics with intervals
+    P4.3: configs/protocols/p4.3-run-v1.yaml  # ABL-CS-001
+    P4.4: configs/protocols/p4.4-run-v1.yaml  # ROB-COLD-001
+    P4.5: configs/protocols/p4.5-run-v1.yaml  # ROB-CONTAM-001
+    P4.6: configs/protocols/p4.6-run-v1.yaml  # REPRO-CS-001, rerun PASS
+    P4.7: configs/protocols/p4.7-run-v1.yaml  # CLAIM-CS-001, approved
+    P4.8: configs/protocols/p4.8-run-v1.yaml  # REPORT-CS-001 and handoff, approved
+  next_authorized_task: NONE  # every workbook task is Done; configs/active-state.yaml says the same
+  not_changed: the status cells outside the Task Register (Executive H9-H14, Roadmap I5-I8, Traceability J5-J9) keep
+    their values; the researcher did not ask for them
