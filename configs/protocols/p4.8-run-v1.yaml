@@ -1,0 +1,56 @@
+# REPORT-CS-001 (P4.8) run registry. Opened on 2026-12-01 on the researcher's "làm tiếp p4.8", after CLAIM-CS-001
+# (P4.7) was approved. The report and the handoff are AI drafts for the researcher (owner AI + researcher); they change
+# no result and claim nothing the approved claim map does not.
+report_run:
+  id: REPORT-CS-001
+  task: P4.8
+  roadmap: configs/plan/excel-roadmap-v1.yaml  # P4.8 playbook: method from the frozen protocol, planned vs empirical;
+    # per-target, ablation, robustness and reproducibility tables with source links; bundle and handoff README
+  opened_by: RESEARCHER
+  opened_on: '2026-12-01'
+  labels_opened: true  # once, by EVAL-CS-001 on 2026-12-01; this task reads stored artifacts only
+  roadmap_update: none yet  # the workbook status of P4.8 is changed only on the researcher's request
+  status: APPROVED  # by the researcher on 2026-12-01 ("Duyệt report"); re-approved the same day with the G1 limitations
+    # L17-L19 and the G4 lines (G4 signing dialogue, "Add, then re-approve"), for the digests below
+  approved_by: RESEARCHER
+  approved_on: '2026-12-01'
+
+  outputs:
+    report: docs/reports/REPORT-CS-001.md  # sha256 d93cfa6dd520c36d55a2dd5de6730b3597d26fb0e72352a835a782e9feb41d67
+    renderer: src/seqlogad/adaptation/report.py  # sha256 b5715b54218d940c1a11ff29291db6d1a11e1544bb08e1fa3a21d8523dddc1bb
+    handoff: docs/HANDOFF.md  # sha256 3fc9c0c0bd5745b1fa8f69ce2449d95a511c5d2b65a65d613b3a67fff2481e6f
+    readme: README.md  # badges, status, Phase 3 and Phase 4 tables, links to the report and the handoff
+    tests: tests/test_report_links.py  # the README reaches both documents and every relative link in them resolves
+    context_files: .ai/task-routing.md, .ai/primary-context.md and configs/active-state.yaml said the labels were not
+      opened; each now says they were opened once on 2026-12-01 and never again (comments and prose only)
+
+  method:
+    planned_vs_empirical: sections 1-4 of the report are the frozen design (protocol, architecture, gates); sections
+      5-6 are generated from the hashed artifacts and the approved claim map between two markers, so no number there
+      is typed by hand; the handwritten summary cites claims by id and paraphrases them
+    bundle: git holds code, configs, receipts and reports; data, processed artifacts and checkpoints stay at their
+      locations and are bound by digest (REPRO-CS-001, P2-FREEZE-001); docs/HANDOFF.md lists location, identity,
+      licence and rebuild entry point of every part
+
+  receipts:
+    checks:  # log Phase 4/P4.8_Report/checks.log (outside git)
+      run_at: '2026-12-01T21:13:55+07:00'  # re-approved version; first pass 20:53
+      report_check: PASS - generated_part_up_to_date true  # a stale report made the same check exit 1 during drafting
+      claims_check: PASS - 25 claims, 19 limitations, 181 values, 0 errors
+      link_test: PASS
+      full_suite: with PYTHONUTF8=1 and PYTHONPATH=src in the recorded Windows venv - 517 passed, 51 skipped, 4 failed;
+        the 4 are tests/test_environment.py policy checks (Python 3.13 outside the 3.12 policy, seqlogad not installed
+        as a package) and failed before this task too; without PYTHONUTF8 two tests of
+        tests/test_phase2_roadmap_migration.py also fail, because they read UTF-8 files with the Windows default codec
+
+  review_during_drafting:  # wording the generated tables or the claim map did not carry, fixed before this receipt
+    - the summary said "no method ranked HDFS anomalies well" and "below most single experts"; it now follows C1.2 and
+      C3.2 (below both sequence experts and both baselines)
+    - the summary said contamination "did not move AP outside its interval"; HDFS at 10% has an interval below 0, so it
+      now follows C4.4
+
+  decisions_for_the_researcher:
+    - project code licence - README says the owner must choose one; the handoff marks it "not chosen yet"
+    - G4 signature - signed PASSED by the researcher on 2026-12-01 (configs/protocols/g4-signature.yaml)
+    - workbook status of P4.2-P4.8 - unchanged until requested (NEXT_AUTHORIZED_TASK = P4.2 stays as the workbook says)
+    - the thesis text itself - REPORT-CS-001 is the English technical report it can cite
