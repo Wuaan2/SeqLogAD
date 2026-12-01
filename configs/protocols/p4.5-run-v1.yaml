@@ -1,0 +1,80 @@
+# ROB-CONTAM-001 (P4.5) run registry. Opened by the researcher on 2026-12-01 ("Làm tiếp P4.5") after CONTAM-PROTO-001
+# was approved (configs/protocols/p4.3-p4.5-prereg-v1.yaml, commit 90aab4d). This file records receipts and changes no rule.
+contamination_run:
+  id: ROB-CONTAM-001
+  task: P4.5
+  protocol: configs/protocols/p4.3-p4.5-prereg-v1.yaml  # contamination section, CONTAM-PROTO-001
+  opened_by: RESEARCHER
+  opened_on: '2026-12-01'
+  labels_opened: false  # the EVAL-CS-001 label step has not run; these predictions precede it (DECISION 0)
+  storage: data/processed/evaluation/ROB-CONTAM-001/<fold>/{view,predictions}/
+  roadmap_update: none yet  # the workbook status of P4.5 is changed only on the researcher's request
+  steps:
+    view: draw 10% of the 8,192 scored buffer targets (seed 42, nested rates), one FUS-GATE-001 mutation per position,
+      donors from the fold's FUS-GATE-001 source windows; message rows and GTAT copies (CPU, local)
+    score: P2.4 on the local CPU; P2.1-P2.3 on a Colab L4 (colab/P4.5_Contam/P4.5_Contam.ipynb)
+    predict: rebuild CAL, UNC, DRIFT, EXPL and readiness for the clean buffer and each rate (CPU, local)
+
+  implementation_notes:  # recorded at the researcher's standing request
+    - date: '2026-12-01'
+      event: the shuffle rule cannot change a window whose context has fewer than two distinct messages
+      rule: as FUS-GATE-001, SHUFFLED_CONTEXT is drawn only where a permutation changes the message order; elsewhere
+        the type is drawn (seed 42) among the two other mutations
+      effect: BGL draws 34 SHUFFLED_CONTEXT positions of 819 (its burn-in contexts are mostly one repeated message);
+        HDFS 257; recorded before any score or label
+    - date: '2026-12-01'
+      event: the first local P2.4 pass stopped before scoring (ModuleNotFoundError safetensors in the local venv);
+        nothing was written
+      fix: installed safetensors==0.7.0 (the version of the P2.4 training environment) into the local venv
+        D:/Study/TDTU/Du an CNTT/_main_repo_codex/.venv; the rerun reproduced the P2.4 sanity scores (abs diff 1.2e-7
+        HDFS, 1.8e-7 BGL)
+      deviation: none
+
+  receipts:
+    view:  # recorded 2026-12-01, label-free, CPU
+      builder: src/seqlogad/adaptation/contamination.py  # builder_sha256 cb9e5091b7b9... in both view manifests
+      artifact_json_sha256:
+        FOLD-TARGET-ARCH-HDFS: bdef8b7c22161e906a262b931bb91881b75f3c905bfbc15edcaa14eb881312a2
+        FOLD-TARGET-ARCH-BGL: 4b3b6339bb8948718e9b0394db4a8e0591ea26b4db41dc83148cc1bceb0e6620
+      drawn_per_rate: {'0.01': 82, '0.02': 164, '0.05': 410, '0.1': 819}  # both folds
+      mutations:
+        FOLD-TARGET-ARCH-HDFS: {FOREIGN_TARGET: 270, SHUFFLED_CONTEXT: 257, FOREIGN_TOPOLOGY: 292}
+        FOLD-TARGET-ARCH-BGL: {FOREIGN_TARGET: 394, SHUFFLED_CONTEXT: 34, FOREIGN_TOPOLOGY: 391}
+      donor_pool: 1,536 FUS-GATE-001 source windows per fold (synthetic.base_windows, seed 42)
+    score_p2_4:  # local CPU
+      evidence_sha256:
+        FOLD-TARGET-ARCH-HDFS: c9f0dde9e2da839a16d6858d801c259b5444f2120e0e434084ae400c10c03065
+        FOLD-TARGET-ARCH-BGL: 56b99b9d7ab1e02acffbf9f55cc289eeb13507971ac57a4d6b4f5ada9a8af966
+      copies: 819 per fold, all VALID; outputs in Phase 4/P4.5_Contam/contam_scores (outside git)
+    colab_uploads:  # Phase 4/P4.5_Contam/uploads (outside git)
+      code_zip: {file: seqlogad-code-contam-v1.zip, sha256: 9b0514f3e3a203b17beb9fa2d1a2f9a314c75c67f45b6ff3420634c019b20393,
+                 base_commit: 1858a5f, dirty: true}  # every packaged file's sha256 is in its CODE_PROVENANCE.json
+      view_zip: {file: p4.5-contam-view-v1.zip, sha256: 196cad46dd81e3cf5287fb6e794fa5d84d8b2155d3a3a43dbdabec76a5684013}
+    score_p2_1_to_p2_3:  # Colab L4, recorded 2026-12-01; outputs in Phase 4/P4.5_Contam/contam_scores (outside git)
+      scores_zip: {file: P4.5_contam_scores.zip, sha256: dd62aed31199fdfef2fdd4ce37350504ac3110f7e9daa63d84e8cb485b60365f}
+      sanity_reproduction: abs diff 0.0 for every expert and fold; labels_read false in all six receipts
+      evidence_sha256:  # copies scored = the mutations each expert reads (P2.1 FOREIGN_TARGET; P2.2/P2.3 + SHUFFLED_CONTEXT)
+        FOLD-TARGET-ARCH-HDFS:
+          SEMANTIC_LLAMA: e5e8667cde91c15dbfb04cc1eb961ada3999a4c820bece122104222f58620c5d  # 270 VALID
+          SEQUENCE_LLAMA_REFERENCE: 44664bfbf900f8a7b38e4965dbc6fe70fa4f485452aad49bb894332f16d31a2b  # 527 VALID
+          SEQUENCE_LIGHTWEIGHT: 02a7e03422fcc32184f9276a26b7d5da4b23487484e3870bd0bfa9f006eee009  # 527 VALID
+        FOLD-TARGET-ARCH-BGL:
+          SEMANTIC_LLAMA: 4a0061ed6e0b32ea72146191231cfb7584f31d71898fea8238ca85f10f3101ef  # 394 VALID
+          SEQUENCE_LLAMA_REFERENCE: b126fe8a33c215361423194b5408c25057ee574ae48d9e2a2be4559f31aad0d7  # 428 VALID
+          SEQUENCE_LIGHTWEIGHT: b009a41bdf37bbf2ee2f6eb6e1b772754595c2b3e35f613ae06468a7e5f0a054  # 428 VALID
+    predictions:  # recorded 2026-12-01, label-free, CPU; log Phase 4/P4.5_Contam/predict.log
+      builder: src/seqlogad/adaptation/contamination.py  # builder_sha256 cb9e5091b7b9... (same file as the view)
+      artifact_json_sha256:
+        FOLD-TARGET-ARCH-HDFS: 709cd2a6d402300ef54568a3b09aaa1bc75533e132e2859f6ee25aadaa3ac54f
+        FOLD-TARGET-ARCH-BGL: 042169dec6067f28218a25ac733663ae152aa2c232a7e1720471a735ad8e3b73
+      clean_buffer_reproduces_stage_c: true  # anchors, thresholds, scores, alerts, drift thresholds, drift states; both folds
+      readiness: READY at every rate, both folds
+      label_free_observations:  # recorded before any label
+        - SEMANTIC_LLAMA anchors and alerts do not move at any rate. Its buffer scores are heavily tied (HDFS 249
+          distinct values, BGL 157), and the FOREIGN_TARGET copies score below the buffer median (HDFS 87%, BGL 100%),
+          so the q50 and q99 anchors stay on the same tied values.
+        - SEQUENCE_LLAMA_REFERENCE moves most. Its q99 anchor rises (HDFS 4.20 to 4.41, BGL 0.51 to 1.36 at 10%) and
+          its alert rate falls (HDFS 2.16% to 0.0% from the 2% rate, BGL 3.99% to 2.39%).
+        - The EQUAL_WEIGHT alert rate falls a little (HDFS 1.33% to 1.15%, BGL 6.40% to 5.25% at 10%).
+        - The drift review share does not change with the rate (HDFS 1.0, BGL 0.875, as in stage C).
+  metrics: pending the single EVAL-CS-001 label opening

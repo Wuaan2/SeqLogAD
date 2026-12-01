@@ -71,3 +71,19 @@ def test_cold_start_cuts_the_buffer_by_window_order_and_refits_references():
     out = states_under(frame, {"A": {"status": "CALIBRATED", "low": 1.0, "high": 5.0}}, {"A": np.array([1.0, 3.0])})
     assert out["score_calibrated"].to_list() == [0.5, None] and out["native_uncertainty"].to_list() == [0.5, None]
     assert out["expert_state"].to_list() == ["SCORED", "UNKNOWN_REVIEW"]
+
+
+def test_contamination_draw_nests_rates_and_skips_shuffles_that_change_nothing():
+    from seqlogad.adaptation.contamination import RATES, draw, plan
+
+    rng = np.random.default_rng(42)
+    targets = [{"window_id": f"w{i}", "target_rank": i, "target_record_id": f"A:{i}",
+                "context_messages": ["x", "x"] if i % 2 else ["x", "y", "z"]} for i in range(1000)]
+    drawn = draw(targets, rng)
+    assert len(drawn) == round(max(RATES) * 1000) and len({d["window_id"] for d in drawn}) == len(drawn)
+    out = plan(drawn, [{"window_id": "d0"}, {"window_id": "d1"}], rng, 1000)
+    for rate in RATES:  # nested: a position in a smaller rate is in every larger one
+        assert sum(p[f"in_{rate}"] for p in out) == round(rate * 1000)
+    assert all(p["in_0.1"] or not p["in_0.01"] for p in out)
+    assert not any(p["mutation"] == "SHUFFLED_CONTEXT" for p, d in zip(out, drawn) if len(set(d["context_messages"])) < 2)
+    assert all((p["donor_window_id"] is None) == (p["mutation"] == "SHUFFLED_CONTEXT") for p in out)
