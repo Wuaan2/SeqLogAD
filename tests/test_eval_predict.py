@@ -87,3 +87,44 @@ def test_contamination_draw_nests_rates_and_skips_shuffles_that_change_nothing()
     assert all(p["in_0.1"] or not p["in_0.01"] for p in out)
     assert not any(p["mutation"] == "SHUFFLED_CONTEXT" for p, d in zip(out, drawn) if len(set(d["context_messages"])) < 2)
     assert all((p["donor_window_id"] is None) == (p["mutation"] == "SHUFFLED_CONTEXT") for p in out)
+
+
+def test_robustness_compare_pairs_each_variant_with_its_reference_on_the_same_resamples():
+    import pytest
+
+    from seqlogad.adaptation.robustness_metrics import compare, contribution, reproduces_p42
+
+    y = np.array([True, False, False, True, False, False, True, False] * 5)
+    good = pl.DataFrame({"score": np.where(y, 0.9, 0.1), "status": ["SCORED"] * y.size, "alert": y})
+    flat = pl.DataFrame({"score": [0.5] * y.size, "status": ["SCORED"] * y.size, "alert": [False] * y.size})
+    review = flat.with_columns(pl.lit("UNKNOWN_REVIEW").alias("status"), pl.lit(None, pl.Float64).alias("score"))
+    frames = {("M", 1.0): good, ("M", 0.5): flat, ("M", 0.25): review}
+    boot = {"replicates": 50, "seed": 42}
+    table, ci, deltas = compare(y, np.arange(y.size), frames, {("M", 0.5): ("M", 1.0), ("M", 0.25): ("M", 1.0)}, boot)
+    d = {r["level"]: r for r in deltas.iter_rows(named=True)}
+    assert d[0.5]["delta_ap"] < 0 and d[0.5]["ci_upper"] < 0  # same resamples: the drop shows in every replicate
+    assert np.isnan(d[0.25]["delta_ap"]) and d[0.25]["ci_valid_replicates"] == 0  # all review: no EXCLUDED AP
+    excluded = table.filter((pl.col("view") == "EXCLUDED") & (pl.col("level") == 0.25)).row(0, named=True)
+    assert excluded["units"] == 0 and excluded["unknown_review_share"] == 1.0
+    assert contribution(d[0.5], 20, 20) == "CONTRIBUTES" and contribution(d[0.5], 19, 20) == "INSUFFICIENT_POWER"
+    assert contribution(d[0.25], 20, 20) == "NOT_SHOWN"
+    # the unchanged reference must reproduce the P4.2 interval exactly
+    p42 = ci.filter(pl.col("level") == 1.0).with_columns(pl.lit("EXCLUDED").alias("view"), pl.lit("EW").alias("method"))
+    assert reproduces_p42(p42, ci, {("M", 1.0): "EW"}) == {"M@1.0": True}
+    with pytest.raises(Exception):
+        reproduces_p42(p42.with_columns(pl.col("ci_upper") + 1e-12), ci, {("M", 1.0): "EW"})
+
+
+def test_robustness_unit_flags_and_subsets_mark_a_unit_if_any_sampled_window_is_flagged():
+    from seqlogad.adaptation.robustness_metrics import subset_rows, unit_flags
+
+    order = pl.DataFrame({"unit_id": ["a", "b", "c"]})
+    windows = pl.DataFrame({"target_rank": [1, 2, 3, 4], "sequence_id": ["a", "a", "b", "c"]})
+    flags = pl.DataFrame({"target_rank": [1, 2, 3, 4], "flag": [False, True, False, False]})
+    inside = unit_flags(order, windows, flags, "sequence_id")
+    assert inside.tolist() == [True, False, False]
+    frame = pl.DataFrame({"score": [0.9, 0.1, 0.2], "status": ["SCORED"] * 3, "alert": [True, False, True]})
+    rows = {r["subset"]: r for r in subset_rows({"EW": frame}, np.array([True, False, False]),
+                                                {"IN": inside, "OUT": ~inside, "NONE": np.zeros(3, bool)}, 1).iter_rows(named=True)}
+    assert rows["NONE"]["power"] == "EMPTY" and rows["OUT"]["power"] == "INSUFFICIENT_POWER"
+    assert rows["OUT"]["far_at_threshold"] == 0.5 and rows["IN"]["far_at_threshold"] is None

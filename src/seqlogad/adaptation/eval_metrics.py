@@ -245,18 +245,15 @@ def time_to_detect(fold_id, windows, alerts_by_method, incidents):
     return out
 
 
-def fold_metrics(root, repo_root, fold_id, scores_root):
-    """Every EVAL-PROTO-001 metric of one fold from the stored labels and the stage-C predictions."""
-    spec = load_spec(repo_root)
-    predictions = load_artifact(root, f"{ARTIFACT}/{fold_id}", "predictions", base=EVAL_BASE)
+def sampled_units(root, fold_id):
+    """The stored labels of the fold's sampled units in first-window rank order (the bootstrap order); refuses
+    labels opened against another stage-C prediction manifest. Returns (labels manifest, order, y)."""
     labels_manifest = load_artifact(root, f"{ARTIFACT}/{fold_id}", "labels", base=EVAL_BASE)
     if labels_manifest["prediction_manifest_sha256"] != sha256_file(_folder(root, fold_id, "predictions") / "artifact.json"):
         raise AdaptationError(f"{fold_id}: the labels were opened against another prediction manifest")
-    folder, labelled = _folder(root, fold_id, "predictions"), _folder(root, fold_id, "labels")
-    units = pl.read_parquet(folder / "units.parquet")
-    windows = pl.read_parquet(folder / "windows.parquet")
+    windows = pl.read_parquet(_folder(root, fold_id, "predictions") / "windows.parquet")
     unit_col = "sequence_id" if "HDFS" in fold_id else "window_id"
-    truth = pl.read_parquet(labelled / "units.parquet")
+    truth = pl.read_parquet(_folder(root, fold_id, "labels") / "units.parquet")
     if "HDFS" in fold_id:
         truth = truth.select("unit_id", "label")
     else:
@@ -267,7 +264,18 @@ def fold_metrics(root, repo_root, fold_id, scores_root):
              .sort("first_rank").join(truth, on="unit_id", how="left", validate="1:1"))
     if order["label"].null_count():
         raise AdaptationError(f"{fold_id}: {order['label'].null_count()} sampled units have no label")
-    y = order["label"].to_numpy()
+    return labels_manifest, order, order["label"].to_numpy()
+
+
+def fold_metrics(root, repo_root, fold_id, scores_root):
+    """Every EVAL-PROTO-001 metric of one fold from the stored labels and the stage-C predictions."""
+    spec = load_spec(repo_root)
+    predictions = load_artifact(root, f"{ARTIFACT}/{fold_id}", "predictions", base=EVAL_BASE)
+    labels_manifest, order, y = sampled_units(root, fold_id)
+    folder, labelled = _folder(root, fold_id, "predictions"), _folder(root, fold_id, "labels")
+    units = pl.read_parquet(folder / "units.parquet")
+    windows = pl.read_parquet(folder / "windows.parquet")
+    unit_col = "sequence_id" if "HDFS" in fold_id else "window_id"
     positives = int(y.sum())
     methods = sorted(units["method"].unique().to_list())
     per = {m: order.select("unit_id").join(units.filter(pl.col("method") == m), on="unit_id", how="left", validate="1:1")
