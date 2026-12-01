@@ -25,6 +25,8 @@ P41_SIGNATURE = yaml.safe_load((ROOT / "configs/protocols/p4.1-signature-v1.yaml
 EVAL_SPEC = yaml.safe_load((ROOT / "configs/protocols/eval-protocol-v1.yaml").read_text(encoding="utf-8"))["eval_protocol"]
 G1_RECORD = yaml.safe_load((ROOT / "configs/protocols/g1-signature.yaml").read_text(encoding="utf-8"))["g1_signature"]
 G3_RECORD = yaml.safe_load((ROOT / "configs/protocols/g3-signature.yaml").read_text(encoding="utf-8"))["g3_signature"]
+G4_RECORD = yaml.safe_load((ROOT / "configs/protocols/g4-signature.yaml").read_text(encoding="utf-8"))["g4_signature"]
+P4_STATUS = yaml.safe_load((ROOT / "configs/protocols/p4-status-v1.yaml").read_text(encoding="utf-8"))["p4_status"]
 EXPL_RECEIPT = yaml.safe_load((ROOT / "configs/protocols/p3.8-receipt-v1.yaml").read_text(encoding="utf-8"))["expl_receipt"]
 GATE_RECEIPT = yaml.safe_load((ROOT / "configs/protocols/p3.7-receipt-v1.yaml").read_text(encoding="utf-8"))["gate_receipt"]
 EXPL_SPEC = yaml.safe_load((ROOT / "configs/protocols/expl-cs-v1.yaml").read_text(encoding="utf-8"))["expl_cs"]
@@ -692,9 +694,53 @@ def test_p4_2_run_registry_records_the_locked_run_and_its_single_label_opening()
     assert opening["scope"] == "FINAL_EVALUATION"  # one opening per fold, after every fold's prediction manifest
     assert set(opening["artifact_json_sha256"]) == set(predictions["prediction_manifest_sha256"])
     update = P42_RUN["roadmap_update"]
-    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / G4_RECORD["roadmap_update"]["previous_workbook"]
     assert sha256_file(before_path) == update["from_sha256"] == P41_SIGNATURE["roadmap_update"]["to_sha256"]
     assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is False
+
+
+def test_g4_record_transcribes_the_signed_decision_on_its_hashed_basis():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    state = yaml.safe_load((ROOT / "configs/active-state.yaml").read_text(encoding="utf-8"))["active_state"]
+    assert G4_RECORD["signed_by"] == "RESEARCHER" and G4_RECORD["decision"] == state["gates"]["G4"] == "PASSED"
+    for item in G4_RECORD["basis"].values():
+        assert sha256_file(ROOT / item["path"]) == item["sha256"], item["path"]  # any edit needs a new signature
+    claim_map = yaml.safe_load((ROOT / G4_RECORD["basis"]["claim_map"]["path"]).read_text(encoding="utf-8"))["claim_map"]
+    assert {"L17", "L18", "L19"} <= {lim["id"] for lim in claim_map["limitations"]}  # the G1 limitations are carried
+    update = G4_RECORD["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / P4_STATUS["roadmap_update"]["previous_workbook"]
+    assert sha256_file(before_path) == update["from_sha256"] == P42_RUN["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"]
+    books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
+    before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
+                     for b in books]
+    changed = {k: {"before": before.get(k), "after": after.get(k)}
+               for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+    assert changed == update["changed_cells"] and update["gate_signature_created"] is True
+
+
+def test_p4_status_update_sets_only_the_p4_task_cells_to_done():
+    import openpyxl
+
+    from seqlogad.common.checksum import sha256_file
+
+    state = yaml.safe_load((ROOT / "configs/active-state.yaml")
+                           .read_text(encoding="utf-8"))["active_state"]
+    assert P4_STATUS["requested_by"] == "RESEARCHER" and P4_STATUS["next_authorized_task"] == state["next_authorized_task"] == "NONE"
+    assert all((ROOT / path).is_file() for path in P4_STATUS["evidence"].values())
+    update = P4_STATUS["roadmap_update"]
+    before_path, after_path = ROOT / update["previous_workbook"], ROOT / "Bang_ke_hoach_SeqLogAD.xlsx"
+    assert sha256_file(before_path) == update["from_sha256"] == G4_RECORD["roadmap_update"]["to_sha256"]
+    assert sha256_file(after_path) == update["to_sha256"] == state["authoritative_plan"]["sha256"]
     books = [openpyxl.load_workbook(p) for p in (before_path, after_path)]
     before, after = [{f"{s.title}!{c.coordinate}": c.value for s in b for row in s for c in row if c.value is not None}
                      for b in books]

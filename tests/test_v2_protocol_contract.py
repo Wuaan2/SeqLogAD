@@ -47,7 +47,7 @@ def test_active_state_points_to_v2_without_rewriting_v1_1_foundation() -> None:
     contract = state["implementation_contract"]
     assert contract["protocol"] == "configs/protocols/protocol-v2-domain-adaptive-fusion.yaml"
     assert contract["relationship_to_plan"] == "AGREES_WITH_WORKBOOK_SUBORDINATE_TO_IT"
-    assert state["scientific_results_status"] == "NOT_RUN"
+    assert state["scientific_results_status"] == "FINAL_EVALUATION_COMPLETE"
     assert state["historical_foundation"]["status"] == "SUPERSEDED_HISTORICAL_PROVENANCE"
 
 

@@ -414,17 +414,17 @@ def test_active_state_mirrors_the_receipt_and_cannot_overstate_it(receipt: dict)
     assert migration["from_sha256"] == receipt["plan_sha256"]
     assert migration["crosswalk"][receipt["next_authorized_task"]] == ["P2.PRE"]
     assert state["phase2_base_freeze_status"] == "PASS"
-    assert state["next_authorized_task"] == "P4.2"  # the receipt keeps its historical routing
-    assert state["scientific_results_status"] == receipt["empirical_status"] == "NOT_RUN"
+    assert state["next_authorized_task"] == "NONE"  # the receipt keeps its historical routing
+    assert receipt["empirical_status"] == "NOT_RUN"  # historical, at G0
+    assert state["scientific_results_status"] == "FINAL_EVALUATION_COMPLETE"
     assert state["representation_training_status"] == "COMPLETE_SEED_42"
     assert state["target_adaptation_status"] == "P3.8_DONE"
 
-    # G1 PASSED and G2 PARTIAL carry the researcher's signatures; G3 and G4 stay closed.
-    assert state["gates"]["G1"] == "PASSED"
-    for gate in ("G3", "G4"):
-        assert state["gates"][gate] == "NOT_PASSED"
+    # G1 and G4 PASSED, G2 PARTIAL and G3 NOT_PASSED carry the researcher's signatures.
+    assert state["gates"]["G1"] == state["gates"]["G4"] == "PASSED"
+    assert state["gates"]["G3"] == "NOT_PASSED"
     assert state["gates"]["G2"] == "PARTIAL"
-    assert state["next_authorized_task_status"] == "IN_PROGRESS"
+    assert state["next_authorized_task_status"] == "ALL_TASKS_DONE"
 
     # The open exceptions survive the signature.
     assert "EXC-003" in state["open_items_after_g0"]
