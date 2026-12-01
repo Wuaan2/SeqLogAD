@@ -10,10 +10,11 @@ claim_run:
   labels_opened: true  # once, by EVAL-CS-001 on 2026-12-01; this task reads stored metrics only
   roadmap_update: none yet  # the workbook status of P4.7 is changed only on the researcher's request
   status: APPROVED  # claim wording approved 2026-12-01 by the AI on the researcher's delegation ("tự duyệt claim map");
-    # the review changes are listed in the map (claim_map.approval); G4 is still signed by the researcher
+    # the review changes are listed in the map (claim_map.approval); re-approved by the researcher on 2026-12-01 with
+    # L17-L19 added (G4 signing dialogue, "Add, then re-approve"; claim_map.re_approval)
 
   outputs:
-    claim_map: docs/reports/CLAIM-CS-001.yaml  # sha256 676cbd059ba619a7be48659785585b8134f54ca25e5928216a7bb17184990292 (approved)
+    claim_map: docs/reports/CLAIM-CS-001.yaml  # sha256 ec6eea96b80ee657cc6b147323d0dafbf0e33b931ae854630bc3c471a538ad57 (re-approved)
     checker: src/seqlogad/adaptation/claims.py  # sha256 a7e71a05bf28bc4112fb371b86e46f39a24194b4c74bb8715549efff0674272c
     tests: tests/test_claims.py  # rounding rule, a wrong value and a wrong artifact flagged, lint of the committed map
 
@@ -29,13 +30,13 @@ claim_run:
 
   receipts:
     check:  # log Phase 4/P4.7_Claims/claims_check.log (outside git)
-      run_at: '2026-12-01T20:28:20+07:00'  # on the approved map; the draft passed at 19:46 with 163 values
+      run_at: '2026-12-01T21:13:55+07:00'  # on the re-approved map; earlier passes 19:46 (163 values), 20:28 (172)
       command: python -m seqlogad.adaptation.claims --root <data root> --repo-root .
       result: PASS - 0 errors
       claims: 25  # ALLOWED 17, QUALIFIED 2, WITHDRAWN 6
-      limitations: 16
-      evidence_items: 80
-      values_checked: 172
+      limitations: 19
+      evidence_items: 87
+      values_checked: 181
     withdrawn:
       - C1.3 generalisation across log syntaxes (HDFS does not carry it; universal claims forbidden)
       - C2.6 working from the first target logs (calibration fails below 1/8 of the buffer)
@@ -46,4 +47,4 @@ claim_run:
 
   for_p4_8:
     - README.md still says "No target result exists yet"; the status text is rewritten with the report
-    - the report carries the 16 limitations (L1-L16) and cites claims by id
+    - the report carries the 19 limitations (L1-L19) and cites claims by id

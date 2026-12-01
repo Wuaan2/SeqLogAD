@@ -18,6 +18,14 @@ claim_map:
       - C3.3 "no expert" overgeneralised; the lightweight sequence expert was not ablated
       - C4.1 "every unit" is the equal-weight fusion's units; C4.3 "burn-in buffer" corrected to every burn-in record
       - L16 added - ground truth source and evaluation time span
+    re_approval:  # the G1 record requires its three limitations in the final report; they were missing at first approval
+      approved_by: RESEARCHER  # G4 signing dialogue, 2026-12-01: "Add, then re-approve"
+      approved_on: '2026-12-01'
+      changes:
+        - L17-L19 added - the three limitations G1 was signed with (calibration not temporally stable, contamination
+          bound not measured, zero topology threshold)
+        - C4.5 states that the BGL buffer share is about twice the 5% bound accepted at G1; C2.3, C4.5 and C4.6 cite
+          the new limitations
   rules:
     - per fold only; the two folds are never pooled (EVAL-PROTO-001 forbidden)
     - no claim that fusion is superior (G3 NOT_PASSED) and no universal-generalisation claim (G4)
@@ -60,6 +68,7 @@ claim_map:
     VIEW_BGL: {artifact: EVAL-CS-001/FOLD-TARGET-ARCH-BGL/view, sha256: 18278838e746cfa14193f593849188fe167eb997e44f13531578ece12b7d1ea3}
     REPRO: {report: docs/reports/REPRO-CS-001.json, sha256: 80b3327ed857bab0dfe4f349314a006e01ab6e800077a917e21fedfd3af00126}
     REPRO_RUN: {report: configs/protocols/p4.6-run-v1.yaml, sha256: 5cafad69ed91cb4c93235f442649bd14c068d8a63f8d3e79faea8a98ed24a499}
+    G1_EVIDENCE: {report: configs/protocols/g1-evidence-v1.yaml, sha256: 453bd7e8ae8dc026e6c8064da44b82b2d70cdace02dd8bf2d220ddd8f1f49ce5}
 
   claims:
     # ---------------------------------------------------------------- RQ1: generalisation across log syntaxes
@@ -130,7 +139,7 @@ claim_map:
       statement: The thresholds fixed on the target normal buffer (buffer q99, nominal false-alarm rate 1%) did not
         hold the nominal rate on later target logs - the equal-weight false-alarm rate was 1.37% on HDFS and 6.45% on
         BGL. The departure was visible in the label-free alert counts before the labels were opened.
-      limitations: [L4, L5]
+      limitations: [L4, L5, L17]
       evidence:
         - {use: EVAL_HDFS, table: metrics, where: {method: EQUAL_WEIGHT, view: EXCLUDED}, values: {far_at_threshold: '0.0137'}}
         - {use: EVAL_BGL, table: metrics, where: {method: EQUAL_WEIGHT, view: EXCLUDED}, values: {far_at_threshold: '0.0645'}}
@@ -312,9 +321,11 @@ claim_map:
       rq: RQ4
       status: ALLOWED
       statement: The burn-in buffer assumed normal already held anomalous targets - 2.64% of buffer window targets on
-        HDFS and 9.97% on BGL, counted at the single label opening after every prediction was fixed.
-      limitations: [L4, L7]
+        HDFS and 9.97% on BGL, counted at the single label opening after every prediction was fixed. The BGL share is
+        about twice the 5% contamination bound that G1 accepted as an unmeasured assumption; the HDFS share is within it.
+      limitations: [L4, L7, L18]
       evidence:
+        - {use: G1_EVIDENCE, field: [g1_evidence, items, contamination_bound], values: {status: DECLARED_ASSUMPTION, bound: '0.05'}}
         - {use: LABELS_HDFS, field: [burn_in_counts, buffer_window_targets], values: {positive: 864, total: 32768, positive_share: '0.0264'}}
         - {use: LABELS_BGL, field: [burn_in_counts, buffer_window_targets], values: {positive: 3266, total: 32768, positive_share: '0.0997'}}
     - id: C4.6
@@ -323,7 +334,7 @@ claim_map:
       statement: The drift monitor marked 16 of 16 evaluation blocks on HDFS and 14 of 16 on BGL as DRIFT_REVIEW, so on
         these targets the drift state says little about which windows to trust. On BGL the in-reference subset holds a
         single positive (insufficient power).
-      limitations: [L6, L9]
+      limitations: [L6, L9, L19]
       evidence:
         - {use: EVAL_HDFS, field: [summary, drift], values: {blocks: 16, drift_review: 16}}
         - {use: EVAL_BGL, field: [summary, drift], values: {blocks: 16, drift_review: 14}}
@@ -451,3 +462,28 @@ claim_map:
       evidence:
         - {use: VIEW_HDFS, field: [], values: {target_ts_span_us: [1226371506000000, 1226401669000000]}}
         - {use: VIEW_BGL, field: [], values: {target_ts_span_us: [1122140384845233, 1136359508769689]}}
+    # L17-L19: the three limitations G1 was signed with (configs/protocols/g1-signature.yaml), which must appear here
+    - id: L17
+      area: calibration stability (G1)
+      text: CAL-CS-001 reproduced its anchors on all 8 expert-folds, but 5 of 8 fail the preregistered chronological-split
+        band, so the buffer calibration may not hold over the evaluation period; the false-alarm departures of C2.3 are
+        consistent with that.
+      evidence:
+        - {use: G1_EVIDENCE, field: [g1_evidence, items, calibration_tests], values: {status: PRESENT_WITH_ISSUE}}
+    - id: L18
+      area: contamination bound (G1)
+      text: G1 accepted a 5% contamination bound for the burn-in buffer as an unmeasured assumption. Counted at the single
+        label opening, the HDFS buffer held 2.64% anomalous window targets, within the bound, and the BGL buffer 9.97%,
+        about twice it; the BGL adaptation therefore ran on a buffer outside the G1 assumption (C4.5).
+      evidence:
+        - {use: G1_EVIDENCE, field: [g1_evidence, items, contamination_bound], values: {status: DECLARED_ASSUMPTION, bound: '0.05'}}
+        - {use: LABELS_HDFS, field: [burn_in_counts, buffer_window_targets], values: {positive_share: '0.0264'}}
+        - {use: LABELS_BGL, field: [burn_in_counts, buffer_window_targets], values: {positive_share: '0.0997'}}
+    - id: L19
+      area: drift topology threshold (G1)
+      text: The unseen-topology threshold of DRIFT-CS-001 is 0 on both folds, so any component, severity or location
+        absent from the buffer sends an evaluation block to DRIFT_REVIEW. Which drift signal set each DRIFT_REVIEW flag
+        of C4.6 is not broken down here.
+      evidence:
+        - {use: COLD_PRED_HDFS, field: [fractions, '1.0', drift_thresholds], values: {unseen_topology_rate: '0.0'}}
+        - {use: COLD_PRED_BGL, field: [fractions, '1.0', drift_thresholds], values: {unseen_topology_rate: '0.0'}}
